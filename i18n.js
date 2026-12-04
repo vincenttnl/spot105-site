@@ -18,30 +18,17 @@
   if(q||h)ecrit(lang);
   H.lang=lang;H.setAttribute('data-lang',lang);
 
-  /* la pastille : téléphone = une puce (langue en cours), touchée = menu des trois ; ordinateur = FR · EN · ES en ligne */
-  var css='.lgs{position:relative;flex:none;display:block;width:44px;height:44px;margin:0 -2px 0 auto;font:400 15px/1 "Bebas Neue",Impact,"Arial Narrow",sans-serif;letter-spacing:.08em;z-index:60}'
-  +'.lgs-l{position:absolute;top:0;right:0;display:flex;flex-direction:column;border-radius:22px;overflow:hidden}'
-  +'.lgs a{display:none;align-items:center;justify-content:center;width:44px;height:44px;color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}'
-  +'.lgs b{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:28px;padding:2px 7px 0;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);font-weight:400}'
-  +'.lgs b:after{content:"";width:0;height:0;margin:-2px 0 0 1px;border:3.5px solid transparent;border-top:4px solid currentColor;border-bottom:0}'
-  +'html[data-lang=fr] .lgs a[hreflang=fr],html[data-lang=en] .lgs a[hreflang=en],html[data-lang=es] .lgs a[hreflang=es]{display:flex;order:-1}'
-  +'.lgs.ouvert .lgs-l{background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.45)}'
-  +'.lgs.ouvert a{display:flex;color:#14101A}.lgs.ouvert b{border-color:transparent}.lgs.ouvert b:after{display:none}'
-  +'html[data-lang=fr] .lgs.ouvert a[hreflang=fr] b,html[data-lang=en] .lgs.ouvert a[hreflang=en] b,html[data-lang=es] .lgs.ouvert a[hreflang=es] b{background:#14101A;color:#fff}'
-  +'.lgs a:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:22px}'
-  +'.lgs.plat{width:auto;height:44px;margin:0 0 0 auto}'
-  +'.lgs.plat .lgs-l{position:static;flex-direction:row;height:44px;align-items:center;overflow:visible;border-radius:0;background:none;box-shadow:none}'
-  +'.lgs.plat a{display:flex!important;order:0!important;width:auto;min-width:44px;color:#fff}'
-  +'.lgs.plat b{border-color:transparent;padding:2px 8px 0;opacity:.7}.lgs.plat b:after{display:none}'
-  +'.lgs.plat a:hover b{opacity:1;border-color:rgba(255,255,255,.55)}'
-  +'html[data-lang=fr] .lgs a[hreflang=fr][aria-current] b,html[data-lang=en] .lgs a[hreflang=en][aria-current] b,html[data-lang=es] .lgs a[hreflang=es][aria-current] b{opacity:1}'
-  +'html[data-lang=fr] :is(.lgs.plat) a[hreflang=fr] b,html[data-lang=en] :is(.lgs.plat) a[hreflang=en] b,html[data-lang=es] :is(.lgs.plat) a[hreflang=es] b{background:#fff;color:#14101A;border-color:#fff;opacity:1}'
-  +'@media (min-width:820px){.lgs{width:auto;height:44px;margin:0 0 0 auto}'
-  +'.lgs .lgs-l{position:static;flex-direction:row;height:44px;align-items:center;overflow:visible;border-radius:0;background:none!important;box-shadow:none!important}'
-  +'.lgs a{display:flex!important;order:0!important;width:auto;min-width:40px;color:#fff!important}'
-  +'.lgs b{border-color:transparent!important;padding:2px 8px 0;opacity:.7;background:none}.lgs b:after{display:none}'
-  +'.lgs a:hover b{opacity:1;border-color:rgba(255,255,255,.55)!important}'
-  +'html[data-lang=fr] .lgs a[hreflang=fr] b,html[data-lang=en] .lgs a[hreflang=en] b,html[data-lang=es] .lgs a[hreflang=es] b{background:#fff!important;color:#14101A!important;border-color:#fff!important;opacity:1}}';
+  /* la pastille : les 3 langues toujours visibles, comme dans l'appli (04/12)  */
+  /* 04/12 (Vincent) : pastille comme dans l'appli (Profil › Langue) : les 3 langues toujours visibles, on passe de l'une à l'autre d'un tap */
+  var css='.lgs{position:relative;flex:none;display:block;margin:0 6px 0 auto;z-index:60}'
+  +'.lgs-l{display:flex;gap:2px;padding:2px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}'
+  +'.lgs a{position:relative;display:flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 8px;border-radius:999px;color:rgba(255,255,255,.82);text-decoration:none;font:600 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;letter-spacing:.02em;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}'
+  +'.lgs a:after{content:"";position:absolute;left:0;right:0;top:-7px;bottom:-7px}'
+  +'.lgs b{font-weight:inherit}'
+  +'html[data-lang=fr] .lgs a[hreflang=fr],html[data-lang=en] .lgs a[hreflang=en],html[data-lang=es] .lgs a[hreflang=es]{background:#fff;color:#14101A;box-shadow:0 1px 3px rgba(0,0,0,.25)}'
+  +'.lgs a:focus-visible{outline:2px solid #fff;outline-offset:1px}'
+  +'@media (max-width:500px){.lgs{margin:0 4px 0 auto}.lgs-l{gap:0;padding:2px}.lgs a{min-width:0;width:29px;height:26px;padding:0;font-size:11.5px;letter-spacing:0}.haut{gap:6px}div.haut{padding-inline:14px}.marque{white-space:nowrap;font-size:17px;gap:6px;letter-spacing:.03em}.marque .pin{width:15px;height:auto}.haut .pilule{white-space:nowrap;font-size:15px;letter-spacing:.04em;padding:9px 11px 7px}.menu .pil{white-space:nowrap}}'
+  +'@media (max-width:390px){.marque{font-size:15.5px;letter-spacing:.02em}.haut .pilule{font-size:13.5px;letter-spacing:.03em;padding:9px 9px 7px}.lgs a{width:27px}}';
   var s=d.createElement('style');s.textContent=css;(d.head||H).appendChild(s);
 
   /* ── traduction ── */
