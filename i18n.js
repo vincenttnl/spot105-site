@@ -14,9 +14,15 @@
   var q=(/[?&]lang=(fr|en|es)(?:[&#]|$)/.exec(location.search)||[])[1];
   var h=(/^#(fr|en|es)$/.exec(location.hash)||[])[1];
   var nav=String((navigator.languages&&navigator.languages[0])||navigator.language||'').slice(0,2).toLowerCase();
-  var st=lit(),lang=q||h||(L.indexOf(st)>=0?st:(nav==='en'||nav==='es'?nav:'fr'));
+  /* 04/12 (Vincent) : un navigateur ni fr, ni en, ni es reçoit l'anglais (avant : le français) */
+  var st=lit(),lang=q||h||(L.indexOf(st)>=0?st:(!nav||nav==='fr'?'fr':(nav==='es'?'es':'en')));
   if(q||h)ecrit(lang);
   H.lang=lang;H.setAttribute('data-lang',lang);
+  /* 04/12 (Vincent) : nos trois langues sont écrites à la main, la traduction automatique du navigateur ne doit pas les réécrire
+     (Chrome traduisait la page anglaise vers le français avec d'autres mots, et les phrases débordaient).
+     Navigateur fr / en / es : traduction automatique bloquée. Autre langue : on la laisse, sur la page anglaise. */
+  if(!nav||L.indexOf(nav)>=0){H.setAttribute('translate','no');var nt=function(){H.classList.add('notranslate')};nt();d.addEventListener('DOMContentLoaded',nt);
+    var mt=d.createElement('meta');mt.name='google';mt.content='notranslate';(d.head||H).appendChild(mt)}
 
   /* la pastille : les 3 langues toujours visibles, comme dans l'appli (04/12)  */
   /* 04/12 (Vincent) : pastille comme dans l'appli (Profil › Langue) : les 3 langues toujours visibles, on passe de l'une à l'autre d'un tap */
@@ -52,11 +58,11 @@
     var estDico=function(n){return n&&n.nodeName==='SCRIPT'&&n.classList&&n.classList.contains('s105-i18n')};
     var attrs=function(el){for(var i=0;i<AT.length;i++){var v=el.getAttribute(AT[i]);if(v){var t=T(v);if(t!==v)el.setAttribute(AT[i],t)}}
       if(el.nodeName==='META'&&META.test(el.getAttribute('name')||el.getAttribute('property')||'')){var c=el.getAttribute('content'),u=T(c);if(u!==c)el.setAttribute('content',u)}};
-    var garde=function(n){for(var p=n.parentNode;p&&p.nodeType===1;p=p.parentNode){if(SAUTE[p.nodeName]||p.getAttribute('translate')==='no')return false}return true};
+    var garde=function(n){for(var p=n.parentNode;p&&p.nodeType===1;p=p.parentNode){if(SAUTE[p.nodeName]||(p!==d.documentElement&&p.getAttribute('translate')==='no'))return false}return true};
     var texte=function(n){if(!garde(n))return;var v=n.nodeValue,t=T(v);if(t!==v)n.nodeValue=t};
     var tout=function(r){if(!r)return;if(r.nodeType===3){texte(r);return}if(r.nodeType!==1)return;
-      if(estDico(r)){charge(r);return}if(SAUTE[r.nodeName]||r.getAttribute('translate')==='no')return;attrs(r);
-      var w=d.createTreeWalker(r,5,{acceptNode:function(x){return x.nodeType===1&&(SAUTE[x.nodeName]||x.getAttribute('translate')==='no')?2:1}}),x;
+      if(estDico(r)){charge(r);return}if(SAUTE[r.nodeName]||(r!==d.documentElement&&r.getAttribute('translate')==='no'))return;attrs(r);
+      var w=d.createTreeWalker(r,5,{acceptNode:function(x){return x.nodeType===1&&(SAUTE[x.nodeName]||(x!==d.documentElement&&x.getAttribute('translate')==='no'))?2:1}}),x;
       while((x=w.nextNode()))x.nodeType===3?texte(x):attrs(x)};
     [].forEach.call(d.querySelectorAll('script.s105-i18n'),charge);
     tout(H);
