@@ -1,6 +1,6 @@
 /* --- la fin : Livia sort d'un endroit Spot 105. L'image d'abord, entière et nue ; le titre et l'inscription dessous --- */
 .aube{display:none}
-html.tel #fi{height:auto;padding:0 20px 34px;box-sizing:border-box;background:linear-gradient(#0A1050,#16249A 34%,#0F1A74)}
+html.tel #fi{height:auto;padding:0 20px calc(104px + env(safe-area-inset-bottom,0px));/* « Remonter » passe toujours au-dessus de la barre du navigateur */box-sizing:border-box;background:linear-gradient(#0A1050,#16249A 34%,#0F1A74)}
 html.tel #fi>*{position:static;width:auto}
 html.tel #fi .aube{display:block;width:393px;height:440px;margin:0 -20px;object-fit:cover}
 html.tel #fi .qr,html.tel #fi .lv{display:none}

@@ -2,7 +2,7 @@
 // ---------- les 14 villes : le rail de l'appli ; on touche une ville, son premier lieu s'ouvre en très grand
 // L'écran se conduit comme « Les 10 spots de Paris » de l'appli v623 (R34Story) : 5 s par lieu ; toucher à droite ou à gauche = lieu suivant ou précédent ; glisser de côté = la ville d'à côté, en cube, sur son premier lieu ;
 // doigt posé = tout s'arrête et repart où c'en était ; vers le bas = la story suit le doigt et retourne dans son rond ; après le dernier lieu, la ville suivante ; après la dernière ville, on revient à la page.
-// La photo prend tout l'écran, debout, bord à bord ; le nom est SUR la photo, en bas à gauche, avec une ombre de texte et sans voile, comme dans l'appli (demande du 28/12 : ici seulement). Aucune minuterie : c'est la barre du haut, en finissant, qui fait avancer.
+// Rangé comme dans l'appli : la ville en haut, la photo debout en 9:16, nette et entière, le nom SUR la photo en bas à gauche, sans voile, les boutons dessous (demande du 28/12 : ici seulement). Aucune minuterie : c'est la barre du haut, en finissant, qui fait avancer.
 // Adresses relues dans le catalogue le 28/12/2026 (70 lieux sur 70), réduites à la rue : elles servent au lien « Y aller ».
 const ADRESSES_TEL={paris:['25 quai du Louvre','Gare de Lyon','19 avenue Kléber','26 av. des Champs-Élysées','3 place du Général Kœnig'],
 berlin:['Alexanderstraße 7','Kurfürstendamm 25','Behrenstraße 37','Mühlenstraße 19','Karl-Marx-Straße 66'],
@@ -140,7 +140,7 @@ function VillesTel(VILLES,FICHES,U,tr,calme){
  const mes=new Set(),plus=(f,l)=>{const b=s('.s-p',f),o=mes.has(l.g);b.setAttribute('aria-pressed',o);b.innerHTML=o?`${t('Ajouté')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`:t('Ajouter à mes spots')};
  const ajoute=()=>{const l=V[c].l[L];mes.has(l.g)?mes.delete(l.g):mes.add(l.g);plus(A,l);if(!calme)s('.s-p').animate([{transform:'scale(.94)'},{transform:'scale(1.03)'},{transform:'none'}],{duration:260,easing:'ease-out'});lance()};
  // le nom tient sur une ligne, jusqu'à 42 px ; trop long pour rester grand, il passe sur deux
- const titre=(e,x)=>{e.textContent=x;e.classList.remove('deux');e.style.fontSize='42px';const l=e.scrollWidth,z=l>353?42*353/l:42;e.classList.toggle('deux',z<31);e.style.fontSize=(z<31?34:z).toFixed(1)+'px'};
+ const titre=(e,x)=>{e.textContent=x;e.classList.remove('deux');e.style.fontSize='42px';const l=e.scrollWidth,m=e.parentNode.clientWidth||300,z=l>m?42*m/l:42;e.classList.toggle('deux',z<31);e.style.fontSize=(z<31?34:z).toFixed(1)+'px'};
  // la face qu'on regarde démarre : sa barre se remplit en cinq secondes, une fois la photo arrivée
  const lance=()=>{barre&&(barre.onfinish=null,barre.cancel());barre=null;S.setAttribute('aria-label',`${V[c].n} : ${V[c].l[L].n}`);
   [[c,L+1],[c,L+2],[c,L-1],[c+1,0],[c-1,0]].forEach(a=>charge(...a));
