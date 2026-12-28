@@ -69,15 +69,9 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #zx svg{width:22px}
 #zs:active, #zx:active{transform:scale(.95)}
 #zs:focus-visible, #zx:focus-visible{outline:3px solid #FF006E;outline-offset:3px}
-.ca{position:absolute;left:0;top:0;z-index:4;width:186px;visibility:hidden;will-change:transform;pointer-events:none}
-.ca span{position:relative;display:block;height:140px;border-radius:15px;overflow:hidden;background:#1B2AA6;box-shadow:0 0 0 1.5px rgba(255,255,255,.7),0 10px 34px rgba(6,9,60,.45)}
-.ca img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
-.ca img.on{opacity:1}
-.ca .ec{position:absolute;inset:0;background:#FF006E;opacity:0}
-.ca b{display:block;font:400 22px/1.05 Bebas;margin-top:10px;white-space:nowrap;text-shadow:0 1px 10px rgba(8,12,70,.9)}
 #lvs{position:absolute;inset:0;z-index:3;visibility:hidden;pointer-events:none}
 #lvs>*{position:absolute}
-#lvs.actif button, #lvs.actif #bar{pointer-events:auto}
+#lvs.actif button{pointer-events:auto}
 .ka{font-family:Kalam;font-weight:700}
 #nom{left:64px;top:92px;font-size:58px;line-height:1}
 #nom i{color:#FF006E;font-style:normal}
@@ -92,11 +86,6 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #tri{left:306px;top:336px;font-size:24px;display:flex;gap:12px;white-space:nowrap}
 #tri i, #prog i{font-style:normal;color:#FF77AE}
 #tri u{text-decoration:none;box-shadow:0 4px 0 #FF006E}
-#dem{left:64px;top:452px;font-size:22px}
-#bar{left:64px;top:486px;width:807px;height:60px;border-radius:20px;background:#fff;color:#0B0B14;display:flex;align-items:center;padding:0 7px 0 18px;font:600 18px/1.2 Inter;cursor:pointer;box-shadow:0 0 0 2.5px #FF006E,0 0 30px rgba(255,0,110,.45)}
-#bar #de{font-style:normal;font-size:22px;margin-right:13px}
-#bar #dx{flex:1}
-#bar em{width:46px;height:46px;border-radius:15px;background:#FF006E;color:#fff;text-align:center;font:600 24px/45px Inter}
 .te{position:absolute;border-radius:38px;padding:7px;background:linear-gradient(135deg,#8C9BFF,#1A2580 30%,#0B1158 70%,#6E7FF0);box-shadow:0 30px 70px rgba(4,7,50,.6)}
 .te>div{position:relative;overflow:hidden;border-radius:32px;background:#13209a}
 #plan{left:932px;top:96px;width:298px;}
@@ -167,9 +156,6 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 :where(.tel) #zi dl{margin:16px 0 12px;gap:8px 12px;font-size:15px}
 :where(.tel) #zs{left:20px;top:768px;width:353px}
 :where(.tel) #zx{right:16px;top:60px}
-:where(.tel) .ca{width:170px}
-:where(.tel) .ca span{height:128px}
-:where(.tel) .ca b{font-size:21px;margin-top:8px}
 :where(.tel) #nom{left:20px;top:78px;font-size:42px}
 :where(.tel) .nu{left:150px;top:86px;gap:0;padding:6px;border-radius:24px}
 :where(.tel) .nu button{width:44px;height:44px;line-height:44px;font-size:22px}
@@ -179,9 +165,6 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 :where(.tel) #envie{font-size:24px;padding-left:12px;padding-right:12px}
 :where(.tel) #prog{left:154px;top:224px;font-size:17.500px;white-space:nowrap}
 :where(.tel) #tri{left:154px;top:256px;font-size:16px;gap:6px}
-:where(.tel) #dem{left:20px;top:352px;font-size:20px}
-:where(.tel) #bar{left:20px;top:384px;width:353px;height:66px;font-size:16px;padding-left:14px}
-:where(.tel) #bar #de{margin-right:10px}
 :where(.tel) #tete{font-size:22px;height:62px}
 :where(.tel) #tete:before{inset:0;background:linear-gradient(#0B1258 74%,rgba(11,18,88,0))}
 :where(.tel) #pil{font-size:18px}
@@ -461,3 +444,89 @@ html:not([data-lang=fr]) :is(h1 span,.so,#vi-s){white-space:nowrap}
 :where(.tel) #fv-n{font-size:42px}:where(.tel) #fv-a{font-size:17px}
 :where(.tel) #fv-s{left:20px;right:20px;width:auto;bottom:26px}
 #vi{min-height:808px}:where(.tel) #vi{min-height:1018px}
+
+/* ---- 28/12 : essayer Livia. Cinq envies ; on en touche une, elle répond avec trois étapes */
+#dit{inset:0}
+#dit>*{position:absolute}
+#ex, #suites, #pt, #etapes{display:none}
+#dem{left:64px;top:446px;font-size:24px}
+.ev{left:64px;top:492px;width:807px;display:grid;grid-template-columns:repeat(5,1fr);gap:13px;list-style:none}
+.ev button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;transition:scale .16s}
+.ev button:active{scale:.97}
+.ev button>span{display:block;height:156px;border-radius:15px;overflow:hidden;background:#1B2AA6;box-shadow:0 0 0 1.5px rgba(255,255,255,.7);transition:box-shadow .2s}
+.ev button[aria-pressed=true]>span{box-shadow:0 0 0 4px #FF006E}
+.ev button:focus-visible>span{box-shadow:0 0 0 4px #fff}
+.ev img{display:block;width:100%;height:100%;object-fit:cover}
+.ev b{display:block;margin-top:11px;font:600 16px/1.3 Inter}
+.ev b i{font-style:normal}
+@media(hover:hover){.ev button:hover>span{box-shadow:0 0 0 3px #fff}.ev button[aria-pressed=true]:hover>span{box-shadow:0 0 0 4px #FF006E}}
+.rep #prog, .rep #tri{display:none}
+.rep #ex{display:block}
+.rep #suites{display:flex}
+.rep #dit{inset:auto;left:296px;top:204px;width:590px;display:flex;flex-direction:column;align-items:flex-start}
+.rep #dit>*{position:static}
+.rep #envie{font-size:29px;line-height:1.2;white-space:normal;text-wrap:balance;padding:12px 22px 7px}
+#ex{margin:13px 0 0 10px;font-size:21px;line-height:1.3}
+#suites{left:306px;top:362px;gap:12px}
+#suites button{all:unset;box-sizing:border-box;cursor:pointer;height:50px;border-radius:25px;padding:1px 26px 0;font:400 22px/50px Bebas;letter-spacing:.02em;white-space:nowrap;text-align:center;transition:scale .16s}
+#suites button:active{scale:.95}
+#suites button:focus-visible{outline:3px solid #FF006E;outline-offset:3px}
+#suites #go{background:#fff;color:#0B0B14}
+#suites #autre{box-shadow:inset 0 0 0 1.5px #fff}
+.inscrit #suites #go{display:none}
+#plan{left:914px;top:90px;width:322px}
+#etapes{list-style:none}
+#etapes li{position:relative}
+#etapes .he{position:absolute;left:0;top:0;width:46px;text-align:center}
+#etapes .he i{display:block;width:24px;height:24px;margin:0 auto;border-radius:50%;background:#FF006E;font:700 13px/24px Inter}
+#etapes .he b{display:block;margin-top:6px;font:400 20px/1 Bebas;letter-spacing:.01em}
+#etapes li:not(:last-child):before{content:"";position:absolute;left:22px;top:58px;bottom:6px;width:2px;border-radius:1px;background:rgba(255,255,255,.45);transform-origin:50% 0}
+#etapes span{display:block;overflow:hidden;background:#1B2AA6}
+#etapes img{display:block;width:100%;height:100%;object-fit:cover}
+#etapes strong{display:block;font:600 16px/1.2 Inter}
+#etapes em{font:400 13.5px/1.3 Inter;white-space:nowrap}
+#etapes em:before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--k);box-shadow:0 0 0 1.5px #fff}
+#etapes u{text-decoration:none;font:600 13.5px/1.3 Inter;color:#3BE477;white-space:nowrap}
+#etapes p{font:400 13.5px/1 Inter;white-space:nowrap}
+/* la table et les verres sont en bas de cette photo */
+.ev img[src*="essai-30."], #etapes img[src*="essai-30."]{object-position:50% 88%}
+/* la réponse arrive étape par étape, en moins d'une seconde */
+#etapes li{opacity:0}
+#etapes.vu li{opacity:1}
+@media(prefers-reduced-motion:no-preference){@keyframes etape{from{opacity:0;transform:translateY(20px)}}@keyframes fil{from{transform:scaleY(0)}}
+#etapes.vu li{animation:etape .42s var(--d) cubic-bezier(.16,.84,.3,1) backwards}
+#etapes.vu li:before{animation:fil .4s calc(var(--d) + 180ms) ease-out backwards}}
+/* ordinateur : dans le téléphone du planificateur */
+:where(.ordi) .rep #plan img[alt^="Dans"], :where(.ordi) .rep #plan>div>img{visibility:hidden}
+:where(.ordi) .rep #pt{display:block;position:absolute;z-index:2;left:0;right:0;top:55px;text-align:center;font:400 25px/1 Bebas;letter-spacing:.02em}
+:where(.ordi) .rep #etapes{display:block;position:absolute;z-index:2;left:8px;right:14px;top:94px}
+:where(.ordi) #etapes li{height:190px;padding-left:52px}
+:where(.ordi) #etapes span{height:91px;border-radius:14px}
+:where(.ordi) #etapes .li3>div{padding:7px 2px 0}
+:where(.ordi) #etapes em, :where(.ordi) #etapes u{display:block;margin-top:2px}
+:where(.ordi) #etapes p{position:absolute;left:54px;bottom:10px}
+/* téléphone : à la place des envies */
+:where(.tel) #plan{display:none}
+:where(.tel) #dem{left:20px;top:316px;font-size:20px}
+:where(.tel) .ev{--r:clamp(50px,calc((var(--vh) - 412px)/5),84px);left:20px;top:350px;width:353px;grid-template-columns:1fr;gap:8px}
+:where(.tel) .ev button{display:flex;align-items:center;gap:14px}
+:where(.tel) .ev button>span{flex:none;width:118px;height:var(--r);border-radius:14px}
+:where(.tel) .ev b{margin:0;font-size:16px}
+:where(.tel) .rep .ev, :where(.tel) .rep #dem{display:none}
+:where(.tel) .rep #dit{left:150px;top:160px;width:230px}
+:where(.tel) .rep #envie{font-size:18px;padding:9px 14px 5px}
+:where(.tel) #ex{margin:9px 0 0 4px;font-size:15.5px}
+:where(.tel) .rep{--r:clamp(66px,calc((var(--vh) - 474px)/3),118px)}
+:where(.tel) .rep #etapes{display:block;left:14px;top:326px;width:366px}
+:where(.tel) #etapes li{height:calc(var(--r) + 25px);padding-left:54px}
+:where(.tel) #etapes .he{width:50px}
+:where(.tel) #etapes li:not(:last-child):before{left:24px}
+:where(.tel) #etapes .li3{height:var(--r);display:flex;align-items:center;gap:12px}
+:where(.tel) #etapes span{flex:none;width:126px;height:var(--r);border-radius:14px}
+:where(.tel) #etapes strong{font-size:17px}
+:where(.tel) #etapes em, :where(.tel) #etapes u{display:block;margin-top:4px;font-size:14px}
+:where(.tel) #etapes p{position:absolute;left:56px;bottom:6px}
+:where(.tel) #suites{left:20px;top:calc(326px + 3*var(--r) + 62px);width:353px}
+:where(.tel) #suites button{flex:1;padding-left:8px;padding-right:8px}
+html[data-lang=en] #etapes .he b{font-size:17px}
+html:not([data-lang=fr]):where(.tel) #etapes span{width:104px}
