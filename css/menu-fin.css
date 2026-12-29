@@ -43,7 +43,7 @@ html.tel #tete{left:0;right:0;height:60px;padding:0 14px 0 16px}html.tel #tete .
 #fi .bas{left:64px;bottom:20px;width:568px;box-sizing:border-box;padding:18px 24px 16px;border-radius:28px;background:#0F1C80;display:grid;grid-template-columns:1fr 104px;column-gap:26px;font:400 14px/1.45 Inter}
 #fi .bas b{display:block;font:400 25px/1.1 Bebas;letter-spacing:.01em}
 #fi .bas a{color:#fff;text-underline-offset:3px}#fi .bas a:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
-#fi .vl b{color:#FF5C9F}#fi .vl p{font:400 26px/1.17 Bebas;letter-spacing:.012em;text-wrap:pretty}#fi .vl a{text-decoration:none;white-space:nowrap}#fi .vl i{font-style:normal;opacity:.55;margin:0 .1em}
+#fi .vl b{color:#FF5C9F}#fi .vl p{font:400 26px/1.17 Bebas;letter-spacing:.012em;text-wrap:pretty}#fi .vl span{white-space:nowrap}#fi .vl a{text-decoration:none}#fi .vl i{font-style:normal;opacity:.55;margin:0 .1em}
 @media(hover:hover){#fi .vl a:hover{color:#FF5C9F}}
 #fi .vl{grid-column:1/3}#fi .qr{grid-column:2;grid-row:2;margin-top:13px;text-align:center;font:600 12px/1.2 Inter}#fi .qr svg{width:104px;height:104px;border-radius:14px;display:block;margin-bottom:6px}
 #fi .ps{grid-column:1;grid-row:2;margin-top:11px;padding-top:11px;border-top:1.5px solid rgba(255,255,255,.16)}#fi .ps p{font:600 15.5px/1.4 Inter;margin-top:3px}#fi .ps small{display:block;font:400 13.5px/1.42 Inter;margin-top:5px}
