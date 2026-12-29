@@ -15,6 +15,7 @@ body{width:var(--w);height:var(--h);overflow:hidden;position:relative;background
 #vue{position:sticky;top:0;width:var(--w);height:var(--h);overflow:hidden;touch-action:pan-y;contain:strict}
 #gl0, #livia{position:absolute;left:0;top:0;width:var(--w);height:var(--h)}
 #livia{pointer-events:none;overflow:hidden;z-index:5}
+#foule{position:absolute;left:calc(-1*var(--x));top:0;width:calc(var(--w) + 2*var(--x));height:var(--h);z-index:5;pointer-events:none}
 #ombre{position:absolute;left:0;top:0;width:200px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(4,6,40,.75),rgba(255,0,110,.45) 45%,rgba(255,0,110,0));transform-origin:0 0;z-index:4;pointer-events:none}
 .bb{font-family:Bebas;font-weight:400;text-transform:uppercase}
 h1, h2{font-family:Bebas;font-weight:400}
@@ -313,7 +314,7 @@ body{overflow:visible}
 :where(.tel) .noms .on small{margin:0;max-height:24px}
 :where(.tel) .chf{display:none}
 body{transform-origin:0 0;transform:var(--tf,none)}
-#hero{position:relative;height:calc(var(--h) + 830px)}
+#hero{position:relative;height:calc(var(--h) + 1004px)}
 #ap{height:var(--h)}
 #fi{height:760px}:where(.tel) #fi{height:var(--h)}
 .tb{width:190px;--he:30px;--hp:42px}.tb span{height:143px}:where(.tel) .tb{width:144px;--he:25px;--hp:34px}:where(.tel) .tb span{height:108px}

@@ -14,18 +14,22 @@ FIN.VS=`#version 300 es
 in vec2 a;out vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}`;
 FIN.FS=`#version 300 es
 precision highp float;precision highp int;in vec2 v;out vec4 o;
-uniform sampler2D I,A,C,K;uniform float T,lod;uniform vec4 L,R,O,Q,V,M;uniform vec3 G;uniform float cl,lu,vu,po,et,ne,pl;
-// C : le ciel, raccord invisible de gauche à droite · K : où il se voit · ne, pl : enseigne et lampe des plantes, 1 allumées, 0 éteintes
+uniform sampler2D I,A,C,K,F;uniform float T,lod,hz;uniform vec4 L,R,O,Q,V,M;uniform vec3 G;uniform float cl,lu,vu,po,et,ne,pl;
+// C : le ciel, raccord invisible de gauche à droite · K : rouge, où il se voit ; vert, la ville ; bleu, ses lumières · hz : la ligne d'horizon · F : le sol devant la porte quand elle est fermée, une vraie image, pas un calcul · ne, pl : enseigne et lampe des plantes, 1 allumées, 0 éteintes
 // V : ce que l'écran montre (coin, taille) · M : où se pose l'image · L : pied de Livia x,y, largeur, hauteur du saut · R : échelle x,y, angle · O : rond x,y, bob haut, bob tourné · Q : dernier appui x,y, âge, force · G : reflet (force, netteté), ombre
 float h1(vec2 p){p=fract(p*vec2(127.1,311.7));p+=dot(p,p+34.5);return fract(p.x*p.y);}
 float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float ca2(float x){return x*x;}
 float ss(float a,float b,float x){return smoothstep(a,b,x);}
 float mg(vec3 c){return ss(.1,.42,min(c.r,c.b*1.2)-c.g);}
 float li(vec3 c){return ss(.08,.32,min(c.r*1.35,c.g)-c.b);}
-float hc=0.;
+float hc=0.;vec3 vi=vec3(0);
 // le ciel glisse, deux nappes à des vitesses différentes : les nuages se défont et se refont au lieu de défiler d'un bloc
-vec3 ciel(vec2 p){float y=clamp((p.y-60.)/640.,.002,.998),o=(no(vec2(p.x*.004+T*.05,p.y*.012-T*.03))-.5)*.035;vec3 a=texture(C,vec2((p.x+T*9.)/1700.,clamp(y+o,.002,.998))).rgb,b=texture(C,vec2((p.x+T*17.)/1700.+.43,clamp(y-o*1.6,.002,.998))).rgb;return mix(mix(a,b,.36),max(a,b),.45)*(1.+.05*sin(T*.21+p.x*.004));}
-vec3 im(vec2 p){vec2 q=(p-M.xy)/M.zw;hc=texture(K,q).r;return mix(texture(I,q).rgb,ciel(p),hc);}
+vec3 ciel(vec2 p){float ex=1700.*clamp((hz-60.)/507.,.62,1.),y=clamp((p.y-60.)/((hz-60.)*1.2),.002,.998),o=(no(vec2(p.x*.004+T*.13,p.y*.012-T*.08))-.5)*.04;vec3 a=texture(C,vec2((p.x+T*27.)/ex,clamp(y+o,.002,.998))).rgb,b=texture(C,vec2((p.x+T*47.)/ex+.43,clamp(y-o*1.6,.002,.998))).rgb;return mix(mix(a,b,.36),max(a,b),.45)*(1.+.05*sin(T*.21+p.x*.004));}
+// la ville en contrebas : ses lumières s'allument quartier par quartier quand la scène arrive, puis quelques fenêtres s'éteignent et se rallument
+vec3 ville(vec3 c,vec2 p){vec2 g=floor(p/vec2(13.,9.)+no(p*.05)*2.);float n=h1(g),n2=h1(g+7.3),t=T-.4-n*7.-1.6*no(p*.012),on=ss(0.,.35,t)*(1.-step(.62,n2)*ss(.90,.915,fract(T/(8.+n*17.)+n*5.)));
+ return c*(1.-vi.b*(1.-on)*.74)*(1.+vi.b*on*(.22+.12*sin(T*(1.+n*2.6)+n2*40.)+.9*exp(-max(t,0.)*2.4)));}
+vec3 im(vec2 p){vec2 q=(p-M.xy)/M.zw;vi=texture(K,q).rgb;hc=vi.r;vec3 c=texture(I,q).rgb;if(vi.g>.01)c=mix(c,ville(c,p),vi.g);return mix(c,ciel(p),hc);}
 float di(vec2 p,vec2 c,float r){return length(p-c)-r;}
 float LB=0.;
 vec4 ca(vec2 q,vec2 c){if(q.x<0.||q.y<0.||q.x>640.||q.y>880.)return vec4(0);return textureLod(A,(q*.58+c*512.+vec2(8.,1.))/1024.,lod+LB);}
@@ -38,36 +42,43 @@ float dedans(vec2 p){// d'où elle sort : ce qui la cache tant qu'elle est encor
  return step(364.,p.x)*step(p.x,495.)*step(p.y,824.)*max(step(745.,p.y),step(di(p,vec2(433.,680.),99.),0.));}
 void main(){vec2 p=V.xy+v*V.zw,e=p;float age=Q.z,cou=exp(-age*2.6)*Q.w,res=sin(T*.95)*.6+sin(T*.41+1.)*.4;
  vec2 rk=(p-Q.xy)/vec2(1.,.32);float rd=length(rk),on=exp(-pow((rd-age*300.)/24.,2.))*exp(-age*2.6)*Q.w*ss(828.,846.,p.y);
- vec3 c=im(p+rk/max(rd,1.)*vec2(1.,.32)*on*11.);float m=mg(c)*(1.-hc),s=ss(822.,840.,p.y),l=li(c)*(1.-hc),d=di(p,vec2(432.,680.),111.);
+ vec3 c=im(p+rk/max(rd,1.)*vec2(1.,.32)*on*11.);float hv=max(hc,vi.g),m=mg(c)*(1.-hv),s=ss(822.,840.,p.y),l=li(c)*(1.-hv),d=di(p,vec2(432.,680.),111.);
   c*=1.+m*(.075*res+.2*cou)+(1.-s)*m*.16*cl;
   c+=m*s*(no(vec2(p.x*.018+T*.12,p.y*.075-T*.33))-.5)*vec3(.34,.03,.24);
   c+=on*(.09+.5*c)*vec3(1.,.42,.86);
   float a=atan(p.y-680.,p.x-432.);c+=l*step(abs(d),14.)*vec3(.42,.5,.2)*pow(max(0.,cos(a+1.57-T*.62)),14.);
-  c+=vec3(1.,0.,.43)*exp(-max(d,0.)*.021)*step(p.y,830.)*step(8.,d)*(.055+.03*res+.09*cou)*(1.-et);
+  c+=vec3(1.,0.,.43)*exp(-max(d,0.)*.021)*ss(842.,806.,p.y)*(1.-hv)*step(8.,d)*(.055+.03*res+.09*cou)*(1.-et);
   c*=1.+l*step(610.,p.x)*(.1*sin(T*.7)+.05*sin(T*1.7+p.y*.02));
   // les lumières de la terrasse : l'enseigne ronde, la lampe des plantes, et là-bas des fenêtres qui s'allument et s'éteignent
   float ri=ss(16.,10.,abs(d));c=mix(c,vec3(.075,.12,.34),l*ri*(1.-ne));c=mix(c,c*vec3(.16,.24,.7)+vec3(0.,.01,.05),l*step(560.,p.x)*(1.-ri)*(1.-pl));
-  c+=vec3(.5,.62,.24)*exp(-abs(d)*.09)*.1*ne*(1.-hc)*step(p.y,812.);
-  {vec2 g=floor(vec2(p.x/9.,p.y/14.));float n=h1(g),f=ss(.42,.6,min(c.r,c.g))*(1.-hc)*step(p.y,640.)*step(540.,p.y)*step(p.x,178.),r=fract(T/(9.+n*13.)+n*7.);c=mix(c,vec3(.07,.1,.32),f*step(.72,r));}
+  c+=vec3(.5,.62,.24)*exp(-abs(d)*.09)*.1*ne*(1.-hv)*ss(830.,800.,p.y);
   // le mot de la fin : deux battants se rejoignent derrière elle, puis la lumière du dedans s'éteint, au mur comme au sol
   float se=min(length(p-vec2(431.8,682.))-99.5,max(max(361.8-p.x,p.x-503.2),max(p.y-824.3,690.-p.y))),k0=1.-ss(-1.2,.6,se),ga=(1.-po)*102.,ec=abs(p.x-432.)-ga;
-  if(po>0.){float b=(p.x-432.-sign(p.x-432.)*ga)/100.,pl=abs(fract((abs(b)*100.+4.)/17.)-.5)*17.;vec3 f=mix(vec3(.085,.13,.5),vec3(.045,.07,.31),ss(585.,824.,p.y))*(1.-.32*(1.-ss(.0,2.2,pl)))*(1.+.18*ss(5.,8.,pl));
-   f+=vec3(1.,.05,.5)*exp(-max(ec,0.)*.16)*(1.-et)*.75;f*=1.-.5*ss(-9.,0.,se);f=mix(f,vec3(.02,.03,.16),(1.-ss(.4,1.5,abs(p.x-432.)))*et);
+  // au sol, la flaque de lumière se resserre avec les battants, puis s'éteint ; dessous, le même carrelage mouillé, sans aucune coupure
+  if(po>0.&&p.y>814.){float fl=abs(p.x-432.),w=16.+(p.y-824.)*.12,pa=(1.-et)*mix(ss(ga+w,ga-w,fl),1.,(1.-po)*(1.-po)),y=ss(822.,828.,p.y);vec2 z=(p-vec2(222.,812.))/vec2(420.,213.);z+=(vec2(no(vec2(p.x*.02,p.y*.045-T*.5)),no(vec2(p.x*.02+9.,p.y*.05+T*.4)))-.5)*vec2(.009,.008)*ss(824.,870.,p.y);
+   vec3 b=texture(F,z).rgb;float v=ss(.06,.3,b.g-max(b.r*.8,b.b*.75));b=mix(b,vec3(.05,.09,.4),v*(1.-ne)*.8);c=mix(c,b,(1.-pa)*y*ss(0.,.16,min(z.x,1.-z.x)));}
+  // les battants : de la tôle cannelée, brossée, qui prend un peu du soir et de l'anneau citron
+  if(po>0.&&se<2.){float b=(p.x-432.-sign(p.x-432.)*ga)/100.,r=fract((abs(b)*100.+3.)/14.)*2.-1.,ro=sqrt(max(0.,1.-r*r)),h=ss(585.,824.,p.y);
+   vec3 f=mix(vec3(.115,.165,.60),vec3(.045,.066,.31),h)*(.52+.56*ro);f+=vec3(.20,.25,.62)*exp(-ca2((r+.38)/.24))*(.34-.22*h);
+   f*=.93+.14*no(vec2(p.x*1.7,p.y*.035))+.07*(no(vec2(p.x*.5,p.y*.6))-.5);f+=vec3(.16,.16,.46)*exp(-ca2((abs(b)-.42)/.26))*(.40-.30*h);
+   f+=vec3(.34,.05,.30)*exp(-ca2((p.y-606.)/46.))*.16;f+=vec3(.42,.55,.16)*exp(se*.11)*.20*ne*ss(790.,700.,p.y);
+   f+=vec3(1.,.05,.5)*exp(-max(ec,0.)*.12)*(1.-et)*.75;f*=mix(1.,.42,ss(-13.,0.,se));f*=1.-.55*ss(812.,824.,p.y);f=mix(f,vec3(.012,.02,.11),(1.-ss(.5,1.8,abs(p.x-432.)))*po);
    c=mix(c,f,k0*ss(-.8,.8,ec));}
-  float gr=max(c.r,c.b)*.62;c=mix(c,vec3(gr*.2,gr*.27,gr*.86+.02),et*m*(1.-k0)*max(ss(824.,832.,p.y)*ss(330.,230.,abs(p.x-432.)),ss(40.,12.,d)));c*=1.-et*l*.1;
+  // au mur, le carrelage autour de l'anneau perd son rose avec la lumière
+  float gr=max(c.r,c.b)*.62;c=mix(c,vec3(gr*.2,gr*.27,gr*.86+.02),et*max(m,ss(7.,1.,se)*ss(.02,.12,c.r-c.g*1.2))*(1.-k0)*max(ss(40.,12.,d),ss(9.,2.,se))*ss(834.,827.,p.y));c*=1.-et*l*.1;
  // Livia : ombre posée, reflet, puis elle
- if(vu>0.&&L.z>1.){float w=L.z,z=L.w,q=1./(1.+z/w*2.2),D=cl>.5?dedans(p)*ss(-1.,1.,(1.-po)*102.-abs(p.x-432.)):1.,F=D;vec2 k=p-vec2(L.x,L.y+w*.012);
-  float ob=exp(-dot(k/vec2(w*.17,w*.034),k/vec2(w*.17,w*.034)))*.75+exp(-dot(k/vec2(w*.46,w*.1),k/vec2(w*.46,w*.1)))*.42;c*=1.-F*G.z*q*ob*vu;
-  if(G.x>0.&&p.y>L.y-4.){vec2 r=vec2(p.x,2.*L.y-p.y);float y=p.y-L.y;r.x+=(no(vec2(p.x*.05,p.y*.11-T*1.1))-.5)*G.y*min(1.,y*.02)*w*.06;r.y-=(no(vec2(p.y*.09,T*.8))-.5)*G.y*2.;LB=G.y*.9+1.6*min(1.,y/w);vec4 f=livia(r);LB=0.;// reflet
-   float a=F*G.x*vu*exp(-y/w*1.15);c=mix(c,c*.3+f.rgb*vec3(.86,.78,1.)*.86,f.a*a);}
+ if(vu>0.&&L.z>1.){float w=L.z,z=L.w,q=1./(1.+z/w*2.2),D=cl>.5?dedans(p)*ss(-1.,1.,(1.-po)*102.-abs(p.x-432.)):1.,FF=D;vec2 k=p-vec2(L.x,L.y+w*.012);
+  float ob=exp(-dot(k/vec2(w*.17,w*.034),k/vec2(w*.17,w*.034)))*.75+exp(-dot(k/vec2(w*.46,w*.1),k/vec2(w*.46,w*.1)))*.42;c*=1.-FF*G.z*q*ob*vu;
+  if(G.x>0.&&p.y>L.y-4.){vec2 r=vec2(p.x,2.*L.y-p.y);float y=p.y-L.y;r.x+=(no(vec2(p.x*.05,p.y*.11-T*1.1))-.5)*G.y*min(1.,y*.02)*w*.06;r.y-=(no(vec2(p.y*.09,T*.8))-.5)*G.y*2.;LB=G.y*.9+1.6*min(1.,y/w);vec4 f=livia(r);LB=0.;// reflet : il se perd dans le mouillé avant le bas de l'image, jamais coupé
+   float a=FF*G.x*vu*exp(-y/w*1.35)*ss(0.,46.,V.y+V.w-p.y);c=mix(c,c*.3+f.rgb*vec3(.86,.78,1.)*.86,f.a*a);}
   vec4 f=livia(p)*D*vu;c=f.rgb+c*(1.-f.a);}
  o=vec4(c+(h1(gl_FragCoord.xy*.013)-.5)/255.,1.);}`;
 
 function FinTel(R,{calme,tr,BASE,DEF}){const D=document,OR=!window.Page.TEL,F=window.__fin,poster=R.querySelector('.aube'),B=D.createElement('div'),cv=D.createElement('canvas');
  B.className='fin-s';B.setAttribute('role','img');poster.replaceWith(B);RemonteTel(R,{calme,BASE,DEF});const af=D.createElement('img');af.alt='';B.append(af,cv);
- const src=`${BASE}img/m/fin-${OR?'o':2}.webp`;let s=FIN.S[1];
+ const src=`${BASE}img/m/fin-${OR?'vo':'vt'}.webp`;let s=FIN.S[1];
  // l'image large (1280 × 800) garde les repères de l'image d'origine : 0,86 de sa taille, posée à 564,5 du bord. Sur un écran plus large, elle grandit et rogne du ciel
- const VUE=[0,s.oy,832,931.5],IMG=[0,s.oy,832,931.5];let LA=393,HA=440;const large=()=>{const x=window.Page.x,z=(1280+2*x)/1280;LA=1280+2*x;HA=800;VUE.splice(0,4,-656.4,s.oy+930.2*(1-1/z),1488.4,930.2/z);IMG.splice(0,4,-656.4,s.oy,1488.4,930.2)};if(OR)large();
+ const VUE=[0,s.oy,832,931.5],IMG=[0,s.oy,832,931.5];let LA=393,HA=440;const large=()=>{const x=window.Page.x,z=(1280+2*x)/1280;LA=1280+2*x;HA=800;if(window.Page.ET){/* fenêtre étroite : la hauteur entière, la porte au milieu */const l=930.2*LA/800;VUE.splice(0,4,432-l/2,s.oy,l,930.2);IMG.splice(0,4,-656.4,s.oy,1488.4,930.2);return}VUE.splice(0,4,-656.4,s.oy+930.2*(1-1/z),1488.4,930.2/z);IMG.splice(0,4,-656.4,s.oy,1488.4,930.2)};if(OR)large();
  const dit=()=>{B.setAttribute('aria-label',tr(s.nom)+'. '+tr(s.phrase))};
  const k=Math.min(2.5,Math.max(1.5,(devicePixelRatio||1)*((window.Page||{}).e||1)));const taille=()=>{const z=OR?Math.min((devicePixelRatio||1)*window.Page.e,2560/LA):k;cv.width=Math.round(LA*z);cv.height=Math.round(HA*z)};taille();
  const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'low-power'});
@@ -76,13 +87,13 @@ function FinTel(R,{calme,tr,BASE,DEF}){const D=document,OR=!window.Page.TEL,F=wi
  const sh=(t,x)=>{const s=gl.createShader(t);gl.shaderSource(s,x);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
  const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,FIN.VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FIN.FS));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(P));gl.useProgram(P);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(P,'a'),2,gl.FLOAT,false,0,0);gl.viewport(0,0,cv.width,cv.height);
- const u=new Proxy({},{get:(o,n)=>o[n]!==undefined?o[n]:(o[n]=gl.getUniformLocation(P,n))});['I','A','C','K'].forEach((n,i)=>gl.uniform1i(u[n],i));
+ const u=new Proxy({},{get:(o,n)=>o[n]!==undefined?o[n]:(o[n]=gl.getUniformLocation(P,n))});['I','A','C','K','F'].forEach((n,i)=>gl.uniform1i(u[n],i));
  const tex=(u0,im,mip,tour)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u0);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!!mip);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);if(mip)gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,tour?gl.REPEAT:gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t};
  // les tracés d'origine de Livia, en quatre calques : dos du bob, corps, rond, bob
  {const K='#0B0709',M='#FF006E',c=D.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');g.lineJoin='round';
   [[0,0,'M29 299C11 312 16 325 26 333C40 346 56 353 84 358L556 358C584 353 600 346 614 333C624 325 629 312 611 299Z',M,19],[1,0,'M320 842L195 675C140 600 77 480 77 385C77 240 185 150 320 150C455 150 563 240 563 385C563 480 500 600 445 675Z','#FFFFFF',28],[0,1,'M405.500 381A85.500 85.500 0 1 1 234.500 381A85.500 85.500 0 1 1 405.500 381Z',M,14],[1,1,'M111 182L133 98C148 45 230 16 320 16C410 16 492 45 507 98L529 182C470 156 390 142 320 142C250 142 170 156 111 182Z',M,20],[1,1,'M111 180L42 262C27 278 17 290 17 304C110 252 220 226 320 226C420 226 530 252 623 304C623 290 613 278 598 262L529 180C470 156 390 142 320 142C250 142 170 156 111 180Z',M,20]].forEach(([x,y,d,f,w])=>{g.setTransform(.58,0,0,.58,x*512+8,y*512+1);const q=new Path2D(d);g.fillStyle=f;g.strokeStyle=K;g.lineWidth=w;g.fill(q);g.stroke(q)});tex(1,c,true)}
  // ---- Livia : élan, vol, écrasement ; le rond part le premier, le bob arrive le dernier
- let T=0,x,y,w,z,i,att,vol,co,vco,h,vh,a,va,ex,ey,vx,vy,px,cl,fini,qx,qy,qa,qf,cib,tc,ge=0,po=0,et=0,ch=0,ac=null,at=0,ai=0,pro=3.2,la=false,gr=0;
+ let T=calme?60:0,x,y,w,z,i,att,vol,co,vco,h,vh,a,va,ex,ey,vx,vy,px,cl,fini,qx,qy,qa,qf,cib,tc,ge=0,po=0,et=0,ch=0,ac=null,at=0,ai=0,pro=3.2,la=false,gr=0;
  // la vie du bar, sans fin et sans régularité : hasard propre à la page, délais jamais égaux
  let hz=1;const al=()=>{const v=Math.sin(++hz*12.9898)*43758.5453;return v-Math.floor(v)};
  const LUM=[{v:1,p:5,o:0,d:0},{v:1,p:9.5,o:0,d:0}],lampe=(k,dt)=>{const l=LUM[k];if(l.o>0){l.o-=dt;const a=l.d-l.o;l.v=l.o<=0?1:a<.3?(a<.07||a>.14&&a<.2?.08:.85):l.o<.34?(l.o>.24||l.o<.12?.8:.12):.05}else{l.v=1;l.p-=dt;if(l.p<=0){l.d=l.o=1.3+al()*2.2;l.p=(k?9:7)+al()*9}}};
@@ -111,7 +122,7 @@ function FinTel(R,{calme,tr,BASE,DEF}){const D=document,OR=!window.Page.TEL,F=wi
   const dx=cib[0]-x,dy=cib[1]-(y-w*.76-z),l=Math.hypot(dx,dy)||1,q=Math.min(1,l/(w*1.1)),tx=dx/l*q*50,ty=dy/l*q*(dy<0?18:44);vx+=((tx-ex)*190-vx*22)*dt;vy+=((ty-ey)*190-vy*22)*dt;ex+=vx*dt;ey+=vy*dt;
   const v=px===null?0:Math.max(-900,Math.min(900,(x-px)/Math.max(dt,.004)));px=x;va+=((dx/l*q*.05+Math.sin(T*1.25)*.028+v/900*.2-a)*60-va*9)*dt;a+=va*dt};
  const f3=(n,...v)=>gl['uniform'+v.length+'f'](u[n],...v);
- const rend=()=>{const re=calme?0:Math.sin(T*2.1)*.012,g=s.ref||[.3,1,.8];f3('T',T);f3('V',...VUE);f3('M',...IMG);f3('L',x,y,w,z);f3('R',1-co*.72-re*.7,1+co+re,a+ch*.085,0);f3('O',ex,ey+ch*16,h*630/w+ch*128,(ex*.045+vx*.004)/57.3-ch*.3);f3('po',po);f3('et',et);f3('Q',qx,qy,qa,qf);f3('G',...g);f3('cl',cl);f3('lu',s.lum*(1-et*.8));f3('vu',la?0:1);f3('ne',LUM[0].v);f3('pl',LUM[1].v);f3('lod',Math.max(0,Math.log2(.58*630/w/(cv.width/VUE[2]))));gl.drawArrays(gl.TRIANGLES,0,3)};
+ const rend=()=>{const re=calme?0:Math.sin(T*2.1)*.012,g=s.ref||[.3,1,.8];f3('T',T);f3('hz',OR?567:376.7);f3('V',...VUE);f3('M',...IMG);f3('L',x,y,w,z);f3('R',1-co*.72-re*.7,1+co+re,a+ch*.085,0);f3('O',ex,ey+ch*16,h*630/w+ch*128,(ex*.045+vx*.004)/57.3-ch*.3);f3('po',po);f3('et',et);f3('Q',qx,qy,qa,qf);f3('G',...g);f3('cl',cl);f3('lu',s.lum*(1-et*.8));f3('vu',la?0:1);f3('ne',LUM[0].v);f3('pl',LUM[1].v);f3('lod',Math.max(0,Math.log2(.58*630/w/(cv.width/VUE[2]))));gl.drawArrays(gl.TRIANGLES,0,3)};
  // ---- la marche : rien ne tourne hors de l'écran ; la sortie part quand la moitié de l'image est visible
  let vis=false,parti=false,der=0,tourne=0,charge=false,pair=0,lent=16,peine=0,av=0;
  const boucle=t=>{tourne=0;if(!vis||D.hidden||!charge){av=0;return}
@@ -121,7 +132,7 @@ function FinTel(R,{calme,tr,BASE,DEF}){const D=document,OR=!window.Page.TEL,F=wi
   let dt=der?Math.min(.05,(t-der)/1000):.016;der=t;
   if(!parti)dt=0;T+=parti?0:.016;if(F.fige===undefined)vie(dt);rend();calme||suite()};
  const suite=()=>{if(!tourne)tourne=requestAnimationFrame(boucle)};
- const im3=[src,`${BASE}img/m/ciel.webp`,`${BASE}img/m/fin-m${OR?'o':1}.webp`].map(n=>{const i=new Image;i.src=n;return i.decode().then(()=>i)});Promise.all(im3).then(([a,b,c])=>{tex(0,a);tex(2,b,false,true);tex(3,c);charge=true;pose();rend();B.classList.add('pret');der=0;suite()},secours);dit();
+ const im3=[src,`${BASE}img/m/ciel.webp`,...['k','f'].map(l=>`${BASE}img/m/fin-${l}${OR?'o':'t'}.webp`)].map(n=>{const i=new Image;i.src=n;return i.decode().then(()=>i)});Promise.all(im3).then(([a,b,c,d])=>{tex(0,a,true);tex(2,b,false,true);tex(3,c,true);tex(4,d);charge=true;pose();rend();B.classList.add('pret');der=0;suite()},secours);dit();
  F.change=()=>{if(!charge)return;parti=vis&&moitie;pose();rend();der=0;suite()};
  // pour les planches de contrôle : avance la scène d'un temps exact
  F.film=ms=>{F.fige=1;vis=parti=true;for(let j=0;j<ms/8;j++)vie(.008);rend()};F.zero=()=>{F.fige=1;T=0;pose();rend()};F.pieds=()=>[x,y,w,z].map(v=>+v.toFixed(1));

@@ -1,8 +1,7 @@
 /* Ordinateur, 29/12/2026 : le toit, chez Livia, l'appli jouable, les stories et la fin, dessinés en 1280 × 800. Rien ici ne touche le téléphone (tout est sous html.ordi). */
-/* --- le toit : « Bienvenue à », les lettres dans le sol, chaque lieu tenu par son fil --- */
-html.ordi .m-o{display:none}html.ordi .m-t{display:block}
+/* --- le toit : le titre, les lettres dans le sol, chaque lieu tenu par son fil --- */
+html.ordi #mot{top:28px}html.ordi .m-o{display:none}html.ordi .m-t{display:block}
 html.ordi .sol{display:block;position:absolute;opacity:0;will-change:opacity}
-html.ordi #mot h2 small{margin-bottom:12px}
 html.ordi .tb em{position:absolute;left:calc(50% + 20px);top:7px;font-size:25px}html.ordi .tb[data-l="158"] em{left:auto;right:calc(50% + 20px)}
 html.ordi .tb s{width:3px;margin:0 0 -10px -1.5px;background:#C9D3FF}
 html.ordi .tb s:before{left:-5px;top:-4px;width:13px;height:13px;background:#FF006E;box-shadow:0 0 0 2.5px #fff}
@@ -19,7 +18,7 @@ html.ordi #envie:before{content:'';position:absolute;left:-17px;top:calc(50% - 1
 html.ordi #lt .l-mot{left:var(--ol);max-width:222px;padding:15px 20px 10px;border-radius:24px;font-size:25px}
 html.ordi #lt .l-pt{left:var(--ol);height:60px;padding:0 26px;gap:9px;border-radius:30px}html.ordi .l-pt b{width:12px;height:12px}
 html.ordi #lt .l-ex button{width:58px;height:58px}
-html.ordi .l-ex i{font-size:29px;line-height:59px}
+html.ordi .l-ex svg{left:-39px;top:-39px;width:78px;height:102.3px}html.ordi .l-ex b{left:-25px;top:-25px;width:50px;font-size:27px;line-height:51px}
 html.ordi .l-dem{left:var(--ol);right:auto;bottom:auto;top:calc(var(--oe) - 74px);width:250px;height:0}
 html.ordi .l-dem p{right:auto;left:0;max-width:222px;padding:13px 18px!important;border-radius:24px 24px 24px 6px;font-size:18px;line-height:1.25}
 html.ordi .l-car{left:var(--cl);width:var(--cw);cursor:grab}
@@ -41,7 +40,7 @@ html.ordi .l-fl svg{width:26px;fill:none;stroke:#1B2FA0;stroke-width:3;stroke-li
 html.ordi #lt .l-fl.g{left:calc(var(--cl) - 28px)}html.ordi #lt .l-fl.d{left:calc(var(--cl) + var(--cw) - 28px)}
 html.ordi #lt:not([data-m=plan]) .l-fl{opacity:0;visibility:hidden}
 html.ordi #lvs.actif #lt .l-car,html.ordi #lvs.actif #lt button{pointer-events:auto}
-@media(hover:hover){html.ordi #lt .l-fl:hover{scale:1.1}html.ordi .l-ex button:hover i{scale:1.14;box-shadow:0 0 0 4px #FF006E,0 8px 20px rgba(4,6,46,.5)}html.ordi .c:hover em{background:#FF006E}html.ordi .l-barre:hover{box-shadow:inset 0 0 0 2px #fff}}
+@media(hover:hover){html.ordi #lt .l-fl:hover{scale:1.1}html.ordi .l-ex button:hover i{scale:1.16}html.ordi .l-ex button:hover path{stroke:#FF006E}html.ordi .l-ex [data-on]:hover path{stroke:#fff}html.ordi .c:hover em{background:#FF006E}html.ordi .l-barre:hover{box-shadow:inset 0 0 0 2px #fff}}
 /* --- chez Livia, la soirée en trois étapes : elle est à gauche, le téléphone à droite, comme sur le site d'avant, dans le nouveau décor --- */
 html.ordi .soir .l-car{display:none}
 html.ordi .soir .l-tel{position:absolute;left:909px;top:88px;width:322px;height:686px;box-sizing:border-box;padding:9px;border-radius:52px;background:#07081C;box-shadow:0 0 0 2px #5D6BD0,0 0 0 5px #B9C4FF,0 0 0 6.5px #3A48B4,0 40px 80px rgba(4,7,50,.65);opacity:0;visibility:hidden}
@@ -152,3 +151,53 @@ html.ordi .rm-cl{left:calc(-1*var(--x));right:calc(-1*var(--x))}
 html.ordi .rm-r{width:52px}html.ordi .rm-ca2{left:auto;right:12px;transform-origin:100% 0}
 @media(hover:hover){html.ordi .rm-b:hover{background:#fff;color:#0B1258}html.ordi .rm-b:hover svg{stroke:#0B1258}}
 html.ordi .a-p [aria-pressed=true] small{padding-bottom:8px;max-height:58px}
+/* ================= fenêtre d'ordinateur étroite, plus haute que large ou presque (dès 560 px, avec une souris). Le même dessin à la hauteur de la fenêtre, on n'en voit que le milieu :
+   --x est négatif, --v est la largeur vue, --g la marge de gauche. Images bord à bord, titres en haut, rien dans une colonne perdue ================= */
+html.ordi.etroit{--g:calc(26px - var(--x))}
+html.etroit #tete{left:calc(-1*var(--x));right:calc(-1*var(--x));padding:0 26px}
+html.etroit #tete:before{left:0;right:0}
+html.etroit #tete>span{font-size:min(24px,calc(var(--v)*.034))}
+/* le premier écran : le titre sur une ligne, la façade entière dessous */
+html.etroit #t{left:var(--g);right:var(--g);width:auto;top:78px}
+html.etroit #t h1{font-size:calc((var(--v) - 52px)/8.2);line-height:.95;white-space:nowrap}html.etroit #t h1 span{display:inline}
+html.etroit #t .so{margin:4px 0 16px;font-size:18px}
+html.etroit #t form{max-width:560px}
+html.etroit #entrer{left:var(--g)}
+/* le toit */
+html.etroit #mot h2{font-size:min(110px,calc((var(--v) - 56px)/8.2))}html.etroit:not([lang=fr]) #mot h2{font-size:min(110px,calc((var(--v) - 56px)/9.2))}
+html.etroit #mot{top:66px}html.etroit #mot p{gap:min(24px,calc(var(--v)*.022));font-size:min(19px,calc(var(--v)*.0245));margin-top:8px}
+html.etroit #zp{left:var(--g)!important;top:92px!important;width:calc(var(--v) - 52px)!important;height:360px!important}
+html.etroit #zi{left:var(--g);top:478px;width:calc(var(--v) - 52px)}html.etroit #zn{font-size:46px;margin:6px 0 8px}html.etroit #zi dl{margin:10px 0 8px;gap:4px 14px}
+html.etroit #zs{left:var(--g);top:726px}html.etroit #zg{left:calc(var(--g) + 196px);top:726px}html.etroit #zx{right:var(--g);top:24px}
+html.etroit .tb:nth-of-type(-n+2){z-index:3}/* le fil du dessous passe derrière la photo du dessus */
+/* chez Livia : elle à gauche, le téléphone à droite, la barre dessous */
+html.etroit #envie{max-width:calc(1280px + var(--x) - var(--ol) - 18px);padding:18px 26px 11px;font-size:38px}
+html.etroit .l-barre{left:var(--g);width:calc(var(--v) - 52px);top:718px}
+html.etroit .soir .l-tel{left:auto;right:calc(22px - var(--x));top:82px;transform-origin:100% 0;scale:var(--tz)}
+html.ordi.etroit .soir .l-dem{left:var(--g);top:190px;width:var(--dl)}html.ordi.etroit .soir .l-dem p{max-width:var(--dl);font-size:28px;padding:14px 22px 9px!important}
+html.ordi.etroit .soir #lt .l-mot{left:var(--g);top:232px;max-width:var(--dl);padding:0 0 0 6px;font-size:21px}
+/* l'appli */
+html.etroit #ap h2{left:var(--g);top:104px;font-size:calc(var(--v)*.08)}html.etroit #ap h2 small{font-size:min(34px,calc(var(--v)*.036));margin-bottom:10px}
+html.etroit .a-tel{left:auto;right:calc(28px - var(--x));top:86px;transform-origin:100% 0;scale:var(--az)}html.ordi.etroit .a-tel:active{scale:var(--az)}
+html.ordi.etroit .a-p{left:var(--g);top:calc(134px + var(--v)*.2);width:var(--al);gap:4px}
+html.ordi.etroit .a-p button{grid-template-columns:42px 1fr;column-gap:13px;min-height:46px}html.ordi.etroit .a-p i{width:42px;height:42px}html.ordi.etroit .a-p svg{width:21px;height:21px}
+html.ordi.etroit .a-p b{font-size:min(34px,calc(var(--v)*.038))}html.ordi.etroit .a-p small{font-size:15px}html.ordi.etroit .a-p [aria-pressed=true] small{max-height:62px}
+html.etroit .chf{left:var(--g);top:auto;bottom:34px;width:var(--al);gap:0 min(20px,calc(var(--v)*.022));white-space:nowrap;font-size:min(15px,calc(var(--v)*.0212))}html.etroit .chf b{font-size:min(26px,calc(var(--v)*.037))}
+html.etroit .a-lv{left:calc(var(--g) + 2px);bottom:84px;width:66px}html.etroit .a-bulle{left:calc(var(--g) + 84px);bottom:124px;max-width:calc(var(--al) - 108px);padding:11px 16px;font-size:16px}
+/* la fiche d'un lieu : deux colonnes égales, la photo debout */
+html.etroit .o-gal{left:var(--g);width:calc(var(--v)*.45)}html.ordi.etroit .seule .a-ph img{width:calc(var(--v)*.45)}
+html.ordi.etroit .seule .a-lieu .a-roule{left:calc(var(--g) + var(--v)*.45 + 22px);right:calc(8px - var(--x));padding-right:16px}
+html.ordi.etroit .seule .a-co h3{font-size:44px}html.ordi.etroit .seule .a-lieu .a-ferme{right:var(--g)}html.ordi.etroit .seule .a-lieu .a-x{left:var(--g)}
+html.ordi.etroit .seule .a-act{transform-origin:0 0;scale:var(--fz)}html.ordi.etroit:not([lang=fr]) .seule .a-act{scale:calc(var(--fz)*.86)}
+/* les villes : deux rangées de sept, puis les cinq lieux */
+html.etroit #vi{padding:84px var(--g) 30px}
+html.etroit #vi-r{flex-wrap:wrap;margin:10px 0 0}html.etroit #vi-r button{width:14.28%}html.etroit #vi-r b{font-size:min(17px,calc(var(--v)*.0225));letter-spacing:.02em}
+html.etroit #vi-g{grid-template-columns:1.3fr 1fr 1fr;gap:14px 16px}html.etroit #vi-g b{font-size:22px}
+html.etroit #story.o-st .s-x{right:24px}html.etroit .o-v>b{display:none}
+/* la fin */
+html.etroit #fi{grid-template-columns:minmax(0,560px);justify-content:center;grid-template-rows:836px auto auto auto;padding:0 var(--g) 64px}
+html.etroit #fi h2{left:var(--g);right:var(--g);top:88px;font-size:min(104px,calc(var(--v)*.118));text-align:center}
+html.etroit #fi .fo{left:50%;margin-left:calc(-1*min(268px,var(--v)/2 - 26px));width:min(536px,calc(var(--v) - 52px));top:calc(100px + min(183px,var(--v)*.208))}
+html.etroit #fi .fo .ok{margin-inline:auto;font-size:15px;text-align:center}
+html.etroit #fi .qr{display:none}
+html.etroit #fi>.rm{grid-column:1;grid-row:3;margin:44px 0 0;justify-self:center}html.etroit #fi .li{grid-row:4}
