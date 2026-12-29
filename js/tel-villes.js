@@ -2,7 +2,7 @@
 // ---------- les 14 villes : le rail de l'appli ; on touche une ville, son premier lieu s'ouvre en très grand
 // L'écran se conduit comme « Les 10 spots de Paris » de l'appli v623 (R34Story) : 5 s par lieu ; toucher à droite ou à gauche = lieu suivant ou précédent ; glisser de côté = la ville d'à côté, en cube, sur son premier lieu ;
 // doigt posé = tout s'arrête et repart où c'en était ; vers le bas = la story suit le doigt et retourne dans son rond ; après le dernier lieu, la ville suivante ; après la dernière ville, on revient à la page.
-// Rangé comme dans l'appli : la ville en haut, la photo debout en 9:16, nette et entière, le nom SUR la photo en bas à gauche, sans voile, les boutons dessous (demande du 28/12 : ici seulement). Aucune minuterie : c'est la barre du haut, en finissant, qui fait avancer.
+// La photo prend tout l'écran visible, bord à bord (demande du 29/12) : la ville et la croix en haut, le nom, la phrase et les boutons en bas, posés dessus, sans voile. Aucune minuterie : c'est la barre du haut, en finissant, qui fait avancer.
 // Adresses relues dans le catalogue le 28/12/2026 (70 lieux sur 70), réduites à la rue : elles servent au lien « Y aller ».
 const ADRESSES_TEL={paris:['25 quai du Louvre','Gare de Lyon','19 avenue Kléber','26 av. des Champs-Élysées','3 place du Général Kœnig'],
 berlin:['Alexanderstraße 7','Kurfürstendamm 25','Behrenstraße 37','Mühlenstraße 19','Karl-Marx-Straße 66'],
@@ -108,9 +108,10 @@ function VillesTel(VILLES,FICHES,U,tr,calme){
  const q=i=>document.getElementById(i),r=q('vi-r'),G=q('vi-g'),DEF=q('def'),X=s=>TelOutils.echappe(s).replace(/"/g,'&quot;'),borne=(v,a,b)=>Math.max(a,Math.min(b,v));
  const MOTS={en:{'Y aller':'Take me there','Précédent':'Previous','Fermer':'Close','Voir les lieux :':'See the spots:','Suivant':'Next','Ajouter à mes spots':'Add to my spots','Ajouté':'Added','Centre-ville':'City centre'},es:{'Y aller':'Cómo llegar','Précédent':'Anterior','Fermer':'Cerrar','Voir les lieux :':'Ver los sitios:','Suivant':'Siguiente','Ajouter à mes spots':'Añadir a mis spots','Ajouté':'Añadido','Centre-ville':'Centro'}}[window.S105L]||{},t=s=>MOTS[s]||tr(s);
  const TEINTE={Rooftop:'#2563EB',Resto:'#16A34A',Bar:'#FF2E2E',Club:'#FF00AE'},LG={en:1,es:2}[window.S105L]||0,ARR=q=>{const n=parseInt(q);return !/^\d+er?$/.test(q)||!LG?t(q):LG===2?'Distrito '+n:n+(['th','st','nd','rd'][n>3?0:n])+' arr.'};
- const K=(k,i)=>{const[x,h,b]=CADRE_TEL[k].split(',')[i].split(' ');return{x:x+'%',f:`linear-gradient(#${h},#${b})`}};// essai.py cherche encore le texte « `mini-${ » dans ce fichier : les vignettes d'attente ont disparu, rien à remplacer
+ const K=(k,i)=>{const[x,h,b]=CADRE_TEL[k].split(',')[i].split(' ');return{x:x+'%',h:'#'+h,f:`linear-gradient(#${h},#${b})`}};// essai.py cherche encore le texte « `mini-${ » dans ce fichier : les vignettes d'attente ont disparu, rien à remplacer
  const V=VILLES.map(([k,n,l])=>({k,n:tr(n),l:l.map(([a,m],i)=>({n:a.replace(/ x The Social Hub| – Maison.*/,''),c:TEINTE[m.split(' · ')[0]],m:(([c,q])=>`${c} · ${tr(n)}${/^\d/.test(q)?' ':', '}${q}`)(tr(m).split(' · ')),a:tr(FICHES[k][i][0]),
   go:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${a}, ${ADRESSES_TEL[k][i]}, ${n}`),g:U(`../m/spot-${k}-${i+1}`),k:K(k,i)})).concat(PLUS_TEL[k].split('\n').map((x,i)=>{const[a,c,q,ad,...p]=x.split('|'),z=ARR(q);return{n:a,c:TEINTE[c],m:`${tr(c)} · ${tr(n)}${/^\d/.test(z)?' ':', '}${z}`,a:p[LG],go:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${a}, ${ad}, ${n}`),g:U(`../m/spot-${k}-${i+6}`),k:K(k,i+5)}}))}));
+ if(!window.Page.TEL)return VillesOrdi({V,VILLES,t,tr,U,X,calme,DEF,LG});// ordinateur : les cinq cartes et la story en grand écran (ordi.js), avec les mêmes lieux
  const DUREE=5000;let c=0,L=0;
 
  // le rail : un rond par ville, son tour se dessine la première fois qu'on arrive ici
@@ -125,7 +126,7 @@ function VillesTel(VILLES,FICHES,U,tr,calme){
  const S=document.createElement('div');S.id='story';S.hidden=true;S.setAttribute('role','dialog');S.setAttribute('aria-modal','true');
  const face=`<div class="s-i"></div><button type="button" class="s-g" aria-label="${t('Précédent')}"></button><button type="button" class="s-d" aria-label="${t('Suivant')}"></button><div class="s-e"><div class="s-b" aria-hidden="true"></div><div class="s-h"><img alt="" draggable="false"><p><b></b><small></small></p><button type="button" class="s-x" aria-label="${t('Fermer')}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div><div class="s-t" aria-live="polite"><h2 class="t" translate="no"></h2><p><i></i><span></span></p><b></b></div><div class="s-a"><button type="button" class="s-n s-p" aria-pressed="false"></button><a class="s-n" target="_blank" rel="noopener">${t('Y aller')}</a></div><s></s>`;
  S.innerHTML=`<div class="s-c"><div class="s-f">${face}</div><div class="s-f" hidden>${face}</div></div>`;document.body.append(S);
- const C=S.firstElementChild;let [A,Z]=C.children;const s=(n,f=A)=>f.querySelector(n);
+ const TC=document.querySelector('meta[name=theme-color]'),TC0=TC&&TC.content,C=S.firstElementChild;let [A,Z]=C.children;const s=(n,f=A)=>f.querySelector(n);
 
  let barre=null,cube=null,tire=0,doigt=null,occupe=false,manuel=false,muet=0,net=true;
  const tourne=()=>{if(!barre)return;!S.hidden&&!doigt&&!cube&&!occupe&&!tire&&net&&!document.hidden?barre.play():barre.pause()};
@@ -134,13 +135,13 @@ function VillesTel(VILLES,FICHES,U,tr,calme){
  const garde={},charge=(v,i)=>{const l=V[v]&&V[v].l[i];if(!l)return;let m=garde[l.g];if(!m){m=garde[l.g]=new Image;m.draggable=false;m.alt=l.n;m.style.objectPosition=l.k.x+' 50%';m.src=l.g;m.decode&&m.decode().catch(()=>{})}return m};
  const remplit=(f,v,i)=>{const w=V[v],l=w.l[i];const N=w.l.length,b=s('.s-b',f);if(b.children.length!==N)b.innerHTML='<i><u></u></i>'.repeat(N);[...b.children].forEach((e,j)=>{e.className=j<i?'f':'';e.firstChild.getAnimations().forEach(a=>a.cancel())});s('.s-h small',f).textContent=`${i+1} / ${N}`;
   const h=s('.s-h img',f),u=U('rond-'+w.k);if(h.src!==u)h.src=u;s('.s-h b',f).textContent=w.n;
-  const p=s('.s-i',f),im=charge(v,i);p.style.backgroundImage=l.k.f;p.replaceChildren(im);if(!im.complete&&!calme){im.style.opacity=0;const o=()=>{im.style.opacity='';im.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'})};im.addEventListener('load',o,{once:true});im.addEventListener('error',()=>{im.style.opacity=''},{once:true})}
+  const p=s('.s-i',f),im=charge(v,i);p.style.backgroundImage=l.k.f;if(f===A&&TC)TC.content=l.k.h;p.replaceChildren(im);if(!im.complete&&!calme){im.style.opacity=0;const o=()=>{im.style.opacity='';im.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'})};im.addEventListener('load',o,{once:true});im.addEventListener('error',()=>{im.style.opacity=''},{once:true})}
   s('.s-t i',f).style.background=l.c;s('.s-t span',f).textContent=l.m;titre(s('.s-t h2',f),l.n);s('.s-t b',f).textContent=l.a;s('a.s-n',f).href=l.go;plus(f,l);return im};
  // « Ajouter à mes spots » : un vrai aller-retour, comme dans l'appli ; toucher le bouton relance les cinq secondes du lieu
  const mes=new Set(),plus=(f,l)=>{const b=s('.s-p',f),o=mes.has(l.g);b.setAttribute('aria-pressed',o);b.innerHTML=o?`${t('Ajouté')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`:t('Ajouter à mes spots')};
  const ajoute=()=>{const l=V[c].l[L];mes.has(l.g)?mes.delete(l.g):mes.add(l.g);plus(A,l);if(!calme)s('.s-p').animate([{transform:'scale(.94)'},{transform:'scale(1.03)'},{transform:'none'}],{duration:260,easing:'ease-out'});lance()};
- // le nom tient sur une ligne, jusqu'à 42 px ; trop long pour rester grand, il passe sur deux
- const titre=(e,x)=>{e.textContent=x;e.classList.remove('deux');e.style.fontSize='42px';const l=e.scrollWidth,m=e.parentNode.clientWidth||300,z=l>m?42*m/l:42;e.classList.toggle('deux',z<31);e.style.fontSize=(z<31?34:z).toFixed(1)+'px'};
+ // le nom tient sur une ligne, jusqu'à 46 px ; trop long pour rester grand, il passe sur deux
+ const titre=(e,x)=>{e.textContent=x;e.classList.remove('deux');e.style.fontSize='46px';const l=e.scrollWidth,m=e.parentNode.clientWidth||353,z=l>m?46*m/l:46;e.classList.toggle('deux',z<33);e.style.fontSize=(z<33?38:z).toFixed(1)+'px'};
  // la face qu'on regarde démarre : sa barre se remplit en cinq secondes, une fois la photo arrivée
  const lance=()=>{barre&&(barre.onfinish=null,barre.cancel());barre=null;S.setAttribute('aria-label',`${V[c].n} : ${V[c].l[L].n}`);
   [[c,L+1],[c,L+2],[c,L-1],[c+1,0],[c-1,0]].forEach(a=>charge(...a));
@@ -158,21 +159,21 @@ function VillesTel(VILLES,FICHES,U,tr,calme){
  const range=()=>{cube&&cancelAnimationFrame(cube.raf);cube=null;Z.hidden=true;for(const f of[A,Z])f.style.transform=f.lastElementChild.style.opacity='';C.style.transform='';S.classList.remove('cube');tourne()};
  const glisse=(a,b,ms,f,fin)=>{const o=performance.now();const pas=x=>{const l=borne((x-o)/ms,0,1);f(a+(b-a)*(1-(1-l)**3));if(l<1){const h=requestAnimationFrame(pas);cube&&(cube.raf=h)}else fin()};const h=requestAnimationFrame(pas);cube&&(cube.raf=h)};
  const finit=(v,fin)=>glisse(cube.p,v,Math.max(160,300*Math.abs(v-cube.p)),pose,fin);
- const arrive=d=>{const f=S.contains(document.activeElement);const v=cube?cube.n:voisine(d);if(cube){[A,Z]=[Z,A];A.inert=false}else remplit(A,v.v,v.i);L=v.i;ville(v.v);vu();range();lance();f&&s('.s-x').focus({preventScroll:true})};
+ const arrive=d=>{const f=S.contains(document.activeElement);const v=cube?cube.n:voisine(d);if(cube){[A,Z]=[Z,A];A.inert=false}else remplit(A,v.v,v.i);L=v.i;if(TC)TC.content=V[v.v].l[v.i].k.h;ville(v.v);vu();range();lance();f&&s('.s-x').focus({preventScroll:true})};
  const vu=()=>{vues.add(c);B[c].classList.add('vu')};
 
  // ouvrir et fermer : la story grandit depuis le rond (ou la carte), et y retourne
  const depuis=()=>{const a=B[c].firstElementChild.getBoundingClientRect(),z=S.getBoundingClientRect(),k=z.width/S.offsetWidth,H=C.offsetHeight,g=a.width/k/393;
   return{transform:`translate3d(${((a.left+a.width/2-z.left)/k-C.offsetLeft-196.5).toFixed(1)}px,${((a.top+a.height/2-z.top)/k-H/2).toFixed(1)}px,0) scale(${g.toFixed(4)})`}};
- const VOILE=a=>`rgba(4,7,26,${a})`,EASE='cubic-bezier(.2,.85,.25,1)';
+ const VOILE=a=>`rgba(5,7,15,${a})`,EASE='cubic-bezier(.2,.85,.25,1)';
  const ouvre=(i=0,v=c,m=false)=>{if(!S.hidden)return;ville(v);L=i;manuel=m;muet=0;S.hidden=false;DEF.classList.add('fige');remplit(A,c,L);A.inert=false;Z.hidden=true;occupe=!calme;lance();vu();s('.s-x').focus({preventScroll:true});if(calme)return;S.classList.add('part');
-  C.animate([{...depuis(),opacity:0},{opacity:1,offset:.22},{transform:'none',opacity:1}],{duration:420,easing:EASE}).onfinish=()=>{S.classList.remove('part');occupe=false;tourne()};S.animate([{background:VOILE(0)},{background:VOILE(.88)}],{duration:260})};
+  C.animate([{...depuis(),opacity:0},{opacity:1,offset:.22},{transform:'none',opacity:1}],{duration:420,easing:EASE}).onfinish=()=>{S.classList.remove('part');occupe=false;tourne()};S.animate([{background:VOILE(0)},{background:VOILE(1)}],{duration:260})};
  const ferme=()=>{if(S.hidden||occupe)return;if(cube)range();occupe=true;tourne();
-  const f=()=>{barre&&(barre.onfinish=null,barre.cancel());barre=null;S.hidden=true;S.classList.remove('part');DEF.classList.remove('fige');baisse(0);occupe=false;doigt=null;B[c].focus({preventScroll:true})};
+  const f=()=>{barre&&(barre.onfinish=null,barre.cancel());barre=null;S.hidden=true;if(TC)TC.content=TC0;S.classList.remove('part');DEF.classList.remove('fige');baisse(0);occupe=false;doigt=null;B[c].focus({preventScroll:true})};
   cadre();if(calme)return f();const de={transform:C.style.transform||'none',opacity:1},fond=getComputedStyle(S).backgroundColor;S.classList.add('part');
   S.animate([{background:fond},{background:VOILE(0)}],{duration:280,fill:'forwards'});C.animate([de,{opacity:1,offset:.6},{...depuis(),opacity:0}],{duration:340,easing:'cubic-bezier(.3,.7,.2,1)',fill:'forwards'}).onfinish=()=>{f();S.getAnimations().concat(C.getAnimations()).forEach(a=>a.cancel())}};
  // tirée vers le bas, elle suit le doigt en rapetissant
- const baisse=y=>{tire=Math.max(0,y);if(!tire){C.style.cssText='';S.style.background='';return}const H=C.offsetHeight;C.style.transform=`translate3d(0,${tire.toFixed(1)}px,0) scale(${(1-.22*borne(tire/H,0,1)).toFixed(4)})`;C.style.borderRadius=Math.min(30,.3*tire).toFixed(1)+'px';C.style.overflow='hidden';S.style.background=VOILE((.88*(1-Math.min(1,tire/(.55*H)))).toFixed(3))};
+ const baisse=y=>{tire=Math.max(0,y);if(!tire){C.style.cssText='';S.style.background='';return}const H=C.offsetHeight;C.style.transform=`translate3d(0,${tire.toFixed(1)}px,0) scale(${(1-.22*borne(tire/H,0,1)).toFixed(4)})`;C.style.borderRadius=Math.min(30,.3*tire).toFixed(1)+'px';C.style.overflow='hidden';S.style.background=VOILE((.96*(1-Math.min(1,tire/(.55*H)))).toFixed(3))};
 
  // les gestes, aux seuils de l'appli
  const debut=(id,x,y)=>{if(doigt||cube||occupe||tire||S.hidden)return;doigt={id,x,y,t:Date.now(),lx:x,ly:y,lt:performance.now(),vx:0,vy:0,sens:''};tourne()};

@@ -18,7 +18,7 @@
 .s-qui{display:flex;justify-content:center;gap:10px}
 .s-soir .s-qui button{height:46px;padding:0 20px;border-radius:23px;font:600 16px/46px Inter;box-shadow:inset 0 0 0 1.5px #fff;transition:background .25s}.s-soir .s-qui [aria-pressed=true]{background:#FF006E;box-shadow:none}
 .s-fil svg{position:absolute;inset:0;width:100%;height:100%}.s-fil path{fill:none;stroke-linecap:round;stroke-dasharray:1 1.2;stroke-dashoffset:1.1;transition:stroke-dashoffset .75s cubic-bezier(.5,0,.3,1)}.s-fil .on path{stroke-dashoffset:0}
-.s-halo{stroke:#FF006E;stroke-width:30;opacity:.45;filter:blur(12px)}.s-trait{stroke:#FF2A86;stroke-width:11}.s-coeur{stroke:#FFD9E9;stroke-width:4}
+.s-halo{stroke:#FF006E;stroke-width:30;opacity:.45;filter:blur(12px)}.s-trait{stroke:#FF006E;stroke-width:11}.s-coeur{stroke:#FFD9E9;stroke-width:4}
 .s-tete{position:absolute;min-width:42px;height:42px;box-sizing:border-box;padding:0 8px;border-radius:21px;background:#fff;color:#0B0B14;box-shadow:0 0 0 3px #FF006E,0 8px 18px rgba(4,6,46,.5);font:700 15px/42px Inter;text-align:center;transform:translate(-50%,-50%) scale(0);transition:transform .45s cubic-bezier(.2,1.7,.4,1)}.s-tete.la{transform:translate(-50%,-50%)}
 @media(prefers-reduced-motion:reduce){.s-soir *{transition:none!important}}
 .s-soir i{font-style:normal}

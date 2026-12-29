@@ -22,6 +22,8 @@ html.tel #vi-r b{display:block;font-size:18px;line-height:1;white-space:nowrap}
 .part .s-f{border-radius:40px}
 .s-f>s{position:absolute;inset:0;background:#03050D;opacity:0;pointer-events:none}
 .s-i{position:absolute;left:calc(196.5px - var(--pl)/2);top:calc(66px + env(safe-area-inset-top,0px));width:var(--pl);height:var(--ph);border-radius:20px;overflow:hidden;background-size:cover}.s-i img{display:block;width:100%;height:100%;object-fit:cover}
+/* un ombrage léger, seulement en bas et seulement dans la story : la phrase reste lisible sur une photo très claire */
+.s-i:after{content:'';position:absolute;left:0;right:0;bottom:0;height:min(46%,300px);background:linear-gradient(rgba(4,6,26,0),rgba(4,6,26,.2) 26%,rgba(4,6,26,.5) 58%,rgba(4,6,26,.62));pointer-events:none}
 /* en haut : la progression, la ville, le compteur, la croix ; sous l'encoche quand il y en a une */
 .s-e{position:absolute;left:0;right:0;top:calc(10px + env(safe-area-inset-top,0px));pointer-events:none}
 .s-b{display:flex;gap:4px;padding:0 14px}.s-b i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.32);overflow:hidden}.s-b u{display:block;height:100%;border-radius:3px;background:#FF006E;transform:scaleX(0);transform-origin:0 50%}.s-b .f u{transform:none}
@@ -41,3 +43,17 @@ html.tel #vi-r b{display:block;font-size:18px;line-height:1;white-space:nowrap}
 #story :focus-visible{outline:3px solid #FF006E;outline-offset:-3px}#story .s-n:focus-visible{outline-offset:2px}
 #story .s-p{flex:1.55 1 0;background:#FF006E;color:#fff}#story .s-p[aria-pressed=true]{background:#0F1A3A}.s-p svg{width:18px;height:18px;margin-left:7px;vertical-align:-3px}
 #story,#story *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#story img{pointer-events:none;-webkit-user-drag:none}
+/* --- téléphone : la photo prend tout l'écran visible, bord à bord. En haut la progression, la ville et la croix ; en bas le nom, la phrase et les deux boutons, posés dessus et calés sur le bas de la hauteur visible : ils ne peuvent pas être coupés. Ombre serrée des lettres, aucun voile --- */
+html.tel #story{background:#05070F}
+html.tel .s-f{background:#05070F}
+html.tel .s-i{left:0;top:0;width:100%;height:100%;border-radius:0}
+html.tel .s-b i{background:rgba(255,255,255,.5);box-shadow:0 0 3px rgba(0,0,0,.45)}
+html.tel .s-h img{box-shadow:0 0 0 1.5px #fff,0 1px 6px rgba(0,0,0,.5)}
+html.tel .s-h p{text-shadow:0 0 2px rgba(0,0,0,.9),0 1px 5px rgba(0,0,0,.75)}
+html.tel .s-x svg{filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9)) drop-shadow(0 1px 4px rgba(0,0,0,.6))}
+html.tel .s-t{left:20px;right:20px;width:auto;top:auto;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:none}
+html.tel .s-t h2{text-shadow:0 0 2px rgba(0,0,0,.7),0 1px 3px rgba(0,0,0,.65),0 0 14px rgba(0,0,0,.45)}
+html.tel .s-t :is(p,b){text-shadow:0 0 1.5px #000,0 0 3px rgba(0,0,0,.85),0 1px 5px rgba(0,0,0,.8),0 0 14px rgba(0,0,0,.5)}
+html.tel .s-a{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+html.tel .s-t p{font-size:15.5px;margin:4px 0 4px}html.tel .s-t b{font-weight:700}
+html.tel .s-t :is(p,b),html.tel .s-h small{text-shadow:0 0 1px #000,0 0 2px rgba(0,0,0,.9),0 0 4px rgba(0,0,0,.8),0 1px 6px rgba(0,0,0,.75),0 0 16px rgba(0,0,0,.5)}

@@ -1,5 +1,5 @@
 'use strict';
-// Téléphone seulement. Après « C'est parti » dans le planificateur : la rue s'allume d'une adresse à l'autre, puis un fil relie les tables quand on invite sa bande.
+// Après « C'est parti » dans le planificateur : la rue s'allume d'une adresse à l'autre, puis un fil relie les tables quand on invite sa bande.
 // Aucune dépendance : le fichier écoute le bouton .a-go du planificateur et rend la main à la carte ensuite.
 {const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),attend=ms=>new Promise(r=>setTimeout(r,calme?0:ms));
  let boite=null,laisse=false,jeton=0;
@@ -15,11 +15,11 @@
    <div class="s-ciel"><h3>Invite ta bande</h3><p aria-live="polite">Touche un prénom, sa table rejoint la tienne.</p><div class="s-qui">${POTES.map((p,i)=>`<button type="button" data-p="${i}" aria-pressed="false">${p[0]}</button>`).join('')}</div></div><div class="s-bas un"><button type="button" class="s-carte">Voir la carte</button></div></section>
    <button type="button" class="s-x" aria-label="Fermer">‹</button>`;
   app.append(boite);boite.addEventListener('click',e=>{const b=e.target.closest('button');e.stopPropagation();if(!b)return;if(b.matches('.s-x')){boite.dataset.p==='fil'?boite.dataset.p='rue':ferme()}else if(b.matches('.s-carte'))carte(go);else if(b.matches('.s-oui')){boite.dataset.p='fil';boite.querySelector('.s-qui button').focus({preventScroll:true})}else if(b.dataset.p)invite(+b.dataset.p,b)});
-  const vu=new MutationObserver(()=>{if(!app.classList.contains('grand')){vu.disconnect();ferme()}});vu.observe(app,{attributes:true,attributeFilter:['class']});
+  const plein=app.classList.contains('grand'),vu=new MutationObserver(()=>{if(plein&&!app.classList.contains('grand')){vu.disconnect();ferme()}});vu.observe(app,{attributes:true,attributeFilter:['class']});
   if(!calme)boite.animate([{opacity:0},{opacity:1}],{duration:260});boite.querySelector('.s-oui').focus({preventScroll:true});allume(j)};
  // ----- la lumière monte la rue et réveille chaque adresse au passage
  const allume=async j=>{const B=boite,P=[...B.querySelectorAll('.s-pin')],Q=[...B.querySelectorAll('.s-rue li')],rose=B.querySelector('.s-rose');await Promise.all([...B.querySelectorAll('.s-rue img')].map(i=>i.decode().catch(()=>0)));await attend(420);const pas=[[100,76],[76,65],[65,34]];
   for(let i=0;i<3;i++){if(j!==jeton)return;const[a,b]=pas[i];if(calme)rose.style.setProperty('--l','30%');else rose.animate([{'--l':a+'%'},{'--l':b+'%'}],{duration:620,easing:'cubic-bezier(.4,0,.3,1)',fill:'forwards'});await attend(400);if(j!==jeton)return;P[i].classList.add('on');Q[i].classList.add('on');await attend(300)}};
  const invite=(i,b)=>{if(b.getAttribute('aria-pressed')==='true')return;const B=boite;b.setAttribute('aria-pressed','true');B.querySelectorAll('.s-fil g')[i].classList.add('on');setTimeout(()=>B.querySelectorAll(`.s-tete[data-p="${i}"]`).forEach((t,n)=>setTimeout(()=>t.classList.add('la'),n*120)),calme?0:620);const n=B.querySelectorAll('.s-qui [aria-pressed=true]').length;setTimeout(()=>{const p=B.querySelector('.s-fil p');p.textContent=n===POTES.length?'Ta bande est au complet.':POTES[i][0]+(/ et /.test(POTES[i][0])?' sont':' est')+' de la partie.';if(n===POTES.length)B.querySelector('.s-bas.un').classList.add('pret')},calme?0:760)};
- document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.a-go');if(!b||laisse)return;const app=b.closest('.a-app');if(!app||!app.classList.contains('grand'))return;e.stopPropagation();e.preventDefault();ouvre(app,b)},true);
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.a-go');if(!b||laisse)return;const app=b.closest('.a-app');if(!app||!app.classList.contains('grand')&&!app.closest('.vif'))return;e.stopPropagation();e.preventDefault();ouvre(app,b)},true);
  window.__soir={get boite(){return boite},ouvre(){const b=document.querySelector('.a-go');b&&b.click()},ferme}}
