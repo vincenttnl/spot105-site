@@ -1,55 +1,7 @@
 /* --- la fin : Livia sort d'un endroit Spot 105. L'image d'abord, entière et nue ; le titre et l'inscription dessous --- */
 .aube{display:none}
-html.tel #fi{height:auto;padding:0 20px calc(104px + env(safe-area-inset-bottom,0px));/* « Remonter » passe toujours au-dessus de la barre du navigateur */box-sizing:border-box;background:linear-gradient(#0A1050,#16249A 34%,#0F1A74)}
-html.tel #fi>*{position:static;width:auto}
-html.tel #fi .aube{display:block;width:393px;height:440px;margin:0 -20px;object-fit:cover}
-html.tel #fi .qr,html.tel #fi .lv{display:none}
-html.tel #fi .fin-s{position:relative;width:393px;height:440px;margin:0 -20px;overflow:hidden;background:#13238A;touch-action:pan-y}
 .fin-s>*{position:absolute;left:0;top:0;width:100%;height:100%;display:block;object-fit:cover}
 /* le dernier rang de l'image fixe est presque blanc : on le rogne, sinon un filet clair passe sous l'animation */
 .fin-s img{clip-path:inset(0 0 2px)}
 .fin-s canvas{opacity:0}
 .fin-s.pret canvas{opacity:1}
-html.tel #fi h2{font-size:52px;line-height:.92;margin:26px 0 16px}
-html.tel #fi .ps{margin-top:22px}
-html.tel #fi .li{margin-top:20px}
-
-/* --- la remontée : la scène au bout de la page, le bouton dessous, le repère au bord, la séquence par-dessus --- */
-html.tel #fi>.rm{position:relative;margin:34px -20px 0;overflow:visible}
-.rm-s{position:relative;width:393px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.rm-f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.rm-pin{position:absolute;left:0;top:0;width:160px;height:210px;transform-origin:80px 200px;overflow:visible;pointer-events:none;will-change:transform}
-.rm-b{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;gap:9px;width:353px;height:54px;margin:18px 20px 0;border-radius:27px;box-shadow:inset 0 0 0 1.5px #fff;font:400 23px/56px Bebas;letter-spacing:.03em;color:#fff;transition:scale .16s}
-.rm-b:active{scale:.96}.rm-b:focus-visible{outline:3px solid #FF006E;outline-offset:3px}
-.rm-b svg{width:20px;height:20px;margin-top:-2px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
-.rm-n{position:absolute;transform:translate(-50%,-50%);font:400 24px/1.35 Bebas;padding:0 .5em;min-width:2.1em;box-sizing:border-box;border-radius:.22em;background:#070B3E;color:#FF006E;text-align:center;letter-spacing:.03em;white-space:nowrap}
-.rm-n.ok{color:#fff}
-.rm-ca{position:absolute;overflow:hidden;background:#0B1258}
-.rm-in{position:absolute;inset:0;background-size:142% auto;background-position:50% 12%}
-.rm-vt{position:absolute;top:0;bottom:0;width:50%;will-change:transform;box-shadow:0 0 16px rgba(4,6,46,.7)}
-/* la tranche de chaque porte accroche la lumière de la cabine */
-.rm-vt:after{content:'';position:absolute;top:0;bottom:0;width:9px;right:0;background:linear-gradient(90deg,rgba(255,190,225,0),rgba(255,214,236,.62))}.rm-vt+.rm-vt:after{right:auto;left:0;transform:scaleX(-1)}
-.rm-om{position:absolute;width:96px;height:15px;border-radius:50%;background:radial-gradient(closest-side,rgba(4,6,46,.78),rgba(4,6,46,.3) 55%,rgba(4,6,46,0))}
-.rm-ha{position:absolute;pointer-events:none;border-radius:2px;box-shadow:0 0 38px 8px rgba(255,0,110,.55),0 0 110px 22px rgba(255,0,110,.3);clip-path:polygon(-120px -90px,calc(100% + 120px) -90px,calc(100% + 120px) 100%,100% 100%,100% 0,0 0,0 100%,-120px 100%);opacity:0}
-.rm-lu{position:absolute;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(50% 100% at 50% 0,rgba(255,196,226,.62),rgba(255,0,110,.42) 45%,rgba(255,0,110,0))}
-/* le repère : une petite cabine dans la marge de droite (x 375 à 393, les textes s'arrêtent à 373). Sa boîte coupe net au bord, sinon l'iPhone élargit toute la page */
-.rm-cl{position:absolute;inset:0;z-index:19;overflow:hidden;overflow:clip;contain:layout paint;pointer-events:none}
-.rm-r{all:unset;position:absolute;right:0;top:0;width:20px;height:100%;pointer-events:none;visibility:hidden;opacity:0;transform:translate3d(24px,0,0);transition:opacity .2s,transform .3s cubic-bezier(.3,.9,.3,1),visibility 0s .3s;-webkit-tap-highlight-color:transparent}
-.rm-r.on{visibility:visible;opacity:1;transform:none;transition:opacity .16s,transform .38s cubic-bezier(.2,1.5,.4,1)}
-.rm-r.on>*{pointer-events:auto;cursor:pointer}
-.rm-r:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:12px}
-.rm-ca2{position:absolute;left:3px;top:0;width:15.5px;height:33px;box-sizing:border-box;border-radius:6px;background:linear-gradient(#fff,#4A5FE6 18%,#1B2FA0 62%,#13238A);box-shadow:0 0 0 1.5px #fff;will-change:transform}
-.rm-ca2:before{content:'';position:absolute;left:7px;bottom:calc(100% + 1px);width:2px;height:22px;background:linear-gradient(rgba(174,187,255,0),#AEBBFF)}
-.rm-ca2:after{content:'';position:absolute;inset:-18px -2px -18px -3px}
-.rm-r.on.cede{opacity:0;transform:translate3d(24px,0,0);pointer-events:none;transition:opacity .16s,transform .22s}.rm-r.cede>*{pointer-events:none}
-/* la séquence */
-.rm-o{position:absolute;inset:0;z-index:45;pointer-events:none;--y:0px;overflow:hidden;contain:layout paint}
-.rm-o.large{overflow-x:visible;overflow-y:clip;contain:none}
-.rm-o>*{position:absolute}
-.rm-mo{top:-10px;bottom:-10px;overflow:hidden;will-change:transform}
-.rm-mo>*{position:absolute;margin-top:10px;translate:0 var(--y)}.rm-mo img{max-width:none}
-.rm-mo b{font:400 1em/.8 Bebas;color:#fff;transform:translateY(-50%);right:.21em;white-space:nowrap;text-shadow:0 0 .16em rgba(150,172,255,.9),0 0 .5em rgba(90,120,255,.7)}.rm-mo.d b{right:auto;left:.21em}
-.rm-mo i{width:.2em;height:.2em;margin-top:calc(10px - .1em);border-radius:50%;background:#FF006E;right:-.1em}.rm-mo.d i{right:auto;left:-.1em}
-.rm-mo:after{content:'';position:absolute;top:0;bottom:0;right:0;width:3px;background:#FF006E;opacity:var(--f,1)}.rm-mo.d:after{right:auto;left:0}
-.rm-pas{left:0;right:0;top:0;height:200%;opacity:0;will-change:transform,opacity;background:repeating-linear-gradient(rgba(190,205,255,0) 0,rgba(190,205,255,0) 13%,rgba(205,215,255,.34) 19%,rgba(255,150,205,.2) 21%,rgba(190,205,255,0) 25%)}
-@media(prefers-reduced-motion:reduce){.rm-r,.rm-r.on{transition:none}}

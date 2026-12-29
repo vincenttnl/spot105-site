@@ -144,7 +144,8 @@ i.a-rd{font-size:13px!important;letter-spacing:1px}
 .a-p b{font:400 17px/1 Bebas;letter-spacing:.01em;text-transform:uppercase;padding-top:2px;transition:color .2s}.a-p [aria-pressed=true] i{background:#fff;color:#0B1258;scale:1.08}
 .a-p button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .a-bulle{position:absolute;right:0;left:-2px;bottom:110px;background:#fff;color:#0B0B14;border-radius:17px 17px 17px 4px;padding:10px 12px;font:600 13px/1.34 Inter;transform-origin:20% 100%}
-.a-lv{position:absolute;left:22px;bottom:0;width:72px;transform-origin:50% 100%}
+/* Livia parle déjà dans l'écran de l'appli : sa deuxième version, à côté du téléphone, est retirée (29/12) */
+.a-lv{display:none}
 #a-plein{position:absolute;inset:0;z-index:60;background:#0A1050;overflow:hidden}#a-plein[hidden],#story[hidden]{display:none}
 .a-place{position:absolute;inset:0}
 
@@ -250,5 +251,5 @@ html.tel .a-p{display:grid;gap:15px;padding-top:8px}html.tel .a-p button{all:uns
 html.tel .a-p i{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);transition:background .2s,color .2s,scale .3s cubic-bezier(.2,1.7,.4,1)}html.tel .a-p svg{width:26px;height:26px}
 html.tel .a-p b{font:400 16px/1 Bebas;letter-spacing:.01em;white-space:nowrap;text-transform:uppercase;padding-top:2px;transition:color .2s}html.tel .a-p [aria-pressed=true] i{background:#FF006E;color:#fff;box-shadow:none;scale:1.08}
 html.tel .a-p button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-html.tel .a-bulle{position:absolute;left:-206px;right:2px;top:592px;min-height:62px;box-sizing:border-box;display:grid;align-content:center;background:#fff;color:#0B0B14;border-radius:19px 19px 19px 5px;padding:10px 16px;font:600 15px/1.36 Inter;text-wrap:balance;transform-origin:0 100%}
-html.tel .a-lv{position:absolute;left:-278px;top:578px;width:60px;transform-origin:50% 100%}
+html.tel .a-bulle{position:absolute;left:-284px;right:0;top:588px;min-height:52px;box-sizing:border-box;display:grid;align-content:center;background:#fff;color:#0B0B14;border-radius:19px;padding:10px 16px;font:600 15px/1.36 Inter;text-wrap:balance;transform-origin:0 100%}
+

@@ -3,7 +3,7 @@
 html.tel #vue{height:min(var(--h),var(--vh))}
 /* le toit et l'ascenseur se dessinent sur toute la hauteur du dessin (852), même quand l'écran visible est plus court : sans ça l'ascenseur est mal découpé et la guirlande s'écrase */
 html.tel #toit,html.tel #cabw,html.tel #cab,html.tel #lieu,html.tel #gui,html.tel #gl0{bottom:auto;height:var(--h)}
-html.tel #hero{height:calc(min(var(--h),var(--vh)) + 1004px)}
+html.tel #hero{height:calc(min(var(--h),var(--vh)) + 869px)}
 /* --- le toit --- */
 html.tel .tb{width:112px;--he:19px;--hp:31px}
 html.tel .tb span{height:76px}
@@ -102,7 +102,6 @@ html.tel #envie:before,.l-mot:before,.l-pt:before{content:'';position:absolute;l
 #lt .l-go{flex:none;width:46px;height:46px;display:grid;place-items:center}.l-go svg{box-sizing:border-box;width:34px;height:34px;padding:7px;border-radius:50%;background:#fff;fill:none;stroke:#1B2FA0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 html.tel #lvs.actif #lt .l-car,html.tel #lvs.actif #lt button{pointer-events:auto}
 @media(prefers-reduced-motion:reduce){#lt .l-ex button,.l-pt b,.l-txt span:after{animation:none!important}}
-html.tel #fi .ia{font-size:15px;line-height:1.5;margin:8px 0}
 html.tel #t .so{font-size:15.5px;letter-spacing:-.01em;text-wrap:balance}
 /* ordinateur : la liste des six catégories tient sur sa ligne */
 html:not(.tel) #t .so{letter-spacing:-.022em;white-space:nowrap}

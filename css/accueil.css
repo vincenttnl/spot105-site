@@ -84,18 +84,6 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .te{position:absolute;border-radius:38px;padding:7px;background:linear-gradient(135deg,#8C9BFF,#1A2580 30%,#0B1158 70%,#6E7FF0);box-shadow:0 30px 70px rgba(4,7,50,.6)}
 .te>div{position:relative;overflow:hidden;border-radius:32px;background:#13209a}
 @keyframes fl{50%{transform:perspective(1300px) rotateY(-9deg) rotateZ(1.2deg) translateY(-9px)}}
-:where(.ordi) #tete{position:absolute;z-index:20;left:0;right:0;top:0;height:70px;padding:0 44px;display:flex;align-items:center;justify-content:space-between;font:400 24px/1 Bebas;letter-spacing:.03em;pointer-events:none}
-:where(.tel) #tete{position:absolute;z-index:20;left:0;right:0;top:0;height:70px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;font:400 24px/1 Bebas;letter-spacing:.03em;pointer-events:none}
-/* dès le premier écran, seul le choix de la langue est là, en haut à droite ; le reste de l'en-tête descend quand on entre dans la page, et la langue se décale pour laisser sa place au bouton */
-#tete:before,#tete>span,#tete #pil{transform:translateY(-160%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.3,1),visibility 0s .35s}
-#tete.on:before,#tete.on>span,#tete.on #pil{transform:none;visibility:visible;transition-delay:0s}
-#tete .lgs{transform:translateX(var(--lg,0px));transition:transform .35s cubic-bezier(.2,.8,.3,1)}#tete.on .lgs{transform:none}
-#tete:not(.on) .lgs-l{background:rgba(10,16,80,.5)}
-@media(prefers-reduced-motion:reduce){#tete:before,#tete>span,#tete #pil,#tete .lgs{transition:none}}
-#tete:before{content:'';position:absolute;z-index:-1;inset:0 0 -26px;background:linear-gradient(#0B1258 52%,rgba(11,18,88,.72) 74%,rgba(11,18,88,0))}
-#tete svg{height:27px;vertical-align:-6px;margin-right:9px}
-#pil{all:unset;cursor:pointer;pointer-events:auto;background:#fff;color:#0B0B14;border-radius:99px;font:400 19px/44px Bebas;padding:1px 19px 0;letter-spacing:.02em}
-#tete span{pointer-events:none}
 #ap{overflow:visible!important}
 #ap .st{position:sticky;top:0;height:var(--h);overflow:hidden;background:linear-gradient(#0A1050,#1A29A6 34%,#16249A 62%,#0A1050)}
 #ap .st>*{position:absolute}
@@ -111,23 +99,6 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .noms small{display:block;font:500 15px/1.35 Inter;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s,opacity .3s}
 .noms .on{background:#FF006E}
 .noms .on small{max-height:60px;opacity:1;margin-top:6px}
-#fi{background:linear-gradient(#0A1050,#16249A 40%,#0F1A74)}
-#fi>*{position:absolute}
-#fi h2{left:64px;top:128px;font-size:100px;line-height:.9}
-#fi .fo{left:64px;top:356px;width:520px}
-#fi .qr{left:700px;top:352px;display:flex;gap:18px;align-items:center;background:rgba(62,86,220,.34);border-radius:22px;padding:14px 26px 14px 14px}
-#fi .qr svg{width:104px;height:104px;border-radius:12px;flex:none}
-#fi .qr p{font:500 15px/1.4 Inter;width:220px}
-#fi .qr b{display:block;font:400 22px/1.1 Bebas;margin-bottom:5px}
-#fi .ps{left:64px;top:548px;width:560px}
-#fi .ps b{display:block;font:400 27px/1 Bebas;margin-bottom:10px}
-#fi .ps p{font:600 15px/1.45 Inter}
-#fi .ps small{display:block;font:400 14px/1.45 Inter;margin-top:7px}
-#fi .li{left:700px;top:548px;width:516px;font:400 14px/1.7 Inter}
-#fi .li span{display:block}
-#fi .li a{color:#fff;text-underline-offset:3px;display:inline-block;padding:10px 0;margin:-10px 0}
-#fi .li a:focus-visible{outline:2px solid #fff}
-#fi .lv{width:170px;left:1046px;top:86px;transform-origin:50% 98%;animation:pen 3.6s ease-in-out infinite}
 @keyframes pen{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3deg)}}
 .sans #gl0{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -153,9 +124,6 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 :where(.tel) #envie{font-size:24px;padding-left:12px;padding-right:12px}
 :where(.tel) #prog{left:154px;top:224px;font-size:17.500px;white-space:nowrap}
 :where(.tel) #tri{left:154px;top:256px;font-size:16px;gap:6px}
-:where(.tel) #tete{font-size:22px;height:62px}
-:where(.tel) #tete:before{inset:0;background:linear-gradient(#0B1258 74%,rgba(11,18,88,0))}
-:where(.tel) #pil{font-size:18px}
 :where(.tel) #ap h2{left:20px;top:84px;font-size:49px}
 :where(.tel) #ap h2 u{width:9px;height:9px;margin:0 6px}
 :where(.tel) .chf{left:20px;top:238px;grid-template-columns:repeat(4,1fr);gap:7px;width:353px}
@@ -167,12 +135,6 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 :where(.tel) .noms small{font-size:13px}
 :where(.tel) .noms small br{display:none}
 :where(.tel) .noms .on small{max-height:90px}
-:where(.tel) #fi h2{left:20px;top:92px;font-size:62px}
-:where(.tel) #fi .fo{left:20px;top:238px;width:353px}
-:where(.tel) #fi .qr{display:none}
-:where(.tel) #fi .ps{left:20px;top:372px;width:353px}
-:where(.tel) #fi .li{left:20px;top:614px;width:353px}
-:where(.tel) #fi .lv{width:78px;left:290px;top:706px}
 :where(.tel) body{height:min(var(--h),var(--vh))}
 :where(.tel.h845) #entrer, :where(.tel.h845) #suite{top:calc(var(--vh) - 70px)}
 :where(.tel.h845) #zs{top:62px;width:180px;height:48px;line-height:48px}
@@ -243,9 +205,7 @@ form.oui button{background:#fff;color:#0B0B14}
 @media(prefers-reduced-motion:no-preference){#vi.vu #vi-s{animation:monte .62s 60ms cubic-bezier(.16,.84,.3,1) backwards}}
 @media(prefers-reduced-motion:no-preference){#fi.vu h2{animation:monte .62s 0ms cubic-bezier(.16,.84,.3,1) backwards}}
 @media(prefers-reduced-motion:no-preference){#fi.vu .fo{animation:monte .62s 90ms cubic-bezier(.16,.84,.3,1) backwards}}
-@media(prefers-reduced-motion:no-preference){#fi.vu .qr{animation:monte .62s 160ms cubic-bezier(.16,.84,.3,1) backwards}}
-@media(prefers-reduced-motion:no-preference){#fi.vu .ps{animation:monte .62s 200ms cubic-bezier(.16,.84,.3,1) backwards}}
-@media(prefers-reduced-motion:no-preference){#fi.vu .li{animation:monte .62s 240ms cubic-bezier(.16,.84,.3,1) backwards}}
+@media(prefers-reduced-motion:no-preference){#fi.vu .bas{animation:monte .62s 160ms cubic-bezier(.16,.84,.3,1) backwards}}
 #pil, #suite, #passer, .tb, .noms li, #vi-r button{transition:scale .16s,background .3s,box-shadow .2s}
 #pil:active, #suite:active, #passer:active, #vi-r button:active{scale:.95}
 .tb:active{scale:.98}
@@ -260,7 +220,6 @@ body{overflow:visible}
 #gl0{left:calc(-1*var(--x))!important;width:calc(var(--w) + 2*var(--x))!important}
 #ap .st, #fi, #vi{isolation:isolate}
 #ap .st:before, #fi:before, #vi:before{content:'';position:absolute;z-index:-1;inset:0 calc(-1*var(--x));background:inherit}
-#tete:before{left:calc(-1*var(--x));right:calc(-1*var(--x))}
 #zo .vo{left:calc(-1*var(--x));right:calc(-1*var(--x))}
 #mot h2 small{display:block;font:600 24px/1.2 Inter;letter-spacing:0;text-transform:none;margin-bottom:17px}
 #mot h2{font-size:110px;line-height:.86;white-space:nowrap}
@@ -314,9 +273,8 @@ body{overflow:visible}
 :where(.tel) .noms .on small{margin:0;max-height:24px}
 :where(.tel) .chf{display:none}
 body{transform-origin:0 0;transform:var(--tf,none)}
-#hero{position:relative;height:calc(var(--h) + 1004px)}
+#hero{position:relative;height:calc(var(--h) + 869px)}
 #ap{height:var(--h)}
-#fi{height:760px}:where(.tel) #fi{height:var(--h)}
 .tb{width:190px;--he:30px;--hp:42px}.tb span{height:143px}:where(.tel) .tb{width:144px;--he:25px;--hp:34px}:where(.tel) .tb span{height:108px}
 h1 span{display:block}:where(.tel) h1 span{display:inline}
 /* avant la première image : la nuit de la façade, jamais un écran noir */
@@ -326,17 +284,13 @@ h1 span{display:block}:where(.tel) h1 span{display:inline}
 #toit,#cabw{left:calc(-1*var(--x));right:calc(-1*var(--x))}#lieu,#cab{left:var(--x);right:var(--x)}#gui{left:calc(-1*var(--x));right:auto;width:calc(100% + 2*var(--x))}#voile{left:calc(-1*var(--x));right:calc(-1*var(--x))}#lieu:after{left:calc(-1*var(--x));right:calc(-1*var(--x))}#pas{left:calc(-1*var(--x));right:calc(-1*var(--x))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.piege{position:absolute!important;left:-9999px;width:1px!important;height:1px!important;flex:none!important;opacity:0}
 form button[disabled]{opacity:.65;cursor:default}
-#fi .li .v a{text-decoration:none;padding:4px 0;margin:-4px 0}#fi .li .v a:hover{text-decoration:underline}
 /* la langue */
-#tete .lgs{pointer-events:auto;margin-right:12px}#tete .lgs-l span,#tete .lgs{letter-spacing:0}:where(.tel) #tete .lgs{margin-right:7px}
-#fi .ps a{color:inherit;text-underline-offset:3px}
-#tete>*{white-space:nowrap;flex:none}.tel #tete .lgs{margin:0 7px 0 auto}.tel #tete .lgs-l{gap:0}.tel #tete .lgs a{min-width:0;width:29px;height:26px;padding:0;font-size:11.5px;letter-spacing:0}
 .sans #vue.loin{background:linear-gradient(#192D9A,#0A1050)}
 html:not([data-lang=fr]) :is(h1 span,.so,#vi-s){white-space:nowrap}
 /* après l'inscription : faire passer le mot */
 #passe{display:none;align-items:center;gap:9px;height:44px;margin-top:14px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:600 15px/1 Inter;cursor:pointer}
 #passe svg{width:17px;height:17px}#passe:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.inscrit #passe{display:inline-flex}:where(.tel) .inscrit #fi .ps,.tel.inscrit #fi .ps,.inscrit:where(.tel) #fi .ps{top:414px}
+.inscrit #passe{display:inline-flex}
 /* ---- 28/12 : le planificateur bien droit et entier, l'appli sans défilement forcé, les villes en cartes */
 #vi{position:relative;height:auto;padding:76px 88px 24px;box-sizing:border-box;background:linear-gradient(#0A1050,#16249A 46%,#0A1050)}
 #vi .t{font-family:Bebas;font-weight:400;text-transform:uppercase}
@@ -383,3 +337,5 @@ html:not([data-lang=fr]) :is(h1 span,.so,#vi-s){white-space:nowrap}
 }
 /* ordinateur : dans le téléphone du planificateur */
 /* téléphone : à la place des envies */
+
+#tab{position:absolute;display:block}
