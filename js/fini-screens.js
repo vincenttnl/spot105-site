@@ -1,0 +1,125 @@
+'use strict';
+// « Fini les screens. » : le besoin d'origine de l'appli, entre chez Livia et la section de l'appli (30/12).
+// Deux temps : 0, les captures d'écran deviennent trois listes ; 1, une note à rallonge devient de vraies adresses.
+// Principe : le style de la page EST l'image de fin. L'animation part du début et finit dessus ; l'arrêter à n'importe quel moment laisse une image juste.
+function FiniScreens(R,{calme,tr,BASE,DEF}){
+ const P=window.Page,OR=!P.TEL,D=document,X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),M=i=>`${BASE}img/m/s${i}-1.webp`,
+  NOM={bar:'Bar',resto:'Resto',club:'Club',rooftop:'Rooftop',cafe:'Café',culture:'Culture'},COUL={bar:'#FF2E2E',resto:'#16A34A',club:'#FF00AE',rooftop:'#2563EB',cafe:'#A0522D',culture:'#FFD60A'},
+  // Le Lavomatic n'est que dans js/tel-listes.json : sa ligne est recopiée ici pour ne pas charger tout le fichier
+  EN_PLUS=[{id:7,n:'Le Lavomatic',c:'bar',q:'10e',m:'M3 République',hs:['Fermé','19h-1h','19h-1h','19h-1h','18h-2h','18h-2h','Fermé']}],par=i=>window.LIEUX_TEL.find(l=>l.id===i)||EN_PLUS.find(l=>l.id===i),
+  // les trois listes d'exemple de l'appli (PERSO dans tel-appli.js) : nom, nombre de spots dedans, les trois qu'on montre
+  LISTES=[['À tester',6,[9430,1642,1615]],['Mes QG',4,[20,88,361]],['Rooftops',8,[158,162,29]]],
+  // la ligne vague, le vrai lieu qui y répond (vérifié dans sa description), et ce qu'on en a gardé
+  NOTES=[['resto italien rue ?? conseillé par Maël',9617,'le soufflé chocolat-pistache','vers un musée je crois'],['bar caché derrière la laverie ???',7,"la fausse machine à laver",'dans le 10e ? demander à Cha'],['rooftop de cet été, retrouver le nom',18,'tout Paris en face','métro Ménilmontant ou Père Lachaise ??'],['le café avec des poules, porte de ???',88,'le brunch au bord des rails',"y'avait une vieille gare"]],
+  TITRES=[['Fini les screens.','Tes spots sont rangés.'],['Fini les notes à rallonge.','Toutes les infos au même endroit.']];
+ // ----- les captures, dessinées ici, sans marque ni vrai compte. Tout est en em : une capture mesure 10 em de large
+ const barre=(w,c='')=>`<i class="b ${c}" style="width:${w}em"></i>`,PIN='<svg viewBox="0 0 24 24"><path d="M12 22C7 15.500 4.500 12.500 4.500 9a7.500 7.500 0 0 1 15 0c0 3.500-2.500 6.500-7.500 13z" fill="#E5484D"/><circle cx="12" cy="9" r="2.700" fill="#fff"/></svg>',
+  CAP={post:(t,d)=>`<div class="k post"><div class="r"><i class="o"></i>${barre(4)}</div><div class="im ${d}"></div><p>${PIN}${t}</p>${barre(6.4)}</div>`,
+   chat:(a,b)=>`<div class="k chat"><div class="r"><i class="o"></i>${barre(3.4)}</div><p>${a}</p>${b?`<p class="moi">${b}</p>`:''}<i class="b2"></i></div>`,
+   nuit:(a,b)=>`<div class="k chat nuit"><div class="r"><i class="o"></i>${barre(3.4)}</div><i class="b2"></i><p>${a}</p>${b?`<p class="moi">${b}</p>`:''}</div>`,
+   plan:t=>`<div class="k plan"><svg viewBox="0 0 100 150" preserveAspectRatio="none"><path fill="#E9E6DF" d="M0 0h100v150H0z"/><path fill="#CFE5C4" d="M58 8h34v30H58zM4 96h26v34H4z"/><path d="M-5 118C30 104 60 128 108 108" stroke="#A9CFEE" stroke-width="13" fill="none"/><path d="M-4 62 108 38M34-4 48 160M-4 24l70 60 40 50M82-4 70 160" stroke="#fff" stroke-width="5.500" fill="none"/><path d="M-4 88 108 76" stroke="#F7D47C" stroke-width="5" fill="none"/></svg><b>${PIN}</b>${t?`<p>${t}</p>`:''}</div>`,
+   avis:t=>`<div class="k avis"><p>${t}</p><em>★★★★★</em>${barre(8)}${barre(7)}${barre(4.6)}<em>★★★★<s>★</s></em>${barre(8)}${barre(6)}</div>`,
+   story:(t,d)=>`<div class="k story ${d}"><p>${t}</p></div>`,
+   page:(t,d)=>`<div class="k page"><div class="im ${d}"></div><p>${t}</p>${barre(8)}${barre(7.4)}${barre(5)}</div>`},
+  T=tr,GRILLE=()=>[CAP.post(T('Rooftop, 11e ?'),'soir'),CAP.plan(),CAP.nuit(T("C'est où déjà ?"),T('Je sais plus')),CAP.page(T('10 terrasses à faire'),'jour'),CAP.chat(T('Vendredi, on va là')),CAP.story(T('Ce bar !!'),'neon'),CAP.avis(T('Trop bon')),CAP.post(T('Resto, 9e'),'plat'),CAP.plan(),CAP.story(T('À tester'),'jour'),CAP.chat(T('Garde-le de côté'),'OK'),CAP.post(T('Bar, 10e'),'neon')],
+  VOLANTES=()=>[CAP.chat(T("Faut trop qu'on y aille"),T("C'est où ??")),CAP.post(T('Rooftop, 18e ?'),'soir'),CAP.plan(T('Par là ?')),CAP.story(T('Le bar caché !!'),'neon'),CAP.avis(T('Une pépite')),CAP.nuit(T('Tu me renvoies le nom ?'),T('Attends je cherche')),CAP.page(T('Où boire un verre'),'soir'),CAP.post(T('Resto, 11e'),'plat'),CAP.chat(T('Regarde ça'),T('On y va quand ?')),CAP.plan()];
+ // ----- la page : deux titres, deux scènes, l'épingle, deux boutons
+ // Livia, la même que partout : son chapeau passe devant sa bouche, le fond du chapeau derrière sa tête
+ const CH=c=>`<g transform="translate(210.7 50.9) scale(.9416)" fill="#FF006E" stroke="#0B0709" stroke-width="20" stroke-linejoin="round">${c}</g>`,DOS=CH('<path d="M29 299C11 312 16 325 26 333C40 346 56 353 84 358L556 358C584 353 600 346 614 333C624 325 629 312 611 299Z"/>'),BOB=CH('<path d="M111 182L133 98C148 45 230 16 320 16C410 16 492 45 507 98L529 182C470 156 390 142 320 142C250 142 170 156 111 182Z"/><path d="M111 180L42 262C27 278 17 290 17 304C110 252 220 226 320 226C420 226 530 252 623 304C623 290 613 278 598 262L529 180C470 156 390 142 320 142C250 142 170 156 111 180Z"/>');
+ const EP='<path d="M512 843.76C418.19 709 283.2 582.93 283.2 409.04A228.8 228.8 0 1 1 740.8 409.04C740.8 582.93 605.81 709 512 843.76Z" fill="#fff" stroke="#141014" stroke-width="26" stroke-linejoin="round"/>';
+ R.innerHTML=`<div class="fs-o"></div>${TITRES.map(t=>`<h2 translate="no"><span>${tr(t[0])}</span> <span>${tr(t[1])}</span></h2>`).join('')}<div class="fs-g"></div><div class="fs-g"></div><i class="fs-an"></i><div class="fs-ep" aria-hidden="true"><svg viewBox="250 150 524 720">${DOS}${EP}</svg><i></i><svg class="fs-ch" viewBox="250 150 524 720">${BOB}</svg></div><div class="fs-b" role="group" aria-label="${tr('Rejouer')}"><button type="button">${tr('Tes screens')}</button><button type="button">${tr('Tes notes')}</button></div>`;
+ const H=[...R.querySelectorAll('h2')],GR=[...R.querySelectorAll('.fs-g')],ep=R.querySelector('.fs-ep'),bou=ep.querySelector('i'),onde=R.querySelector('.fs-an'),BT=[...R.querySelectorAll('.fs-b button')],bz=R.querySelector('.fs-b');
+ let G=null,k=0,phase='attente',seul=true,A=[],vis=false,pret=false;
+ const px=(e,x,y,w,h)=>{const s=e.style;s.left=x.toFixed(1)+'px';s.top=y.toFixed(1)+'px';if(w!=null)s.width=w.toFixed(1)+'px';if(h!=null)s.height=h.toFixed(1)+'px'};
+ // ----- les mesures. Téléphone et fenêtre étroite : titre, scène, boutons. Grande fenêtre : le titre et les boutons à gauche, la scène à droite
+ const mesure=()=>{const V=OR?800:Math.min(P.vh||852,852),ET=!!P.ET,x0=OR?ET?-P.x+34:88:16,w=OR?ET?P.v-68:430:361,court=V<680,g={V,ET,GD:OR&&!ET,court,x0,w,S:[],ep:[]};R.classList.toggle('gd',g.GD);R.classList.toggle('court',court);
+  const bh=OR?58:court?50:54,by=g.GD?0:V-bh-(OR?20:court?14:22);
+  H.forEach((h,i)=>{const[a,b]=h.children;let f1,f2;h.style.width='';if(g.GD){f1=i?92:108;f2=54}else{const L=OR?i?430:400:court?i?296:262:i?300:300,m=e=>{e.style.fontSize='100px';return e.offsetWidth};f1=Math.min(OR?84:62,L/m(a)*100);f2=Math.min(OR?50:46,L/m(b)*100)}
+   a.style.fontSize=f1.toFixed(1)+'px';b.style.fontSize=f2.toFixed(1)+'px';if(g.GD){h.style.width='470px';let n=0;while(n++<20&&h.scrollWidth>472){f1*=.95;f2*=.97;a.style.fontSize=f1+'px';b.style.fontSize=f2+'px'}}
+   const hh=h.offsetHeight,y=g.GD?(V-hh-bh-44)/2+34:OR?76:court?66:76;px(h,x0,y);
+   if(g.GD){g.S[i]={x:588,y:84,w:604,h:V-84-46};g.ep[i]={x:x0+29,y:y-12,w:58};if(!i)g.by=0;g['b'+i]=y+hh+40}
+   else{const y1=y+hh+(OR?18:court?10:16);g.S[i]={x:x0,y:y1,w,h:by-(OR?16:court?12:18)-y1};g.ep[i]={x:x0+w-(OR?34:26),y:y+hh-(OR?0:4),w:OR?56:court?40:45}}});
+  g.bouton=i=>g.GD?px(bz,x0,Math.max(g.b0,g.b1),400,bh):px(bz,OR?x0+(w-440)/2:x0,by,OR?440:w,bh);g.W=OR?g.GD?132:112:court?84:98;return g};
+ // l'épingle : sa pointe est posée au point (x, y)
+ const tE=(x,y,w,sx=1,sy=1,r=0)=>`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${r}deg) scale(${(w/G.W*sx).toFixed(4)},${(w/G.W*sy).toFixed(4)})`;
+ function dresse(){A.forEach(a=>a.cancel());A=[];[...GR,...H].forEach(e=>e.hidden=false);/* une scène cachée ne se mesure pas */G=mesure();ep.style.width=G.W+'px';ep.style.height=G.W*720/524+'px';ep.style.marginLeft=-G.W/2+'px';ep.style.marginTop=-G.W*693.76/524+'px';G.bouton();
+  {// temps 0 : le téléphone plein de captures, puis les trois listes
+   const S=G.S[0],n=OR?G.GD?10:8:6,tw=Math.min(S.w*.72,S.h/1.86,OR?330:262),th=S.h,tx=S.x+(S.w-tw)/2,ty=S.y,bo=tw*.032,te=tw*.13,ga=tw*.018,cw=(tw-2*bo-4*ga)/3,lg=Math.max(3,Math.min(5,Math.round((th-2*bo-te)/(cw*1.42)))),ch=(th-2*bo-te-ga*(lg+1))/lg;
+   const C=[];for(let i=0;i<lg*3&&i<12;i++)C.push({x:tx+bo+ga+(i%3)*(cw+ga),y:ty+bo+te+ga+Math.floor(i/3)*(ch+ga),w:cw,h:ch,r:0});
+   // les volantes débordent du téléphone, de chaque côté
+   const vw=OR?G.GD?138:124:court2(cw*1.42),vh=vw*1.44,PL=[[0,.02,-9],[1,.10,8],[0,.36,6],[1,.44,-7],[0,.70,-6],[1,.73,9],[-.02,.52,11],[1.02,.26,-12],[.03,.19,8],[.97,.60,5]],esp=OR?Math.min(S.w-vw,tw+vw*(G.GD?1.15:1.5)):S.w-vw+6,ex=S.x+(S.w-esp-vw)/2;
+   for(let i=0;i<n;i++){const[a,b,r]=PL[i];C.push({x:ex+a*esp,y:S.y+b*(S.h-vh)/.75*.98,w:vw,h:vh,r,v:1})}
+   G.C=C;const gr=GRILLE(),vo=VOLANTES();
+   // les listes
+   const L=3,gh=G.GD?18:OR?12:G.court?8:14,te2=G.GD?34:OR?31:G.court?24:30,rh=(S.h-gh*(L-1))/L,gx=OR?14:9,kw=(S.w-gx*2)/3,ph=rh-te2-(OR?44:G.court?35:38);G.K=[];
+   GR[0].innerHTML=`<div class="fs-tel"><b></b><p>${tr("Captures d'écran")}</p></div>`+C.map((c,i)=>`<div class="fs-c${c.v?' v':''}">${c.v?vo[i-(C.length-n)]:gr[i]}</div>`).join('')+LISTES.map(([t,q])=>`<h3><b>${tr(t)}</b><small>${q} ${tr('spots')}</small></h3>`).join('')+LISTES.map(l=>l[2].map(i=>{const s=par(i);return`<div class="fs-k"><img src="${M(i)}" alt="" decoding="async"><b translate="no">${X(s.n)}</b><small><i style="background:${COUL[s.c]}"></i>${OR||tr('Resto')==='Resto'?tr(NOM[s.c])+', ':''}${tr(s.q)}</small></div>`}).join('')).join('');
+   const tel=GR[0].querySelector('.fs-tel');px(tel,tx,ty,tw,th);tel.style.setProperty('--bo',bo+'px');tel.style.setProperty('--te',te+'px');tel.style.setProperty('--ra',tw*.13+'px');G.tel=tel;
+   G.eC=[...GR[0].querySelectorAll('.fs-c')];G.eC.forEach((e,i)=>{const c=C[i];px(e,c.x,c.y,c.w,c.h);e.style.fontSize=(c.w/10).toFixed(2)+'px'});
+   G.eL=[...GR[0].querySelectorAll('h3')];G.eL.forEach((e,i)=>px(e,S.x,S.y+i*(rh+gh),S.w,te2));
+   G.eK=[...GR[0].querySelectorAll('.fs-k')];G.eK.forEach((e,i)=>{const r=Math.floor(i/3),c={x:S.x+(i%3)*(kw+gx),y:S.y+r*(rh+gh)+te2,w:kw,h:rh-te2};G.K.push(c);px(e,c.x,c.y,c.w,c.h);e.firstChild.style.height=ph.toFixed(1)+'px'});G.bas0={x:S.x+S.w/2,y:S.y+S.h*(OR?.70:.72)}}
+  {// temps 1 : la feuille de notes, puis les vraies adresses
+   const S=G.S[1],n=S.h>560&&OR?4:3,ga=OR?14:G.court?8:11,h=(S.h-ga*(n-1))/n,p=OR?12:9,ih=h-2*p-(OR?28:G.court?18:22),iw=Math.min(ih*(OR?1.5:1.22),S.w*(OR?.4:.36));
+   GR[1].innerHTML=`<div class="fs-f"><b></b>${NOTES.slice(1,n).map(()=>'<i></i>').join('')}</div>`+NOTES.slice(0,n).map(([t,,,u])=>`<p class="fs-l"><span>${X(tr(t))}</span><small>${X(tr(u))}</small></p>`).join('')+NOTES.slice(0,n).map(([t,id,m])=>{const s=par(id),me=s.m.split(' / ')[0];return`<div class="fs-n"><s>${X(tr(t))}</s><img src="${M(id)}" alt="" decoding="async"><div><b translate="no">${X(s.n)}</b><p>${IC.h}<span>${tr('Ven.')} ${s.hs[4].replace(', ',' '+tr('et')+' ')}</span></p><p>${IC.m}<span translate="no">${X(me.replace(/^M\d+\w*\s+/,tr('Métro')+' '))}</span></p><p class="mo">${IC.c}<span>${tr("T'as aimé :")} «\u00a0${X(tr(m))}\u00a0»</span></p></div></div>`}).join('');
+   px(GR[1].firstChild,S.x,S.y,S.w,S.h);[...GR[1].firstChild.querySelectorAll('i')].forEach((e,i)=>e.style.top=((i+1)*(h+ga)-ga/2).toFixed(1)+'px');
+   G.f=GR[1].firstChild;G.eN=[...GR[1].querySelectorAll('.fs-n')];G.eT=[...GR[1].querySelectorAll('.fs-l')];G.N=[];
+   G.eN.forEach((e,i)=>{const y=S.y+i*(h+ga);px(e,S.x,y,S.w,h);e.style.padding=p+'px';const g=e.querySelector('img').style;g.width=iw.toFixed(1)+'px';g.height=ih.toFixed(1)+'px';const nm=e.querySelector('b');let f=parseFloat(getComputedStyle(nm).fontSize);while(nm.scrollWidth>nm.clientWidth&&f>14)nm.style.fontSize=(f-=.5)+'px';});
+   G.eT.forEach((e,i)=>{const y=S.y+i*(h+ga),m=OR?30:20;px(e,S.x+m,y,S.w-2*m,h);const r=D.createRange(),/* getBoundingClientRect est déjà ramené aux mesures du dessin dans accueil.js ; les rectangles d'une sélection, non */b=e.getClientRects()[0],L=[];for(const m2 of[0,1]){r.selectNodeContents(e.children[m2]);for(const q of r.getClientRects()){const c={x:(q.left-b.left)/P.e,y:(q.top-b.top)/P.e,w:q.width/P.e,h:q.height/P.e,p:m2},d=L.find(o=>Math.abs(o.y-c.y)<6);if(d){d.w=Math.max(d.w,c.x+c.w-d.x)}else L.push(c)}}
+    L.forEach(q=>{q.e=D.createElement('i');px(q.e,q.x-5,q.y+q.h*.54,q.w+10,OR?5:4);e.append(q.e)});G.N.push({L,x:S.x+m,y,h})})}
+  repos()}
+ function court2(v){return Math.min(v,112)}
+ const IC={h:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 6v4.300l2.800 1.700" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',m:'<svg viewBox="0 0 20 20"><path d="M10 18.500C6 13.300 3.800 10.800 3.800 7.900a6.200 6.200 0 0 1 12.400 0c0 2.900-2.200 5.400-6.200 10.600z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="7.900" r="2" fill="currentColor"/></svg>',c:'<svg viewBox="0 0 20 20"><path d="M10 17.200S2.400 12.600 2.400 7.400A4.100 4.100 0 0 1 10 5.200a4.100 4.100 0 0 1 7.600 2.200c0 5.200-7.600 9.800-7.600 9.800z" fill="#F0142F"/></svg>'};
+ // ----- l'image de fin du temps k : rien ne bouge, tout se lit
+ function repos(){A.forEach(a=>a.cancel());A=[];[0,1].forEach(i=>{GR[i].hidden=H[i].hidden=i!==k;BT[i].setAttribute('aria-pressed',i===k)});ep.style.transform=tE(G.ep[k].x,G.ep[k].y,G.ep[k].w)}
+ // ----- la frise : chaque élément a une seule animation, de la même longueur que la scène. On peut donc la mettre en pause, ou la caler sur un instant
+ const DUREE=[4500,4700],AC='cubic-bezier(.55,0,.9,.45)',DE='cubic-bezier(.16,.84,.3,1)',RB='cubic-bezier(.3,1.35,.5,1)';
+ const an=(e,F,d)=>{F=F.slice().sort((a,b)=>a[0]-b[0]);const K=F.map(([t,o])=>({offset:Math.min(1,Math.max(0,t/d)),easing:'linear',...o}));if(K[0].offset>0)K.unshift({...K[0],offset:0,easing:'linear'});const z=K[K.length-1];if(z.offset<1)K.push({...z,offset:1});A.push(e.animate(K,{duration:d,fill:'both'}))};
+ const scene=[(neuf,de)=>{const d=DUREE[0],Q=G.bas0,W=G.W,mx=Q.x,my=Q.y-W*(693.76-259.04)/524,E=G.ep[0];
+   an(G.tel,[[0,neuf?{transform:'none',opacity:1}:{transform:'translate3d(0,46px,0)',opacity:0,easing:DE}],...(neuf?[]:[[320,{transform:'none',opacity:1}]]),[1500,{transform:'none',opacity:1,easing:RB}],[1560,{transform:'translate3d(0,5px,0)',opacity:1,easing:DE}],[1700,{transform:'none',opacity:1}],[2680,{transform:'none',opacity:1,easing:AC}],[3060,{transform:'translate3d(0,90px,0) scale(.88)',opacity:0}]],d);
+   // aspirées : les plus proches d'abord, de plus en plus vite
+   const n=G.C.length,O=G.C.map((c,i)=>({i,l:Math.hypot(c.x+c.w/2-mx,c.y+c.h/2-my)-(c.v?90:0)})).sort((a,b)=>a.l-b.l);let v=0;
+   O.forEach((o,j)=>{const c=G.C[o.i],e=G.eC[o.i],t0=1690+940*Math.pow(j/(n-1),.72),L=430,dx=mx-c.x-c.w/2,dy=my-c.y-c.h/2,s=dx>0?1:-1,N=7,F=[],r0=`rotate(${c.r}deg)`;
+    if(c.v){const p=[120,330,500,640,755,850,930,1000,1060,1110][o.i-(n-G.C.filter(q=>q.v).length)];F.push([p,{transform:`translate3d(0,-14px,0) ${r0} scale(1.35)`,opacity:0,easing:'cubic-bezier(.3,0,.4,1)'}],[p+130,{transform:`${r0} scale(.965)`,opacity:1,easing:DE}],[p+260,{transform:r0,opacity:1}])}
+    else if(neuf)F.push([0,{transform:'none',opacity:1}]);else F.push([0,{transform:'translate3d(0,46px,0)',opacity:0,easing:DE}],[320,{transform:'none',opacity:1}]);
+    F.push([1500,{transform:r0,opacity:1,easing:DE}],[1560,{transform:`translate3d(0,5px,0) ${r0}`,opacity:1,easing:DE}],[1680,{transform:r0,opacity:1}]);
+    for(let q=0;q<=N;q++){const u=q/N,k2=Math.pow(u,2.3),b=Math.sin(Math.PI*k2)*(OR?46:30)*s;F.push([t0+L*u,{transform:`translate3d(${(dx*k2+dy/(Math.abs(dy)+80)*-b).toFixed(1)}px,${(dy*k2-Math.abs(b)*.35).toFixed(1)}px,0) rotate(${(c.r+s*70*k2).toFixed(1)}deg) scale(${(1-.93*Math.pow(k2,.8)).toFixed(3)})`,opacity:1}])}
+    F.push([t0+L+1,{transform:`translate3d(${dx}px,${dy}px,0) scale(.05)`,opacity:0}]);an(e,F,d)});
+   // l'épingle tombe, s'ouvre, avale, recrache, et va se poser près du titre
+   an(ep,[...(de?[[0,{transform:tE(de.x,de.y,de.w),easing:DE}],[90,{transform:tE(de.x,de.y,de.w,1.12,.84),easing:'cubic-bezier(.4,0,.8,.5)'}],[380,{transform:tE(de.x,-40,de.w),easing:'steps(1)'}]]:[]),[de?400:0,{transform:tE(mx,-120,W),easing:'linear'}],[1210,{transform:tE(mx,-120,W),easing:'cubic-bezier(.5,.05,.9,.6)'}],[1500,{transform:tE(mx,Q.y,W),easing:DE}],[1555,{transform:tE(mx,Q.y,W,1.2,.76),easing:DE}],[1660,{transform:tE(mx,Q.y,W,.94,1.08),easing:'ease-in-out'}],[1750,{transform:tE(mx,Q.y,W),easing:'ease-in'}],[2350,{transform:tE(mx,Q.y,W,1.16,1.12),easing:'ease-in'}],[2960,{transform:tE(mx,Q.y,W,1.42,1.36),easing:'cubic-bezier(.3,0,.3,1)'}],[3080,{transform:tE(mx,Q.y,W,.86,1.02),easing:'ease-out'}],[3180,{transform:tE(mx,Q.y,W,1.1,1.04),easing:'ease-in-out'}],[3760,{transform:tE(mx,Q.y,W),easing:'cubic-bezier(.3,0,.4,1)'}],[3820,{transform:tE(mx,Q.y,W,1.12,.86),easing:'cubic-bezier(.4,0,.5,1)'}],...arc([mx,Q.y,W],[E.x,E.y,E.w],3880,360,OR?60:44),[4240,{transform:tE(E.x,E.y,E.w),easing:DE}],[4290,{transform:tE(E.x,E.y,E.w,1.2,.8),easing:DE}],[4390,{transform:tE(E.x,E.y,E.w,.95,1.06),easing:DE}],[4480,{transform:tE(E.x,E.y,E.w)}]],d);
+   an(bou,[[0,{transform:'scale(1)'}],[1600,{transform:'scale(1)',easing:RB}],[1740,{transform:'scale(1.62)',easing:'ease-in-out'}],[2300,{transform:'scale(1.5)',easing:'ease-in-out'}],[2980,{transform:'scale(1.7)',easing:'ease-in'}],[3070,{transform:'scale(.8)',easing:RB}],[3170,{transform:'scale(1.5)'}],[3640,{transform:'scale(1.45)',easing:'ease-in-out'}],[3800,{transform:'scale(1)'}]],d);
+   px(onde,mx,Q.y);an(onde,[[0,{transform:'scale(.1)',opacity:0}],[1499,{transform:'scale(.1)',opacity:0}],[1500,{transform:'scale(.2)',opacity:.9,easing:'cubic-bezier(.1,.7,.3,1)'}],[2050,{transform:'scale(1)',opacity:0}],[3069,{transform:'scale(.1)',opacity:0}],[3070,{transform:'scale(.2)',opacity:.9,easing:'cubic-bezier(.1,.7,.3,1)'}],[3560,{transform:'scale(1)',opacity:0}]],d);
+   G.eK.forEach((e,j)=>{const c=G.K[j],t0=3060+j*66,dx=mx-c.x-c.w/2,dy=my-c.y-c.h/2,r=(j%2?-1:1)*(16+j*2);an(e,[[0,{transform:`translate3d(${dx}px,${dy}px,0) scale(.05)`,opacity:0}],[t0,{transform:`translate3d(${dx}px,${dy}px,0) rotate(${r}deg) scale(.05)`,opacity:0}],[t0+1,{transform:`translate3d(${dx}px,${dy}px,0) rotate(${r}deg) scale(.05)`,opacity:1,easing:'cubic-bezier(.15,.75,.35,1)'}],[t0+340,{transform:`translate3d(0,-5px,0) rotate(${(-r*.12).toFixed(1)}deg) scale(1.05)`,opacity:1,easing:'ease-in-out'}],[t0+500,{transform:'none',opacity:1}]],d)});
+   G.eL.forEach((e,i)=>an(e,[[3260+i*200,{transform:'translate3d(-14px,0,0)',opacity:0,easing:DE}],[3600+i*200,{transform:'none',opacity:1}]],d));
+   titre(0,neuf,3000,d)},
+  (neuf,de)=>{const d=DUREE[1],E=G.ep[1],n=G.eN.length,W=G.W*.72;
+   // chaque ligne est rayée par l'épingle, puis la vraie adresse prend sa place. La première prend son temps, les autres enchaînent
+   const Z=n>3?[1150,2130,2830,3370]:[1150,2200,2960],V=n>3?[400,300,220,190]:[400,300,240],h0=de||E,l0=G.N[0].L[0],F=[[0,{transform:tE(h0.x,h0.y,h0.w)}],[540,{transform:tE(h0.x,h0.y,h0.w),easing:DE}],[620,{transform:tE(h0.x,h0.y,h0.w,1.14,.84),easing:'ease-out'}],...arc([h0.x,h0.y,h0.w],[G.N[0].x+l0.x-5,G.N[0].y+l0.y+l0.h*.54+3,W],660,400,26)];
+   G.N.forEach((o,i)=>{const LP=o.L.filter(q=>!q.p),LS=o.L.filter(q=>q.p),m=LP.length,dl=V[i]/m*(m>1?1.25:1);LP.forEach((q,j)=>{const a=Z[i]+j*(dl+60),b=a+dl,yy=o.y+q.y+q.h*.54+3;if(!j&&!i)F.push([a-70,{transform:tE(o.x+q.x-5,yy,W),easing:DE}],[a-30,{transform:tE(o.x+q.x-5,yy,W,1.14,.84),easing:DE}]);
+     F.push([a,{transform:tE(o.x+q.x-5,yy,W,1,1,8),easing:'cubic-bezier(.45,.05,.35,1)'}],[b,{transform:tE(o.x+q.x+q.w+5,yy,W,1,1,8),easing:'cubic-bezier(.4,0,.4,1)'}]);an(q.e,[[0,{transform:'scaleX(0)'}],[a,{transform:'scaleX(0)',easing:'cubic-bezier(.45,.05,.35,1)'}],[b,{transform:'scaleX(1)'}]],d);o.fin=b});/* la petite ligne se raye avec la dernière */LS.forEach(q=>an(q.e,[[0,{transform:'scaleX(0)'}],[o.fin-dl*.6,{transform:'scaleX(0)',easing:'cubic-bezier(.45,.05,.35,1)'}],[o.fin+20,{transform:'scaleX(1)'}]],d));
+    const t=o.fin+(i?40:150);an(G.eT[i],[[0,{transform:'translate3d(0,70px,0)',opacity:0,easing:DE}],[420,{transform:'none',opacity:1}],[t,{transform:'none',opacity:1,easing:'ease-in'}],[t+170,{transform:'translate3d(0,-10px,0) scale(.96)',opacity:0}]],d);
+    an(G.eN[i],[[0,{transform:'translate3d(0,16px,0) scale(.94)',opacity:0}],[t+70,{transform:'translate3d(0,16px,0) scale(.94)',opacity:0,easing:DE}],[t+230,{transform:'translate3d(0,-3px,0) scale(1.025)',opacity:1,easing:'ease-in-out'}],[t+390,{transform:'none',opacity:1}]],d);
+    an(G.eN[i].querySelector('img'),[[t+60,{transform:'scale(.3) rotate(-14deg)',opacity:0,easing:'cubic-bezier(.2,.9,.3,1.25)'}],[t+400,{transform:'none',opacity:1}]],d);o.t=t});
+   const z=G.N[n-1],l=z.L.filter(q=>!q.p).pop(),xz=z.x+l.x+l.w+5,yz=z.y+l.y+l.h*.54+3;F.push([z.fin+140,{transform:tE(xz,yz,W,1.1,.86)}],...arc([xz,yz,W],[E.x,E.y,E.w],z.fin+200,420,30),[z.fin+620,{transform:tE(E.x,E.y,E.w),easing:DE}],[z.fin+670,{transform:tE(E.x,E.y,E.w,1.2,.8),easing:DE}],[z.fin+770,{transform:tE(E.x,E.y,E.w,.95,1.06),easing:DE}],[z.fin+860,{transform:tE(E.x,E.y,E.w)}]);an(ep,F,d);
+   // la feuille s'efface une fois toutes les cartes posées dessus
+   {const t=G.N[0].t;an(G.f.firstChild,[[0,{opacity:1}],[t+60,{opacity:1}],[t+220,{opacity:0}]],d)}
+   const tf=z.t+240;an(G.f,[[0,{transform:'translate3d(0,70px,0)',opacity:0,easing:DE}],[420,{transform:'none',opacity:1}],[tf,{transform:'none',opacity:1}],[tf+240,{transform:'none',opacity:0}]],d);
+   titre(1,false,G.N[0].t+120,d)}];
+ const titre=(i,neuf,t,d)=>{const[a,b]=H[i].children;if(!neuf)an(a,[[60,{transform:'translate3d(0,18px,0)',opacity:0,easing:DE}],[420,{transform:'none',opacity:1}]],d);an(b,[[t,{transform:'translate3d(0,22px,0)',opacity:0,easing:DE}],[t+380,{transform:'none',opacity:1}]],d)};
+ const arc=([x,y,w],[x2,y2,w2],t,L,h)=>{const F=[];for(let i=0;i<8;i++){const u=i/8,e=u*u*(3-2*u);F.push([t+L*u,{transform:tE(x+(x2-x)*e,y+(y2-y)*e-Math.sin(Math.PI*u)*h,w+(w2-w)*e,1,1,(x2>x?1:-1)*Math.sin(Math.PI*u)*12)}])}return F};
+ // ----- jouer, mettre en pause, enchaîner
+ let sortie=null;const range=()=>{if(sortie){sortie.forEach(a=>a.cancel());sortie=null;[0,1].forEach(i=>{if(i!==k)GR[i].hidden=H[i].hidden=true})}};
+ function joue(i,{neuf=false,t=0,arret=false}={}){range();const av=k,de=neuf?null:G.ep[k];k=i;repos();if(calme){phase='fini';return}
+  scene[i](neuf,de);phase='joue';A.forEach(a=>{a.currentTime=t;if(arret||!vis)a.pause()});const meneur=A[0],lot=A;meneur.onfinish=()=>{if(A!==lot)return;phase='fini';repos();if(seul&&!i)attend(2700)};
+  if(av!==i&&!t&&!arret){GR[av].hidden=H[av].hidden=false;sortie=[GR[av],H[av]].map(e=>e.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translate3d(0,-26px,0)'}],{duration:200,easing:'ease-in',fill:'both'}));const s=sortie;s[0].onfinish=()=>sortie===s&&range()}}
+ // le temps de regarder les listes. C'est aussi une animation : elle s'arrête avec le reste quand on quitte la section
+ const attend=ms=>{const a=R.querySelector('.fs-o').animate([{opacity:1},{opacity:1}],{duration:ms});A=[a];if(!vis)a.pause();a.onfinish=()=>{if(A[0]===a){A=[];if(seul)joue(1)}}};
+ BT.forEach((b,i)=>b.addEventListener('click',()=>{seul=false;joue(i)}));
+ const voit=v=>{if(v===vis)return;vis=v;if(v&&pret&&phase==='attente')joue(0,{neuf:true});else A.forEach(a=>v?a.playState==='paused'&&a.play():a.pause())};
+ dresse();if(!calme){scene[0](true);A.forEach(a=>a.pause())}
+ new IntersectionObserver(E=>{const e=E[E.length-1],r=e.intersectionRatio;voit(vis?r>.12:r>.5)},{root:DEF,threshold:[0,.12,.3,.5,.7]}).observe(R);
+ let der='';const cle=()=>[P.vh,P.v,P.e,P.ET].join();der=cle();const refait=()=>{const c=cle();if(c===der)return;der=c;const t=phase==='joue'&&A[0]?A[0].currentTime:0,ph=phase;range();dresse();if(calme)return;if(ph==='attente'){scene[0](true);A.forEach(a=>a.pause())}else if(ph==='joue')joue(k,{t});else if(seul&&!k)attend(2700)};
+ addEventListener('page105',refait);D.fonts&&D.fonts.ready.then(()=>{der='';refait()});
+ // on part quand les photos du premier temps sont prêtes, au plus tard au bout d'une seconde
+ G.eN.forEach(e=>e.querySelector('img').decode().catch(()=>{}));/* celles du second temps se préparent pendant le premier */
+ Promise.race([Promise.allSettled(G.eK.map(e=>e.firstChild.decode())),new Promise(r=>setTimeout(r,1000))]).then(()=>{pret=true;if(vis&&phase==='attente')joue(0,{neuf:true})});
+ window.__fs={joue,etat:()=>({k,phase,seul,vis,t:A[0]&&A[0].currentTime,n:A.length,G}),duree:DUREE};
+}

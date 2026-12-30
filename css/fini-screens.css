@@ -1,0 +1,86 @@
+/* « Fini les screens. » : les captures deviennent des listes, la note devient de vraies adresses. Les places et les tailles viennent de js/fini-screens.js ; ici, la matière.
+   Sans la section, rien de ce fichier ne sert : tout est sous #fs. */
+#fs{height:var(--h);isolation:isolate;overflow-x:visible;overflow-y:clip;background:#0A1050}
+html.tel #fs{height:min(var(--h),var(--vh))}
+#fs:before{content:'';position:absolute;z-index:-1;inset:0 calc(-1*var(--x));background:linear-gradient(#0A1050,#1A29A6 34%,#16249A 66%,#0A1050)}
+html.etroit #fs:before{inset:0 var(--x)}
+#fs [hidden]{display:none!important}
+#fs>*,#fs .fs-g>*{position:absolute}
+#fs .fs-g{inset:0;pointer-events:none}
+.fs-o{left:50%;top:50%;width:900px;height:760px;margin:-360px 0 0 -450px;background:radial-gradient(closest-side,rgba(58,82,236,.85),rgba(58,82,236,0));pointer-events:none}
+#fs.gd .fs-o{margin-left:-200px}html.tel .fs-o{width:520px;height:620px;margin:-300px 0 0 -260px}
+#fs h2{font:400 60px/.93 Bebas;text-transform:uppercase;white-space:nowrap;color:#fff;z-index:3}
+#fs h2 span{display:block;width:max-content;transform-origin:0 60%}
+#fs h2 span+span{color:#FF006E;margin-top:.06em}
+#fs.gd h2{white-space:normal}#fs.gd h2 span{width:auto;text-wrap:balance}#fs.gd h2 span+span{margin-top:.22em}
+/* l'épingle : sa bouche est une pastille à part, qui s'ouvre et se ferme */
+.fs-ep{left:0;top:0;transform-origin:50% 96.35%;z-index:6;pointer-events:none;will-change:transform}
+.fs-ep svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 14px rgba(4,6,40,.4))}
+.fs-ep .fs-ch{position:absolute;left:0;top:0;filter:none}
+.fs-ep i{position:absolute;left:34%;top:24.7%;width:32%;aspect-ratio:1;border-radius:50%;background:#FF006E;border:1.5px solid #141014;will-change:transform}
+.fs-an{width:300px;height:110px;margin:-55px 0 0 -150px;border-radius:50%;border:4px solid #FF006E;opacity:0;z-index:2;pointer-events:none}
+html.ordi .fs-an{width:440px;height:160px;margin:-80px 0 0 -220px}
+.fs-b{display:flex;gap:10px;z-index:7}
+.fs-b button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;border-radius:99px;font:600 17px/1 Inter;box-shadow:inset 0 0 0 2px #fff;color:#fff;display:grid;place-items:center;transition:scale .16s,background .22s,color .22s}
+.fs-b button[aria-pressed=true]{background:#fff;color:#0B1258}
+.fs-b button:active{scale:.96}
+.fs-b button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+html.ordi .fs-b button{font-size:18px}
+@media(hover:hover){.fs-b button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.14)}}
+/* ----- le téléphone et ses captures */
+.fs-tel{opacity:0;border-radius:var(--ra);background:#fff;box-shadow:0 0 0 1.5px #3B4055 inset,0 0 0 var(--bo) #0C0E17 inset,0 0 0 1px #5A6183,0 30px 50px -14px rgba(4,6,40,.75);transform-origin:50% 60%}
+.fs-tel p{position:absolute;left:0;right:0;top:calc(var(--bo) + var(--te)*.36);text-align:center;font:600 calc(var(--te)*.42)/1 Inter;color:#15171F}
+.fs-tel b{position:absolute;left:50%;top:calc(var(--bo) + var(--te)*.1);width:26%;height:calc(var(--te)*.17);margin-left:-13%;border-radius:9px;background:#0C0E17}
+.fs-c{opacity:0;font-size:8px;transform-origin:50% 50%}
+.fs-c.v{filter:none}
+.fs-c .k{position:absolute;inset:0;overflow:hidden;border-radius:.5em;background:#fff;color:#1B1E29;font-family:Inter,sans-serif;padding:.75em .7em;display:flex;flex-direction:column;gap:.55em;box-shadow:0 0 0 1px rgba(20,24,50,.13)}
+.fs-c.v .k{border-radius:1em;box-shadow:0 0 0 1px rgba(20,24,50,.1),0 1.6em 2.4em -.8em rgba(3,5,38,.72)}
+.fs-c p{font-weight:600;font-size:1.1em;line-height:1.18;text-align:left}
+.fs-c .r{display:flex;align-items:center;gap:.45em}
+.fs-c .o{width:1.5em;height:1.5em;border-radius:50%;background:#C9CDDA;flex:none}
+.fs-c .b{height:.5em;border-radius:1em;background:#D5D8E2;flex:none}
+.fs-c .im{margin:0 -.7em;flex:1;min-height:0}
+.fs-c.v .post p,.fs-c .post p{display:flex;gap:.2em;align-items:center;white-space:nowrap}.fs-c .post svg{width:1.15em;flex:none}
+.fs-c .chat{background:#F4F5F8}.fs-c .chat p{align-self:flex-start;max-width:88%;padding:.5em .7em;border-radius:1em 1em 1em .25em;background:#DFE2EA}
+.fs-c .chat .moi{align-self:flex-end;background:#3B82F0;color:#fff;border-radius:1em 1em .25em}
+.fs-c .b2{width:4.6em;height:1.7em;border-radius:1em;background:#DFE2EA;flex:none}
+.fs-c .nuit{background:#14161F;color:#fff}.fs-c .nuit p,.fs-c .nuit .b2{background:#2B2F3D}.fs-c .nuit .moi{background:#2F9E5B}.fs-c .nuit .b{background:#3D4252}
+.fs-c .plan>svg{position:absolute;inset:0;width:100%;height:100%}.fs-c .plan b{position:absolute;left:3.1em;top:4em;width:3.8em}.fs-c .plan p{position:absolute;left:.6em;right:.6em;bottom:.6em;padding:.7em;border-radius:.6em;background:#fff;text-align:center}
+.fs-c .avis em{font-style:normal;color:#F0A21A;font-size:1.2em;letter-spacing:.02em;line-height:1}.fs-c .avis em s{text-decoration:none;color:#DADDE6}
+.fs-c .story{color:#fff;justify-content:center}.fs-c .story p{align-self:center;padding:.35em .55em;background:#fff;color:#15171F;border-radius:.4em;transform:rotate(-5deg);font-weight:700;font-size:1.2em;text-align:center}
+.fs-c .page .im{flex:none;height:5.4em;margin:-.75em -.7em .1em}
+.fs-c .soir{background:radial-gradient(circle at 62% 60%,#FFE3A1 0 9%,rgba(255,190,110,0) 34%),linear-gradient(rgba(35,20,48,0) 74%,#2A1836 74%),repeating-linear-gradient(90deg,rgba(42,24,54,0) 0 1.1em,#2A1836 1.1em 1.9em) 0 100%/100% 34% no-repeat,linear-gradient(#5B5AA8,#E98A7B 58%,#F7B77C)}
+.fs-c .jour{background:radial-gradient(circle at 22% 84%,#3F8F55 0 19%,rgba(0,0,0,0) 20%),radial-gradient(circle at 80% 88%,#58A968 0 23%,rgba(0,0,0,0) 24%),linear-gradient(rgba(0,0,0,0) 72%,#D9B48C 72%),linear-gradient(#8CC6F0,#DDF0FA)}
+.fs-c .neon{background:linear-gradient(90deg,rgba(0,0,0,0) 30%,#FF4F7B 30% 34%,rgba(0,0,0,0) 34% 66%,#4FC3FF 66% 70%,rgba(0,0,0,0) 70%) 0 24%/100% 34% no-repeat,radial-gradient(circle at 50% 34%,rgba(255,90,140,.6),rgba(255,90,140,0) 60%),linear-gradient(#1C1230 66%,#3A1D2C 66%)}
+.fs-c .plat{background:radial-gradient(circle at 50% 52%,#D9482F 0 10%,#F2C14E 11% 19%,#7BA84A 20% 25%,#fff 26% 36%,#E8E8EC 37% 41%,rgba(0,0,0,0) 42%),repeating-linear-gradient(90deg,#8A5A3C 0 2em,#7D5036 2em 4em)}
+/* ----- les trois listes : de grandes photos, un nom, un quartier */
+#fs h3{display:flex;align-items:baseline;gap:9px;font:400 25px/1 Bebas;text-transform:uppercase;letter-spacing:.01em}
+#fs h3 small{font:500 13px/1 Inter;text-transform:none;color:#D5DBFF;letter-spacing:0}
+#fs.court h3{font-size:21px}html.ordi #fs h3{font-size:29px}html.ordi #fs h3 small{font-size:14px}
+.fs-k{will-change:transform}
+.fs-k img{display:block;width:100%;object-fit:cover;border-radius:14px;background:#2233B0;box-shadow:0 12px 20px -10px rgba(4,6,40,.7)}
+.fs-k b,.fs-k small{display:block;white-space:nowrap}
+.fs-k b{font:600 13px/1.2 Inter;letter-spacing:-.015em;margin-top:6px}
+.fs-k small{font:500 12px/1.25 Inter;color:#D5DBFF}
+.fs-k small i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;box-shadow:0 0 0 1px #fff}
+#fs.court .fs-k b{margin-top:4px}
+html.ordi .fs-k img{border-radius:18px}html.ordi .fs-k b{font-size:16px;margin-top:8px}html.ordi .fs-k small{font-size:14px}
+/* ----- la note, puis les vraies adresses */
+.fs-f{opacity:0;border-radius:22px;background:#fff;box-shadow:0 26px 44px -18px rgba(4,6,40,.7)}
+.fs-f b{position:absolute;inset:0;border-radius:22px;background:linear-gradient(#FFD24A 12px,rgba(255,210,74,0) 12px)}
+.fs-f i{position:absolute;left:20px;right:20px;height:1px;background:#DCE0EC}
+.fs-l{opacity:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;color:#1B1E29;font:500 22px/1.32 Inter;letter-spacing:-.01em}
+.fs-l small{font-size:.74em;color:#656C8C}
+.fs-l i{position:absolute;border-radius:9px;background:#FF006E;transform-origin:0 50%}
+#fs.court .fs-l{font-size:19px}html.ordi .fs-l{font-size:27px}
+.fs-n{display:grid;grid-template:auto 1fr/auto 1fr;gap:0 13px;border-radius:22px;background:#fff;color:#0B1258;box-shadow:0 20px 34px -18px rgba(4,6,40,.7);will-change:transform}
+.fs-n img{display:block;object-fit:cover;border-radius:14px;align-self:end;background:#DCE0EC}
+.fs-n>div{min-width:0;align-self:center;display:flex;flex-direction:column;gap:3px}
+.fs-n s{grid-column:1/3;padding-left:3px;font:500 13px/16px Inter;color:#656C8C;text-decoration-color:#FF006E;text-decoration-thickness:1.5px;white-space:nowrap;letter-spacing:-.01em}
+.fs-n b{font:700 19px/1.12 Inter;letter-spacing:-.025em;margin-bottom:2px;white-space:nowrap}
+.fs-n p{display:flex;gap:6px;align-items:flex-start;font:500 13px/1.25 Inter;letter-spacing:-.015em}
+.fs-n svg{width:15px;height:15px;flex:none;color:#5661A8;margin-top:.5px}
+.fs-n .mo{font-weight:600}
+#fs.court .fs-n>div{gap:1px}#fs.court .fs-n b{font-size:17px}#fs.court .fs-n s{font-size:12px;line-height:14px}#fs.court .fs-n p{font-size:12.5px;line-height:1.2}
+html.ordi .fs-n{gap:0 22px}html.ordi .fs-n s{font-size:16px;line-height:20px}html.ordi .fs-n b{font-size:25px}html.ordi .fs-n p{font-size:16px}html.ordi .fs-n svg{width:18px;height:18px}
+@media(prefers-reduced-motion:reduce){.fs-b button{transition:none}}
