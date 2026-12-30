@@ -119,7 +119,7 @@ function FinTel(R,{calme,tr,BASE,DEF}){const D=document,OR=!window.Page.TEL,F=wi
   let dt=der?Math.min(.05,(t-der)/1000):.016;der=t;
   if(!parti)dt=0;T+=parti?0:.016;if(F.fige===undefined)vie(dt);rend();calme||suite()};
  const suite=()=>{if(!tourne)tourne=requestAnimationFrame(boucle)};
- const im3=[src,`${BASE}img/m/ciel.webp`,...['k','f'].map(l=>`${BASE}img/m/fin-${l}${OR?'o':'t'}.webp`)].map(n=>{const i=new Image;i.src=n;return i.decode().then(()=>i)});Promise.all(im3).then(([a,b,c,d])=>{tex(0,a,true);tex(2,b,false,true);tex(3,c,true);tex(4,d);charge=true;pose();rend();B.classList.add('pret');der=0;suite()},secours);dit();
+ const im3=[src,`${BASE}img/m/ciel.webp`,...['k','f'].map(l=>`${BASE}img/m/fin-${l}${OR?'o':'t'}.webp`)].map(n=>{const im=()=>{const i=new Image;i.src=n;return i.decode().then(()=>i)};/* depuis le fichier, la photo se décode à côté : la page ne s'arrête pas */return window.createImageBitmap?fetch(n).then(r=>r.ok?r.blob():Promise.reject()).then(b=>createImageBitmap(b)).catch(im):im()});const souffle=()=>new Promise(r=>setTimeout(r,34));Promise.all(im3).then(async([a,b,c,d])=>{for(const f of[()=>tex(0,a,true),()=>tex(2,b,false,true),()=>tex(3,c,true),()=>tex(4,d)]){f();await souffle()}for(const i of[a,b,c,d])i.close&&i.close();charge=true;pose();rend();B.classList.add('pret');der=0;suite()},secours);dit();
  F.change=()=>{if(!charge)return;parti=vis&&moitie;pose();rend();der=0;suite()};
  // pour les planches de contrôle : avance la scène d'un temps exact
  F.film=ms=>{F.fige=1;vis=parti=true;for(let j=0;j<ms/8;j++)vie(.008);rend()};F.zero=()=>{F.fige=1;T=0;pose();rend()};F.pieds=()=>[x,y,w,z].map(v=>+v.toFixed(1));

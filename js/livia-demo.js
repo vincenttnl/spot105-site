@@ -119,5 +119,5 @@ function LiviaDemo({genre,R,E,o,G:LG0,geo,tr,calme,BASE,X,fin,chez,descend}){
   if(neuf){pose1();encore(5000)}/* la fenêtre change en pleine scène : on montre l'arrivée */};
  addEventListener('page105',pose);pose();etape(0);marque();
  const P={get lv(){return o.lv},set lv(v){o.lv=v},n:0,get actif(){return actif},set actif(v){if(v===actif)return;actif=v;if(!v){clearTimeout(tm);if(J&&J.M)J.A.forEach(a=>a.playState==='running'&&a.pause());return}
-   if(!vu||!J){vu=true;joue(n)}else if(J.M){J.A.forEach(a=>a.playState==='paused'&&a.play());boucle()}else encore(5000)},
+   if(!vu||!J){vu=true;const j=jeton;(window.Page.calme||(f=>f()))(()=>{if(actif&&!J&&j===jeton)joue(n)},100,600)}else if(J.M){J.A.forEach(a=>a.playState==='paused'&&a.play());boucle()}else encore(5000)},
   joue,retour(){jeton++;clearTimeout(tm);if(J){J.A&&J.A.forEach(a=>a.cancel());J.W.remove();J=null}etape(0)},etat:()=>({genre,n,e:B.dataset.e,fin:!!(J&&J.fini),t:J&&J.M?Math.round(J.M.currentTime):null,D:J&&J.D})};window.__lx=P;return P}

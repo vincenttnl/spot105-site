@@ -50,7 +50,7 @@ function FiniScreens(R,{calme,tr,BASE,DEF}){
  const CH=c=>`<g transform="translate(210.7 50.9) scale(.9416)" fill="#FF006E" stroke="#0B0709" stroke-width="20" stroke-linejoin="round">${c}</g>`,DOS=CH('<path d="M29 299C11 312 16 325 26 333C40 346 56 353 84 358L556 358C584 353 600 346 614 333C624 325 629 312 611 299Z"/>'),BOB=CH('<path d="M111 182L133 98C148 45 230 16 320 16C410 16 492 45 507 98L529 182C470 156 390 142 320 142C250 142 170 156 111 182Z"/><path d="M111 180L42 262C27 278 17 290 17 304C110 252 220 226 320 226C420 226 530 252 623 304C623 290 613 278 598 262L529 180C470 156 390 142 320 142C250 142 170 156 111 180Z"/>');
  const EP='<path d="M512 843.76C418.19 709 283.2 582.93 283.2 409.04A228.8 228.8 0 1 1 740.8 409.04C740.8 582.93 605.81 709 512 843.76Z" fill="#fff" stroke="#141014" stroke-width="26" stroke-linejoin="round"/>';
  const PT=s=>s.replace(/(\S+)\.$/,'<em class="co">$1<i class="pt"></i></em>')/* le point ne passe jamais seul à la ligne */;
- R.innerHTML=`<div class="fs-o"></div>${TITRES.map(t=>`<h2 translate="no"><span>${PT(tr(t[0]))}</span> <span>${PT(tr(t[1]))}</span></h2>`).join('')}<div class="fs-g"></div><div class="fs-g"></div><i class="fs-sol"></i><i class="fs-an"></i><div class="fs-ep" aria-hidden="true"><svg viewBox="250 150 524 720">${DOS}${EP}</svg><i></i><svg class="fs-ch" viewBox="250 150 524 720">${BOB}</svg></div><div class="fs-b" role="group" aria-label="${tr('Rejouer')}"><button type="button">${tr('Tes screens')}</button><button type="button">${tr('Tes notes')}</button></div>`;
+ R.innerHTML=`<div class="fs-o"></div>${TITRES.map(t=>`<h2 translate="no"><span class="tl"><span>${PT(tr(t[0]))}</span></span> <span class="tl"><span>${PT(tr(t[1]))}</span></span></h2>`).join('')}<div class="fs-g"></div><div class="fs-g"></div><i class="fs-sol"></i><i class="fs-an"></i><div class="fs-ep" aria-hidden="true"><svg viewBox="250 150 524 720">${DOS}${EP}</svg><i></i><svg class="fs-ch" viewBox="250 150 524 720">${BOB}</svg></div><div class="fs-b" role="group" aria-label="${tr('Rejouer')}"><button type="button">${tr('Tes screens')}</button><button type="button">${tr('Tes notes')}</button></div>`;
  const H=[...R.querySelectorAll('h2')],GR=[...R.querySelectorAll('.fs-g')],ep=R.querySelector('.fs-ep'),bou=ep.querySelector('i'),onde=R.querySelector('.fs-an'),BT=[...R.querySelectorAll('.fs-b button')],bz=R.querySelector('.fs-b'),sol=R.querySelector('.fs-sol');
  let G=null,k=0,phase='attente',seul=true,A=[],vis=false,pret=false;
  const px=(e,x,y,w,h)=>{const s=e.style;s.left=x.toFixed(1)+'px';s.top=y.toFixed(1)+'px';if(w!=null)s.width=w.toFixed(1)+'px';if(h!=null)s.height=h.toFixed(1)+'px'};
@@ -86,9 +86,9 @@ function FiniScreens(R,{calme,tr,BASE,DEF}){
    GR[1].innerHTML=`<div class="fs-f"><b></b><u></u></div><div class="fs-fi"><img src="${M(SP,1)}" alt="" decoding="async"><s></s>${LIGNES.map(([,c,f])=>`<div class="fs-r ${c}"><div>${f()}</div></div>`).join('')}</div><p class="fs-l ti"><span>${tr('le rooftop vers le Louvre')}</span></p>${LIGNES.map(([t])=>`<p class="fs-l"><span>${X(tr(t))}</span></p>`).join('')}`;
    G.f=GR[1].querySelector('.fs-f');G.fi=GR[1].querySelector('.fs-fi');G.ph=G.fi.querySelector('img');px(G.f,S.x,S.y,S.w,S.h);px(G.fi,S.x,S.y,S.w,S.h);px(G.ph,0,0,S.w,h0+1);
    G.eR=[...G.fi.querySelectorAll('.fs-r')];G.eT=[...GR[1].querySelectorAll('.fs-l')];G.N=[];
-   const pose=(e,yy,h,f)=>{px(e,S.x+p,S.y+yy,S.w-2*p,h);const sp=e.firstChild;e.style.fontSize=f+'px';let n=0;while(sp.offsetWidth>S.w-2*p-6&&n++<30)e.style.fontSize=(f*=.965).toFixed(2)+'px';const i=D.createElement('i'),w=sp.offsetWidth,ym=yy+h/2;px(i,-6,h/2-(OR?2.5:2),w+12,OR?5:4);e.append(i);G.N.push({e,i,x:S.x+p-6,w:w+12,y:S.y+ym})};
+   const pose=(e,yy,h,f)=>{px(e,S.x+p,S.y+yy,S.w-2*p,h);const sp=e.firstChild;e.style.fontSize=f+'px';let n=0;const mw=S.w-2*p-6,w0=sp.offsetWidth;/* la bonne taille du premier coup : tâtonner refaisait la mise en page à chaque essai */if(w0>mw){e.style.fontSize=(f*=mw/w0*.99).toFixed(2)+'px';while(sp.offsetWidth>mw&&n++<30)e.style.fontSize=(f*=.965).toFixed(2)+'px'}const i=D.createElement('i'),w=sp.offsetWidth,ym=yy+h/2;px(i,-6,h/2-(OR?2.5:2),w+12,OR?5:4);e.append(i);G.N.push({e,i,x:S.x+p-6,w:w+12,y:S.y+ym})};
    pose(G.eT[0],h0*.5-fs*.2,h0*.5,fs*1.5);
-   U.forEach((q,i)=>{const h=r1*q/su;px(G.eR[i],0,y,S.w,h+.6);G.eR[i].style.padding=`0 ${p}px`;pose(G.eT[i+1],y,h,fs);const d=G.eR[i].firstChild;let f=100;while(d.scrollWidth>d.clientWidth+1&&f>70)d.style.fontSize=(f-=3)+'%';y+=h});
+   U.forEach((q,i)=>{const h=r1*q/su;px(G.eR[i],0,y,S.w,h+.6);G.eR[i].style.padding=`0 ${p}px`;pose(G.eT[i+1],y,h,fs);const d=G.eR[i].firstChild;let f=100;const s0=d.scrollWidth,c0=d.clientWidth;if(s0>c0+1){d.style.fontSize=(f=Math.max(70,Math.floor(100*c0/s0)))+'%';while(f>70&&d.scrollWidth>d.clientWidth+1)d.style.fontSize=(f-=3)+'%'}y+=h});
    G.pu=[...G.eR[5].querySelectorAll('span')]}
   repos()}
  const x2=v=>v.toFixed(2)+'px';
@@ -137,7 +137,7 @@ function FiniScreens(R,{calme,tr,BASE,DEF}){
    G.pu.forEach((e,i)=>{const t0=z.b+60+i*95;an(e,[[0,{transform:'scale(.3)',opacity:0}],[t0,{transform:'scale(.3)',opacity:0,easing:RB}],[t0+360,{transform:'scale(1)',opacity:1}]],d)});
    an(G.fi,[[0,{boxShadow:'0 0 0 0 rgba(4,6,40,0)'}],[z.b+400,{boxShadow:'0 0 0 0 rgba(4,6,40,0)'}],[z.b+800,{boxShadow:'0 26px 44px -18px rgba(4,6,40,.7)'}]],d);
    titre(1,false,N[1].b+100,d)}];
- const titre=(i,neuf,t,d)=>{const[a,b]=H[i].children;const L0={transform:'translate3d(0,102%,0)',clipPath:'inset(-14% -6% 102% -6%)'},L1={transform:'none',clipPath:'inset(-14% -6% -18% -6%)'};
+ const titre=(i,neuf,t,d)=>{const[a,b]=[...H[i].children].map(e=>e.firstChild);const L0={transform:'translate3d(0,138%,0)'},L1={transform:'none'};
   // chaque ligne se lève de derrière son bord, puis son point tombe et se pose (la même chose que css/titres.css)
   [[a,60,neuf],[b,t]].forEach(([e,s,la])=>{if(!la)an(e,[[s,{...L0,easing:DE}],[s+520,L1]],d);const p=e.querySelector('.pt'),u=s+(la?200:430);if(p)an(p,[[u,{transform:'translate3d(0,-3.4em,0) scale(.8,1.25)',opacity:0,easing:'cubic-bezier(.5,0,.9,.55)'}],[u+120,{opacity:1}],[u+340,{transform:'none',easing:DE}],[u+410,{transform:'scale(1.5,.6)',easing:DE}],[u+530,{transform:'translate3d(0,-.13em,0) scale(.94,1.08)',easing:'cubic-bezier(.5,0,.8,.5)'}],[u+620,{transform:'none',opacity:1}]],d)})};
  const arc=([x,y,w],[x2,y2,w2],t,L,h)=>{const F=[];for(let i=0;i<20;i++){const u=i/20,e=lisse(u);F.push([t+L*u,{transform:tE(x+(x2-x)*e,y+(y2-y)*e-Math.sin(Math.PI*u)*h,w+(w2-w)*e,1,1,(x2>x?1:-1)*Math.sin(Math.PI*u)*12)}])}return F};
@@ -149,13 +149,14 @@ function FiniScreens(R,{calme,tr,BASE,DEF}){
  // le temps de regarder les listes. C'est aussi une animation : elle s'arrête avec le reste quand on quitte la section
  const attend=ms=>{const a=R.querySelector('.fs-o').animate([{opacity:1},{opacity:1}],{duration:ms});A=[a];if(!vis)a.pause();a.onfinish=()=>{if(A[0]===a){A=[];if(seul)joue(1)}}};
  BT.forEach((b,i)=>b.addEventListener('click',()=>{seul=false;joue(i)}));
- const voit=v=>{if(v===vis)return;vis=v;if(v&&pret&&phase==='attente')joue(0,{neuf:true});else A.forEach(a=>v?a.playState==='paused'&&a.play():a.pause())};
+ const part0=()=>(window.Page.calme||(f=>f()))(()=>{if(vis&&pret&&phase==='attente')joue(0,{neuf:true})},110,700);
+ const voit=v=>{if(v===vis)return;vis=v;if(v&&pret&&phase==='attente')part0();else A.forEach(a=>v?a.playState==='paused'&&a.play():a.pause())};
  dresse();if(!calme){scene[0](true);A.forEach(a=>a.pause())}
  new IntersectionObserver(E=>{const e=E[E.length-1],r=e.intersectionRatio;voit(vis?r>.12:r>.5)},{root:DEF,threshold:[0,.12,.3,.5,.7]}).observe(R);
  let der='';const cle=()=>[P.vh,P.v,P.e,P.ET].join();der=cle();const refait=()=>{const c=cle();if(c===der)return;der=c;const t=phase==='joue'&&A[0]?A[0].currentTime:0,ph=phase;range();dresse();if(calme)return;if(ph==='attente'){scene[0](true);A.forEach(a=>a.pause())}else if(ph==='joue')joue(k,{t});else if(seul&&!k)attend(2700)};
  addEventListener('page105',refait);D.fonts&&D.fonts.ready.then(()=>{der='';refait()});
  // on part quand les photos du premier temps sont prêtes, au plus tard au bout d'une seconde
  G.ph.decode().catch(()=>{});/* celles du second temps se préparent pendant le premier */
- Promise.race([Promise.allSettled(G.eK.map(e=>e.firstChild.decode())),new Promise(r=>setTimeout(r,1000))]).then(()=>{pret=true;if(vis&&phase==='attente')joue(0,{neuf:true})});
+ Promise.race([Promise.allSettled(G.eK.map(e=>e.firstChild.decode())),new Promise(r=>setTimeout(r,1000))]).then(()=>{pret=true;if(vis&&phase==='attente')part0()});
  window.__fs={joue,etat:()=>({k,phase,seul,vis,t:A[0]&&A[0].currentTime,n:A.length,G}),duree:DUREE};
 }
