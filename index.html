@@ -56,28 +56,28 @@
     if(window.visualViewport)visualViewport.addEventListener('resize',remesure);
     ['load','pageshow','focusout','touchend'].forEach(function(n){addEventListener(n,function(){setTimeout(remesure,350)},{passive:true})});[400,1500].forEach(function(t){setTimeout(remesure,t)})}})();
 </script>
-<script>/* les choix de Vincent, 30/12 : Livia à la porte, « Fini les screens » avec la scène */window.V7=window.V7||{livia:'a',appli:'b'}</script>
+<script>/* les choix de Vincent, 30/12 : Livia à la porte, « Fini les screens » avec la scène */window.V7=window.V7||{livia:'a',appli:'b',relief:'c'}</script>
 <script>/* même règle que i18n.js : ?lang, puis le choix gardé, puis la langue du navigateur ; tout sauf le français a besoin des traductions */
 (function(){var q=(/[?&]lang=(fr|en|es)(?:[&#]|$)/.exec(location.search)||/^#(fr|en|es)$/.exec(location.hash)||[])[1],m=null;try{m=localStorage.getItem('s105_lang')}catch(e){}
  var n=String((navigator.languages&&navigator.languages[0])||navigator.language||'').slice(0,2).toLowerCase();if((q||m||n)!=='fr')document.write('<script src="i18n-accueil.js?v=10"><\/script>')})()</script>
 <script src="i18n.js"></script>
 <link rel="stylesheet" href="css/accueil.css?v=7">
 <link rel="stylesheet" href="css/tel.css?v=9">
-<link rel="stylesheet" href="css/tel-appli.css?v=10">
+<link rel="stylesheet" href="css/tel-appli.css?v=10"><link rel="stylesheet" href="css/tel-relief.css?v=3">
 <link rel="stylesheet" href="css/tel-villes.css?v=7">
 <link rel="stylesheet" href="css/tel-fin.css?v=7">
 <link rel="stylesheet" href="css/tel-soir.css?v=5">
 <link rel="stylesheet" href="css/ordi.css?v=5" media="(min-width:600px) and (orientation:landscape),(min-width:560px) and (hover:hover) and (pointer:fine)">
 <link rel="stylesheet" href="css/menu-fin.css?v=2">
 <link rel="stylesheet" href="css/livia-demo.css?v=9">
-<link rel="stylesheet" href="css/fini-screens.css?v=5">
+<link rel="stylesheet" href="css/fini-screens.css?v=6">
 <link rel="stylesheet" href="css/titres.css?v=4">
 <noscript><link rel="stylesheet" href="css/sans-js.css?v=3"></noscript>
 </head>
 <body>
 <header id="tete" class="haut"><a class="mq" href="#hero"><svg viewBox="250 150 524 720" aria-hidden="true"><path d="M512 843.76C418.19 709 283.2 582.93 283.2 409.04A228.8 228.8 0 1 1 740.8 409.04C740.8 582.93 605.81 709 512 843.76Z" fill="#fff" stroke="#141014" stroke-width="26" stroke-linejoin="round"/><circle cx="512" cy="409.04" r="80.6" fill="#FF006E" stroke="#141014" stroke-width="13"/></svg><span translate="no">Spot 105<i> Paris</i></span></a><nav id="men" aria-label="Menu"><a href="#toit" data-v="bar">L'accueil</a><a href="#lvs" data-v="livia" translate="no">Livia</a><a href="#ap" data-v="ap">L'appli</a><a href="#vi" data-v="vi">14 villes</a><div class="lgs" role="group" aria-label="Langue"><div class="lgs-l" translate="no"><a href="?lang=fr" hreflang="fr" lang="fr"><b>FR</b></a><a href="?lang=en" hreflang="en" lang="en"><b>EN</b></a><a href="?lang=es" hreflang="es" lang="es"><b>ES</b></a></div></div></nav><button id="pil" type="button">Préviens-moi</button><button id="bur" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="men"><i></i><i></i></button><b id="fil" aria-hidden="true"></b></header><div id="menf"></div>
 <main id="def" tabindex="-1"><section id="hero"><div id="vue"><img class="src" id="im0" data-i="facade*" alt=""><img class="src" id="im1" data-i="facade2*" alt=""><img class="src" id="im2" data-i="facade3*" alt=""><img class="src" id="im3" src="data:image/gif;base64,R0lGODlhAQABAIAAABgkigAAACwAAAAAAQABAAACAkQBADs=" alt=""><canvas id="gl0"></canvas>
-<div id="toit"><div id="lieu"><img id="di" data-i="toit*" alt=""><img class="sol" data-m="sol-spot" alt=""><img class="sol" data-m="sol-cent" alt=""><img class="sol" data-m="sol-point" alt=""><div id="voile"></div><canvas id="gui"></canvas><img id="tab" data-i="tabouret" alt=""></div></div>
+<div id="toit"><div id="lieu"><img id="di" data-i="toit*" alt=""><div id="ecl"><b><img data-i="eclat" alt=""></b></div><img class="sol" data-m="sol-spot" alt=""><img class="sol" data-m="sol-cent" alt=""><img class="sol" data-m="sol-point" alt=""><div id="voile"></div><canvas id="gui"></canvas><img id="tab" data-i="tabouret" alt=""></div></div>
 <div id="cabw" aria-hidden="true"><div id="cab"><img id="ci" data-i="cabine*" alt=""><div class="tr"></div><div class="tr"></div><div id="vantaux" translate="no"><div><img data-i="cabine*" alt=""><b>SPOT</b><i></i></div><div><img data-i="cabine*" alt=""><b>105</b><i></i></div></div><div id="jour"></div><div id="pas"></div><div id="num">0</div></div></div>
 <div id="t"><h1><span>L'ADRESSE</span> <span>DE TES</span> <span>SORTIES<i class="pt"></i></span></h1><p class="so"><span class="m-o">L'appli gratuite pour trouver où sortir.<br></span>Rooftops, bars, clubs, cafés, restos, culture.</p><form id="prevenir" novalidate><label class="sr" for="email">Ton e-mail</label><input type="email" id="email" name="email" placeholder="ton@email.fr" autocomplete="email" inputmode="email" required maxlength="254"><input class="piege" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Préviens-moi</button></form><p class="ok" aria-live="polite">Pas encore sortie : un e-mail, le jour où elle arrive.</p></div>
 <div id="entrer"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l8 8 8-8"/></svg><span>Fais défiler pour entrer</span><button id="passer" type="button">Passer</button></div>
@@ -98,6 +98,6 @@
 <div id="zo" role="dialog" aria-modal="true" aria-labelledby="zn" hidden><div class="vo"></div><div id="zp"><img alt=""><img alt=""></div><div id="zi"><p id="zt"></p><h2 id="zn" translate="no"></h2><p id="zd"></p><dl><dt>Adresse</dt><dd id="zr"></dd><dt>Prix</dt><dd id="ze"></dd><dt>Horaires</dt><dd id="zh"></dd></dl><small id="zc"></small></div><button id="zs" type="button">Suivant</button><button id="zg" type="button">Préviens-moi</button><button id="zx" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <script src="js/livia-demo.js?v=11"></script>
 <script src="js/tel-livia.js?v=11"></script>
-<script src="js/accueil.js?v=26"></script>
+<script src="js/accueil.js?v=28"></script>
 </body>
 </html>

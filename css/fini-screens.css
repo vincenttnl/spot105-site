@@ -32,7 +32,8 @@ html.ordi .fs-b button{font-size:18px}
 /* ce qui cache le bas du téléphone quand il est vu de près */
 .fs-sol{z-index:5;opacity:0;pointer-events:none;background:linear-gradient(rgba(16,26,122,0),#101A7A 24px,#0C1460 60%,#0A1050)}
 /* ----- le téléphone et ses captures. Dessiné en grand, réduit par la caméra */
-.fs-tel{opacity:0;border-radius:var(--ra);background:#090B14;transform-origin:50% 0;box-shadow:0 0 0 calc(var(--u)*2.5) #8C9BFF,0 calc(var(--u)*46) calc(var(--u)*70) calc(var(--u)*-22) rgba(4,6,40,.8);will-change:transform}
+.fs-tw{position:absolute;inset:0;opacity:0}.fs-tel.r3{transform-style:preserve-3d}.fs-tr{position:absolute;inset:calc(var(--u)*-2.5);border-radius:calc(var(--ra) + var(--u)*2.5);background:linear-gradient(90deg,#7C8BF2,#27348F 5%,#27348F 95%,#8E9CFF)}.fs-tr.vif{background:#8C9BFF}
+.fs-tel{position:absolute;border-radius:var(--ra);background:#090B14;transform-origin:50% 0;box-shadow:0 0 0 calc(var(--u)*2.5) #8C9BFF,0 calc(var(--u)*46) calc(var(--u)*70) calc(var(--u)*-22) rgba(4,6,40,.8);will-change:transform}
 .fs-ec{position:absolute;inset:var(--bo);border-radius:calc(var(--ra) - var(--bo));overflow:hidden;background:#fff}
 .fs-dr{position:absolute;left:0;right:0;will-change:transform}
 .fs-hd{position:absolute;left:0;right:0;top:0;background:#fff;color:#15171F;border-bottom:1px solid #E4E6EE}
