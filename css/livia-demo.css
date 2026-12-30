@@ -6,6 +6,7 @@
 #lvs.actif #lx button{pointer-events:auto}
 .x-tete{z-index:5;left:26px;right:16px;top:78px}
 .x-tete .ka{font-size:20px;line-height:1;margin-bottom:3px;color:#FFB3D2}html.h700 .x-tete .ka{display:none}
+.x-tete h2 em{font-style:normal;color:#FF006E}
 .x-tete h2{font:400 37px/.98 Bebas;letter-spacing:.01em;text-shadow:0 2px 16px rgba(6,12,70,.7)}
 .x-pas{list-style:none;display:flex;gap:7px;margin-top:11px}
 .x-pas li{position:relative;padding:8px 12px 7px;border-radius:99px;background:rgba(9,16,84,.72);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);transition:background .3s,box-shadow .3s,scale .3s;white-space:nowrap}
@@ -68,7 +69,7 @@
 #lx .x-bas [aria-pressed=true]{background:#fff;color:#14101A;box-shadow:none}
 /* ordinateur */
 html.ordi .x-tete{left:var(--tl);right:auto;width:var(--tw);top:77px}
-html.ordi .x-tete .ka{font-size:26px}html.ordi .x-tete h2{font-size:57px}
+html.ordi .x-tete .ka{font-size:26px}html.ordi .x-tete h2{font-size:62px;line-height:.96}html.ordi .x-tete .x-pas{margin-top:8px}
 html.ordi .x-pas{gap:10px;margin-top:10px}html.ordi .x-pas li{padding:10px 18px 9px}html.ordi .x-pas b{font-size:18px}
 html.ordi .x-moi{font-size:21px;padding:13px 20px;border-radius:26px 26px 7px 26px}
 html.ordi .x-dit{font-size:25px;padding:17px 24px 11px;border-radius:26px}
@@ -89,3 +90,6 @@ html.h700 .suite .x-he>i{width:20px;height:26px}html.h700 .suite .x-he .ep{trans
 html.h700 .x-l .tx{gap:1px}html.h700 .x-l strong{font-size:23px}
 /* l'épingle qui descend vers la suite passe derrière les cartes */
 #lvs>.l-fil{z-index:0}
+
+/* petit téléphone : la phrase peut prendre trois lignes, elle reste sous les trois pastilles ; le titre se détache de l'anneau */
+html.h700.tel .x-moi{padding-top:8px;padding-bottom:7px;line-height:1.28}html.h700.tel .x-tete h2{text-shadow:0 0 3px rgba(8,14,84,.9),0 0 9px rgba(8,14,84,.95),0 2px 18px rgba(8,14,84,.9)}

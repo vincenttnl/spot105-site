@@ -4,21 +4,21 @@
 //  b · le tri : douze épingles bien rangées, chaque mot en retire, il en reste trois
 //  c · la demande : une phrase, elle réfléchit, elle répond
 // Partout, la fin est la même : l'épingle retenue DEVIENT la carte (elle se pose, sa photo s'ouvre, puis elle va marquer le métro). Le style de la page est l'image de fin : arrêter la scène n'importe quand laisse une image juste.
-// Nombres relevés dans le catalogue le 30/12/2026 (6 246 adresses, 434 bars et 53 rooftops à Paris, 86 adresses à Bastille dont 69 pour un soir entre potes ; « à Châtelet » = moins de 900 m, « à Bastille » 900 m, « vers Pigalle » 2 km). Les trois bars du match diffusent bien du sport, c'est écrit dans leur fiche.
+// Nombres relevés dans le catalogue le 30/12/2026 (6 246 adresses, 434 bars à Paris ; à moins d'un kilomètre de Pigalle, 123 adresses dont 97 pour un soir à deux ; 86 adresses à Bastille dont 69 pour un soir entre potes ; « à Châtelet » = moins de 900 m, « à Bastille » 900 m, « vers Pigalle » 1 km). Les trois bars du match diffusent bien du sport, c'est écrit dans leur fiche.
 // non : ce qu'elle recale à la porte, et le mot de la demande que ça éclaire (aucun lieu réel n'est nommé)
 const DEMANDES=[
- {q:['Un bar','à Châtelet','pour voir le match'],c:'Voir le match',f:[434,71,3],k:'#FF2E2E',non:[['Trop loin',1],['Fermé'],['Pas de match',2]],
+ {q:['Un bar','à Châtelet','pour voir le match'],c:'Le match',f:[434,71,3],k:'#FF2E2E',non:[['Trop loin',1],['Fermé'],['Pas de match',2]],
   l:[[1667,'The Frog & Rosbif','Étienne Marcel','2','Le match et une bière maison','m/s1667-1'],[1479,'Galway Irish Pub','Saint-Michel','5','Le match, puis un concert','m/s1479-1'],[1657,'The Auld Alliance','Saint-Paul','2','Des écrans et 100 whiskies','e14/demande-1657-o']]},
- {q:['Un rooftop','pour un date','vers Pigalle'],c:'Un date',f:[53,11,3],mot:[0,2,1],k:'#2563EB',non:[['Trop loin',2],['Pas de vue'],['Trop bruyant',1]],
+ {q:['Une soirée','romantique à deux','vers Pigalle'],c:'Une soirée à deux',f:[123,97,3],lab:['dans le quartier','pour vous deux','pour ce soir'],mot:[2,1,0],k:'#2563EB',non:[['Trop loin',2],['Trop bruyant',1],['Fermé']],
   l:[[30,"Terrass' Hotel",'Montmartre','1','La tour Eiffel en face','m/s30-1'],[345,'La Fantaisie','Cadet','1','Des citronniers sur le toit','m/s345-1'],[2557,'Le Bar à Bulles','Moulin Rouge','2','Un jardin caché, avec des DJ','m/s2557-2']]},
- {q:['Une soirée','entre potes','à Bastille'],c:'Toute une soirée',f:[86,69,3],lab:['dans le quartier','pour ta bande','pour ce soir'],mot:[2,1,0],k:'#FF2E2E',fin:'Ta soirée est prête.',suite:1,non:[['Trop loin',2],['Trop calme',1],['Fermé']],
+ {q:['Une soirée','entre potes','à Bastille'],c:'Entre potes',f:[86,69,3],lab:['dans le quartier','pour ta bande','pour ce soir'],mot:[2,1,0],k:'#FF2E2E',fin:'Ta soirée est prête.',suite:1,non:[['Trop loin',2],['Trop calme',1],['Fermé']],
   l:[[20,'Le Grand Bréguet','Bastille','1:30','19h, le premier verre','m/s20-3'],[210,'Bofinger','Bastille','0','20h30, on passe à table','e14/demande-210-o','#16A34A'],[6,'Moonshiner','Bastille','2:30','22h30, le bar caché','m/s6-1']]}];
 const TOTAL105=6246;
 function LiviaDemo({genre,R,E,o,G:LG0,geo,tr,calme,BASE,X,fin,chez,descend}){
  const D=document,OR=!window.Page.TEL,nb=n=>n.toLocaleString({en:'en-GB',es:'es-ES'}[window.S105L]||'fr-FR',{useGrouping:true}).replace(/\u202f/g,' '),MAJ=s=>s.replace(/^./,c=>c.toUpperCase());
  E.hidden=true;R.dataset.m='plan';R.classList.add('v7');
  const B=D.createElement('div');B.id='lx';B.dataset.g=genre;B.innerHTML=`
- <div class="x-tete"><p class="ka">${tr('Moi, c\'est Livia.')}</p><h2>${tr('Dis-moi ton envie,')}<br>${tr('je te trouve l\'adresse.')}</h2>
+ <div class="x-tete"><p class="ka">${tr('Moi, c\'est Livia.')}</p><h2><span class="tl">${tr('Dis-moi ton envie,')}</span><span class="tl">${tr('je te trouve')} <em>${tr('l\'adresse')}<i class="pt"></i></em></span></h2>
   <ol class="x-pas"><li><b>${tr('Tu me parles')}</b></li><li><b>${tr('Je trie')}</b></li><li><b>${tr('Tu sors')}</b></li></ol></div>
  <div class="x-scene" role="group" aria-label="${tr('Un exemple')}"></div>
  <div class="x-bas"><span>${tr('Essaie :')}</span>${DEMANDES.map((d,i)=>`<button type="button" data-n="${i}" aria-pressed="false">${tr(d.c)}</button>`).join('')}</div><p class="sr" aria-live="polite"></p>`;R.append(B);

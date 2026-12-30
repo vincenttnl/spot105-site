@@ -1,0 +1,17 @@
+/* Les titres du site (30/12) : blanc pur, un mot fort en magenta, et le point final est le rond de la marque, celui de l'enseigne « SPOT • 105 » et de l'épingle.
+   Une ligne se lève de derrière son bord bas, puis le point tombe et se pose. .tl : une ligne. .pt : le point. */
+.tl{display:block}
+i.pt{display:inline-block;width:.175em;height:.175em;margin-left:.06em;border-radius:50%;background:#FF006E;vertical-align:baseline;transform-origin:50% 100%}
+em.co{font-style:normal;white-space:nowrap}
+/* sur le ciel rose, un filet blanc le détache */
+#fi .pt{box-shadow:0 0 0 .03em #fff;margin-left:.09em}
+@media(prefers-reduced-motion:no-preference){
+@keyframes leve{from{transform:translate3d(0,102%,0);clip-path:inset(-14% -6% 102% -6%)}to{transform:none;clip-path:inset(-14% -6% -18% -6%)}}
+@keyframes tombe{0%{transform:translate3d(0,-3.4em,0) scale(.8,1.25);opacity:0;animation-timing-function:cubic-bezier(.5,0,.9,.55)}18%{opacity:1}52%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.4,1)}62%{transform:scale(1.5,.6)}78%{transform:translate3d(0,-.13em,0) scale(.94,1.08);animation-timing-function:cubic-bezier(.5,0,.8,.5)}90%{transform:scale(1.12,.9)}100%{transform:none;opacity:1}}
+#ap.vu h2,#fi.vu h2,#vi.vu #vi-k{animation:none}
+#ap.vu h2 small{animation:monte .5s cubic-bezier(.16,.84,.3,1) backwards}
+#ap.vu .tl,#fi.vu .tl,#vi.vu .tl{animation:leve .62s 60ms cubic-bezier(.16,.84,.3,1) backwards}
+#ap.vu .tl+.tl,#fi.vu .tl+.tl{animation-delay:150ms}
+#t .pt{animation:tombe .74s .5s backwards}
+#lvs.actif .pt,#ap.vu .pt,#fi.vu .pt,#vi.vu #vi-k .pt{animation:tombe .74s .52s backwards}
+}
