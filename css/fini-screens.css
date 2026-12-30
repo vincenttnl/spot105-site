@@ -2,6 +2,8 @@
    Sans la section, rien de ce fichier ne sert : tout est sous #fs. */
 #fs{height:var(--h);isolation:isolate;overflow-x:visible;overflow-y:clip;background:#0A1050}
 html.tel #fs{height:min(var(--h),var(--vh))}
+/* la lueur est plus large qu'un téléphone : sans ça, la page pouvait glisser de côté */
+@media(max-width:560px){html.tel #fs{overflow-x:clip}}
 #fs:before{content:'';position:absolute;z-index:-1;inset:0 calc(-1*var(--x));background:linear-gradient(#0A1050,#1A29A6 34%,#16249A 66%,#0A1050)}
 html.etroit #fs:before{inset:0 var(--x)}
 #fs [hidden]{display:none!important}

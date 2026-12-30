@@ -76,3 +76,5 @@ html.h700 .x-fil.chat .x-ami:nth-child(5){display:none}
 html.tel .x-bas span{display:none}
 html.ordi:not(.etroit) .x-tete h2{font-size:62px}html.ordi:not(.etroit) .x-tete{top:70px}
 html.tel .x-fil:not(.chat){top:auto;bottom:calc(100% - var(--xd) + 9px)}
+/* l'épingle qui descend vers la suite passe devant les cartes */
+#lvs>.l-fil{z-index:6}
