@@ -19,12 +19,12 @@ function LiviaDemo({genre,R,E,o,G:LG0,geo,tr,calme,BASE,X,fin,chez,descend}){
  E.hidden=true;R.dataset.m='plan';R.classList.add('v7');
  const B=D.createElement('div');B.id='lx';B.dataset.g=genre;B.innerHTML=`
  <div class="x-tete"><p class="ka">${tr('Moi, c\'est Livia.')}</p><h2><span class="tl">${tr('Dis-moi ton envie,')}</span><span class="tl">${tr('je te trouve')} <em>${tr('l\'adresse')}<i class="pt"></i></em></span></h2>
-  <ol class="x-pas"><li><b>${tr('Tu me parles')}</b></li><li><b>${tr('Je trie')}</b></li><li><b>${tr('Tu sors')}</b></li></ol></div>
+  <ol class="x-pas">${['Tu me parles','Je trie','Tu sors'].map(t=>`<li><i><i></i></i><b>${tr(t)}</b></li>`).join('')}</ol></div>
  <div class="x-scene" role="group" aria-label="${tr('Un exemple')}"></div>
  <div class="x-bas"><span>${tr('Essaie :')}</span>${DEMANDES.map((d,i)=>`<button type="button" data-n="${i}" aria-pressed="false">${tr(d.c)}</button>`).join('')}</div><p class="sr" aria-live="polite"></p>`;R.append(B);
  const sc=B.querySelector('.x-scene'),pas=[...B.querySelectorAll('.x-pas li')],lit=B.querySelector('[aria-live]');
  let V={},n=0,jeton=0,actif=false,vu=false,touche=false,ouverte=false,tm=0,J=null,cle='';
- const etape=k=>{B.dataset.e=k;pas.forEach((p,i)=>{p.classList.toggle('on',i===k);p.classList.toggle('fait',i<k)})},marque=()=>B.querySelectorAll('.x-bas [data-n]').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ const etape=(k,ms=0)=>{B.dataset.e=k;pas.forEach((p,i)=>{p.classList.toggle('on',i===k);p.classList.toggle('fait',i<k);p.style.setProperty('--ms',(i===k?ms:180)+'ms')})},marque=()=>B.querySelectorAll('.x-bas [data-n]').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
  const oeil=(x,y,s=1)=>o.lv&&o.lv.regarde(x,y,s),saute=f=>o.lv&&o.lv.saute(f);
  // la place d'un élément dans la section, en mesures du dessin (les transformations ne comptent pas)
  const ou=e=>{let x=0,y=0;const w=e.offsetWidth,h=e.offsetHeight;for(;e&&e!==B;e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}return{x,y,w,h}};
@@ -33,7 +33,7 @@ function LiviaDemo({genre,R,E,o,G:LG0,geo,tr,calme,BASE,X,fin,chez,descend}){
  const html=d=>{const S=d.suite;return`<div class="x-porte"${genre==='a'?'':' hidden'}><img src="${BASE}img/e14/lx-porte.webp?v=2" alt="" draggable="false"><i class="x-lum"></i><div class="x-ouv">${genre==='a'?d.non.map((_,i)=>P56(['#2563EB','#16A34A','#FF2E2E'][i])).join(''):''}<b></b><b></b></div>${genre==='a'?d.non.map(([t])=>`<p><span>${X(tr(t))}</span></p>`).join(''):''}</div>
   <div class="x-tri">${genre==='b'?TRI.filter(t=>t[2]<3).map(t=>P56(t[3]||d.k)).join(''):''}</div>
   <div class="x-fil"><p class="x-moi">${d.q.map(t=>`<span><i></i>${[...tr(t)].map(c=>c===' '?' ':`<b>${X(c)}</b>`).join('')}</span>`).join(' ')}<u></u></p></div>
-  <div class="x-dit"><p>${genre==='b'?`<b></b><span></span>`:X(tr("Attends, je regarde…"))}</p></div><div class="x-dit d2"><p>${X(tr(d.fin||"J'en ai trois pour toi."))}</p></div>
+  <div class="x-dit cpt"><p>${genre!=='c'?`<b></b><span></span>`:X(tr("Attends, je regarde…"))}</p></div><div class="x-dit d2"><p>${X(tr(d.fin||"J'en ai trois pour toi."))}</p></div>
   <div class="x-cartes${S?' suite':''}">${d.l.map((l,i)=>{const t=tr(l[4]),c=S?t.indexOf(','):-1,h=S?t.slice(0,c):'',m=S?MAJ(t.slice(c+1).trim()):t;return`<div class="x-l">${S?`<div class="x-he"><i>${P56(l[6]||d.k,'ep')}</i><b>${X(h)}</b>${i<2?'<s></s>':''}</div>`:''}<button type="button" data-i="${i}" aria-label="${h?X(h)+', ':''}${X(l[1])}, ${X(tr('Voir le spot'))}"><i class="om"></i><i class="fe"><i></i></i><span class="ph"><img src="${BASE}img/${l[5]}.webp" alt="" draggable="false"></span><span class="tx"><strong translate="no">${X(l[1])}</strong><em>${X(m)}</em><small>${S?'':`<i class="lo">${P56(l[6]||d.k,'ep')}</i>`}<span translate="no">${X(l[2])}</span><u>${X(fin(l[3]))}</u></small></span></button></div>`}).join('')}</div>`};
  // le tri : colonne, rangée, quand elle s'en va (3 : elle reste), sa couleur si ce n'est pas la bonne envie
  const TRI=[[0,0,1],[1,0,0,'#16A34A'],[2,0,3],[3,0,2],[0,1,3],[1,1,1],[2,1,0,'#FFD60A'],[3,1,0,'#FF00AE'],[0,2,0,'#A0522D'],[1,2,2],[2,2,1],[3,2,3]];
@@ -48,13 +48,13 @@ function LiviaDemo({genre,R,E,o,G:LG0,geo,tr,calme,BASE,X,fin,chez,descend}){
   const T0=260,PL=OR?34:31,moi=q('.x-moi'),mots=qa('.x-moi span');let k=T0+170;ap(moi,T0,360,'translate3d(14px,16px,0) scale(.86)',RB);const cu=[],cur=q('.x-moi u'),bm=ou(moi);
   qa('.x-moi b').forEach(b=>{const p=b.parentNode;an(b,[[0,{opacity:0}],[k,{opacity:0},'steps(1)'],[k+1,{opacity:1}]]);const r=ou(b);cu.push([k,`translate3d(${r.x-bm.x+r.w}px,${r.y-bm.y}px,0)`]);k+=PL+(b.nextSibling&&b.nextSibling.nodeType===3?22:0)});
   const FT=k;an(cur,[[0,{opacity:0,transform:cu[0][1]}],[T0+160,{opacity:0,transform:cu[0][1]},'steps(1)'],...cu.map(([t,m],i)=>[t+2,{opacity:1,transform:m},'steps(1)']),[FT+260,{opacity:1,transform:cu[cu.length-1][1]},'steps(1)'],[FT+262,{opacity:0}]]);
-  quand(0,()=>{etape(0);oeil(L.x+L.w*.9,L.y-L.w*1.2,.4)});for(let i=0;i<5;i++)quand(T0+i*240,()=>oeil(bm.x+bm.w*(.15+i*.18),bm.y+bm.h/2,.5));
-  const vu1=(i,t)=>{const e=mots[i];an(e.firstElementChild,[[0,{transform:'scaleX(0)'}],[t,{transform:'scaleX(0)'},DO],[t+260,{transform:'none'}]]);an(e,[[0,{color:'#14101A'}],[t+40,{color:'#14101A'}],[t+150,{color:'#fff'}]])};
+  quand(0,()=>{etape(0,FT+400);oeil(L.x+L.w*.9,L.y-L.w*1.2,.4)});for(let i=0;i<5;i++)quand(T0+i*240,()=>oeil(bm.x+bm.w*(.15+i*.18),bm.y+bm.h/2,.5));
+  const vu1=(i,t)=>{const e=mots[i];an(e.firstElementChild,[[0,{transform:'scaleX(0)'}],[t,{transform:'scaleX(0)'},DO],[t+260,{transform:'none'}]]);an(e,[[0,{opacity:1}],[FT+240,{opacity:1}],[FT+420,{opacity:.55}],[t+30,{opacity:.55}],[t+190,{opacity:1}]])};
   // ----- les trois épingles retenues sont celles des cartes : on les pose où on veut dans la pièce, elles finissent à leur place
   const lig=qa('.x-l'),EP=qa('.ep').map((e,i)=>{const b=ou(e.parentNode),z=b.w/56;return{e,b,K:[],T:(x,y,w,r=0,sx=1,sy=1)=>`translate3d(${(x-w*sx/2-b.x).toFixed(1)}px,${(y-w*1.311*sy-b.y).toFixed(1)}px,0) scale(${(w/56*sx).toFixed(4)},${(w/56*sy).toFixed(4)}) rotate(${r}deg)`,x:b.x+b.w/2,y:b.y+b.w*1.311,w:b.w,z}});
   const arc=(p,[x,y,w],[x2,y2,w2],t,ms,h,co=0,N=8)=>{for(let i=0;i<=N;i++){const u=i/N,e=u*u*(3-2*u);p.K.push([t+ms*u,{opacity:1,transform:p.T(x+(x2-x)*e+4*co*u*(1-u),y+(y2-y)*e-4*h*u*(1-u),w+(w2-w)*e,(x2>x?1:-1)*Math.sin(Math.PI*2*u)*7)}])}};
   // l'arrivée. D : d'où part chaque épingle [x, y, largeur], t : quand
-  const arrive=(DE2,t,h)=>{const PS=d.suite?430:200;quand(t,()=>{etape(2);chez.classList.remove('tourne');void chez.offsetWidth;chez.classList.add('tourne');saute(.6)});ap(q('.d2'),t+120,360,'translate3d(-10px,8px,0) scale(.9)',RB);quand(t+160,()=>{lit.textContent=tr(d.fin||"J'en ai trois pour toi.")+' '+d.l.map(l=>l[1]).join(', ')});
+  const arrive=(DE2,t,h)=>{const PS=d.suite?430:200;quand(t,()=>{etape(2,1500);chez.classList.remove('tourne');void chez.offsetWidth;chez.classList.add('tourne');saute(.6)});ap(q('.d2'),t+120,360,'translate3d(-10px,8px,0) scale(.9)',RB);quand(t+160,()=>{lit.textContent=tr(d.fin||"J'en ai trois pour toi.")+' '+d.l.map(l=>l[1]).join(', ')});
    lig.forEach((g,i)=>{const s=t+i*PS,f=x=>g.querySelector(x),ph=ou(f('.ph')),p=EP[i],c=[ph.x+ph.w/2,ph.y+ph.h/2+Math.min(ph.h*.36,34),Math.min(ph.h*.6,52)];
     if(p.K.length)p.K.push([s,p.K[p.K.length-1][1]]);arc(p,DE2[i],c,s,470,h,genre==='c'?i*(OR?70:62):0);
     // elle se pose, sa photo s'ouvre derrière elle
@@ -67,16 +67,17 @@ function LiviaDemo({genre,R,E,o,G:LG0,geo,tr,calme,BASE,X,fin,chez,descend}){
     quand(s+330,()=>oeil(ph.x+ph.w/2,ph.y+ph.h/2,.6));if(i)quand(s+430,()=>saute(.25))});
    const z=t+2*PS;quand(z+1150,()=>oeil(ou(q('.x-cartes')).x+V.xcw*.6,V.xb+60,1.4));D0=z+1700};
   if(genre==='a'){// ----- la porte
-   const s=V.po[2],px=x=>V.po[0]+x*s,py=y=>V.po[1]+y*s,PW=88*s,po=q('.x-porte'),[bg,bd]=qa('.x-ouv>b'),NO=qa('.x-ouv>svg'),NT=qa('.x-porte>p'),lum=q('.x-lum'),SL=[[128,436],[484,436],[306,462]],cx=px(306),cy=py(190),cb=[],lk=[],P1=FT+420;
-   quand(P1-60,()=>{etape(1);oeil(cx,cy,1)});vu1(0,P1-60);let T=P1+330;
+   const s=V.po[2],px=x=>V.po[0]+x*s,py=y=>V.po[1]+y*s,PW=88*s,po=q('.x-porte'),[bg,bd]=qa('.x-ouv>b'),NO=qa('.x-ouv>svg'),NT=qa('.x-porte>p'),lum=q('.x-lum'),SL=[[128,436],[484,436],[306,462]],cx=px(306),cy=py(190),cb=[],lk=[],RE=[],P1=FT+420;
+   quand(P1-60,()=>{oeil(cx,cy,1)});vu1(0,P1-60);let T=P1+330;
    d.non.forEach(([,m],i)=>{const v=[.96,.9,.86][i],a=T,g=NO[i],R1=`translate3d(0,${-16*s}px,0) scale(.55)`;
     // recalé : il se présente, elle fait non, la porte se referme
     cb.push([a,i?0:1],[a+190*v,0],[a+500*v,0,AC],[a+640*v,1]);an(g,[[0,{opacity:0,transform:R1}],[a+40,{opacity:0,transform:R1},DO],[a+130,{opacity:1}],[a+330*v,{transform:'none'}],[a+430*v,{opacity:1,transform:'none'},AC],[a+640*v,{opacity:1,transform:`translate3d(0,${-10*s}px,0) scale(.7)`}],[a+650*v,{opacity:0,transform:R1}]]);
-    ap(NT[i],a+560*v,250,'scale(.6) rotate(-7deg)',RB,a+980*v,130,'scale(.9)');quand(a+60,()=>oeil(cx,cy,.4));[1,-1,1].forEach((c,j)=>quand(a+(400+j*105)*v,()=>oeil(cx+c*160,cy,.2)));if(m!=null)vu1(m,a+560*v);
+    ap(NT[i],a+560*v,250,'scale(.6) rotate(-7deg)',RB,a+980*v,130,'scale(.9)');quand(a+60,()=>oeil(cx,cy,.4));[1,-1,1].forEach((c,j)=>quand(a+(400+j*105)*v,()=>oeil(cx+c*160,cy,.2)));RE.push(a+560*v);if(m!=null)vu1(m,a+560*v);
     // accepté : il passe le seuil et vient se ranger devant
     const b=a+1070*v,p=EP[i],S=SL[i],E0=[px(306),py(326),PW*.6],E1=[px(306),py(334),PW],E2=[px(S[0]),py(S[1]),PW*1.15];cb.push([b,1],[b+190*v,0]);p.K.push([0,{opacity:0,transform:p.T(...E0)}],[b+90,{opacity:0,transform:p.T(...E0)},DO],[b+180,{opacity:1}],[b+360*v,{opacity:1,transform:p.T(...E1)}],[b+450*v,{opacity:1,transform:p.T(E1[0],E1[1],E1[2],0,1.12,.86)},DO]);arc(p,E1,E2,b+490*v,400*v,58*s);const y=b+890*v;p.K.push([y+70,{opacity:1,transform:p.T(E2[0],E2[1],E2[2],0,1.14,.86)},DO],[y+190,{opacity:1,transform:p.T(...E2)}]);
     quand(b+120,()=>oeil(cx,cy,.4));quand(b+390*v,()=>saute(.4));quand(b+560*v,()=>oeil(E2[0],E2[1]-20,.5));lk.push([b+330*v,0],[b+470*v,1],[b+880*v,0]);T=b+720*v});
-   const fp=T+330;an(po,[[0,{opacity:0,transform:'translate3d(0,22px,0)'}],[P1-120,{opacity:0,transform:'translate3d(0,22px,0)'},DO],[P1+400,{opacity:1,transform:'none'}],[fp,{opacity:1,transform:'none'},IO],[fp+380,{opacity:0,transform:'translate3d(0,-10px,0) scale(.97)'}]]);
+   const fp=T+330;quand(P1-60,()=>etape(1,fp-P1));{const cpt=q('.cpt'),cb=cpt.querySelector('b'),cs=cpt.querySelector('span'),dit=(v,s)=>{cb.textContent=nb(v);if(s!=null)cs.textContent=s},TV=[P1,...RE],VA=d.mot?[TV[1],TV[2],TV[3]]:[TV[0],TV[1],TV[3]];ap(cpt,P1-240,320,'translate3d(-10px,8px,0) scale(.9)',RB,fp-40,150);dit(TOTAL105,tr('adresses'));quand(0,()=>dit(TOTAL105,tr('adresses')));
+    VA.forEach((t,j)=>{const a=j?d.f[j-1]:TOTAL105,b=d.f[j];for(let u=1;u<=12;u++)quand(t+90+u*34,()=>dit(Math.round(b+(a-b)*Math.pow(1-u/12,2.4)),u===1?tr((d.lab||['à Paris','dans le quartier','pour ce soir'])[j]):null))})}an(po,[[0,{opacity:0,transform:'translate3d(0,22px,0)'}],[P1-120,{opacity:0,transform:'translate3d(0,22px,0)'},DO],[P1+400,{opacity:1,transform:'none'}],[fp,{opacity:1,transform:'none'},IO],[fp+380,{opacity:0,transform:'translate3d(0,-10px,0) scale(.97)'}]]);
    const pl=(e,c)=>an(e,[[0,{transform:'none'}],...cb.map(([t,x,ea])=>[t,{transform:x?'none':`translateX(${c*101}%)`},ea||DO])]);pl(bg,-1);pl(bd,1);an(lum,[[0,{opacity:0}],...lk.map(([t,x])=>[t,{opacity:x}])]);
    arrive(SL.map(S=>[px(S[0]),py(S[1]),PW*1.15]),T+260,56)}
   else if(genre==='b'){// ----- le tri

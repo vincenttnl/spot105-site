@@ -145,10 +145,6 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #lieu{will-change:transform;transform-origin:50% 56%}
 #lieu:after{content:'';position:absolute;left:0;right:0;top:100%;height:5px;background:#FF006E}
 #di{position:absolute;max-width:none}
-/* une lumière passe sur le verre des bouteilles : la même image, en plus clair, vue par une fente qui glisse. La fente et l'image bougent en sens contraire, rien n'est redessiné */
-#ecl{position:absolute;overflow:hidden}#ecl b{position:absolute;top:0;bottom:0;left:0;width:30%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 45%,#000 55%,transparent);mask:linear-gradient(90deg,transparent,#000 45%,#000 55%,transparent);animation:ecl-f 7.5s cubic-bezier(.45,0,.4,1) infinite}#ecl img{position:absolute;left:0;top:0;width:var(--w);height:100%;max-width:none;animation:ecl-i 7.5s cubic-bezier(.45,0,.4,1) infinite}
-@keyframes ecl-f{0%,18%{transform:translate3d(calc(var(--w)*-.42),0,0) skewX(-14deg)}72%,100%{transform:translate3d(calc(var(--w)*1.12),0,0) skewX(-14deg)}}@keyframes ecl-i{0%,18%{transform:skewX(14deg) translate3d(calc(var(--w)*.42),0,0)}72%,100%{transform:skewX(14deg) translate3d(calc(var(--w)*-1.12),0,0)}}
-@media(prefers-reduced-motion:reduce){#ecl{display:none}}
 #gui{width:100%;height:100%}
 #voile{position:absolute;left:0;right:0;top:0;height:34%;background:linear-gradient(rgba(10,18,96,.85),rgba(10,18,96,.45) 50%,transparent);opacity:0}
 #cab{will-change:transform}

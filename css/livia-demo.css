@@ -8,25 +8,26 @@
 .x-tete .ka{font-size:20px;line-height:1;margin-bottom:3px;color:#FFB3D2}html.h700 .x-tete .ka{display:none}
 .x-tete h2 em{font-style:normal;color:#FF006E}
 .x-tete h2{font:400 37px/.98 Bebas;letter-spacing:.01em;text-shadow:0 2px 16px rgba(6,12,70,.7)}
-.x-pas{list-style:none;display:flex;gap:7px;margin-top:11px}
-.x-pas li{position:relative;padding:8px 12px 7px;border-radius:99px;background:rgba(9,16,84,.72);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);transition:background .3s,box-shadow .3s,scale .3s;white-space:nowrap}
-.x-pas b{font:600 14px/1 Inter}
-.x-pas .on{background:#FF006E;box-shadow:none;scale:1.06}
-.x-pas .fait{background:#fff;box-shadow:none}.x-pas .fait b{color:#14101A}
+.x-pas{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px -2px 0 -12px;padding:11px 12px 9px;border-radius:14px;background:rgba(9,16,84,.78)}
+/* trois barres, trois mots : celle qui se remplit dit où elle en est. Une seule couleur, le blanc */
+.x-pas li{white-space:nowrap;opacity:.62;transition:opacity .25s}.x-pas .on,.x-pas .fait{opacity:1}
+.x-pas li>i{display:block;height:4px;margin-bottom:8px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.32)}
+.x-pas li>i i{display:block;height:100%;border-radius:4px;background:#fff;transform:translateX(-101%);transition:transform var(--ms,.2s) linear}.x-pas .on i i,.x-pas .fait i i{transform:none}
+.x-pas b{font:400 21px/1 Bebas;letter-spacing:.02em;text-shadow:0 1px 10px rgba(6,12,70,.8)}
 .x-scene,.x-jeu{position:absolute;inset:0;pointer-events:none}
 .x-jeu>*{position:absolute}
 /* la demande */
 .x-fil{z-index:4;left:var(--xl);width:var(--xw);top:var(--xh);display:flex;justify-content:flex-end}
-.x-moi{position:relative;box-sizing:border-box;max-width:100%;padding:11px 15px;border-radius:20px 20px 5px 20px;background:#fff;color:#14101A;font:600 16px/1.5 Inter;box-shadow:0 10px 26px rgba(4,6,46,.4);text-wrap:balance;transform-origin:100% 100%}
-.x-moi span{position:relative;display:inline-block;padding:0 3px;margin:0 -1.5px;color:#fff;white-space:nowrap}
-.x-moi span i{position:absolute;inset:.06em 0;border-radius:8px;background:#FF006E;transform-origin:0 50%}
+.x-moi{position:relative;box-sizing:border-box;max-width:100%;padding:11px 15px;border-radius:20px 20px 5px 20px;background:#1B2BA6;color:#fff;font:600 16px/1.5 Inter;box-shadow:inset 0 0 0 1.5px rgba(160,180,255,.45),0 10px 26px rgba(4,6,46,.4);text-wrap:balance;transform-origin:100% 100%}
+.x-moi span{position:relative;display:inline-block;padding:0 3px;margin:0 -1.5px;white-space:nowrap}
+.x-moi span i{position:absolute;left:3px;right:3px;bottom:.06em;height:2px;border-radius:2px;background:#fff;transform-origin:0 50%}
 .x-moi b{position:relative;font-weight:600}
-.x-moi u{position:absolute;left:0;top:0;width:2px;height:1.35em;border-radius:2px;background:#FF006E;opacity:0}
+.x-moi u{position:absolute;left:0;top:0;width:2px;height:1.35em;border-radius:2px;background:#fff;opacity:0}
 /* ce qu'elle dit */
 .x-dit{z-index:4;left:var(--xl);top:var(--xd);width:max-content;max-width:var(--xw);padding:13px 18px 9px;border-radius:20px;background:#060A34;color:#fff;font:700 19px/1.16 Kalam;box-shadow:0 10px 26px rgba(4,6,46,.45);opacity:0;transform-origin:0 50%}
 .x-dit.d2{opacity:1}
 .x-dit:before{content:'';position:absolute;left:-12px;top:calc(50% - 10px);width:14px;height:20px;background:#060A34;clip-path:polygon(100% 0,0 50%,100% 100%)}
-#lx[data-g=b] .x-dit:not(.d2){padding:9px 17px 9px;font:600 15px/1.2 Inter}#lx[data-g=b] .x-dit:not(.d2) b{margin-right:7px;font:400 27px/1 Bebas;vertical-align:-3px;font-variant-numeric:tabular-nums}
+#lx:not([data-g=c]) .x-dit.cpt{padding:9px 17px 9px;font:600 15px/1.2 Inter}#lx:not([data-g=c]) .x-dit.cpt b{margin-right:7px;font:400 27px/1 Bebas;vertical-align:-3px;font-variant-numeric:tabular-nums}
 /* les trois adresses */
 .x-cartes{z-index:3;left:var(--xc);width:var(--xcw);top:var(--xb);height:calc(var(--lb2) - var(--xb));display:flex;flex-direction:column;gap:8px}
 .x-l{position:relative;flex:1 1 0;min-height:0;max-height:112px;display:flex}
@@ -61,19 +62,19 @@
 .x-ouv>svg{left:calc(50% - 44px*var(--os));bottom:2%;width:calc(88px*var(--os));height:calc(115px*var(--os));transform-origin:50% 100%;opacity:0}
 .x-lum{left:16%;top:62%;width:68%;height:38%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,70,155,.75),rgba(255,0,110,0));opacity:0}
 .x-porte>p{left:calc(50.16% - 110px);top:calc(40% - 24px);width:220px;height:48px;display:grid;place-items:center;opacity:0}
-.x-porte>p span{padding:10px 15px 9px;border-radius:99px;background:#060A34;box-shadow:0 0 0 2px #FF006E,0 8px 20px rgba(4,6,46,.5);font:700 15px/1 Inter;white-space:nowrap}
+.x-porte>p span{padding:10px 15px 9px;border-radius:99px;background:#1B2BA6;box-shadow:inset 0 0 0 1.5px rgba(160,180,255,.45),0 8px 20px rgba(4,6,46,.5);font:700 15px/1 Inter;white-space:nowrap}
 .x-tri{z-index:2;left:0;top:0}
 .x-tri>svg{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0}
 .x-bas{z-index:5;left:0;right:0;top:calc(var(--lb2) + 9px);display:flex;justify-content:center;align-items:center;gap:7px;font:600 13.5px/1 Inter}
-#lx .x-bas button{padding:0 14px;line-height:36px;border-radius:99px;background:rgba(9,16,84,.8);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);color:#fff;font:600 14px/36px Inter;white-space:nowrap;transition:background .2s,color .2s}
-#lx .x-bas [aria-pressed=true]{background:#fff;color:#14101A;box-shadow:none}
+#lx .x-bas button{padding:0 14px;line-height:36px;border-radius:99px;background:rgba(27,43,166,.55);color:rgba(255,255,255,.86);font:600 14px/36px Inter;white-space:nowrap;transition:background .2s,color .2s}
+#lx .x-bas [aria-pressed=true]{background:#1B2BA6;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(200,212,255,.9)}
 /* ordinateur */
 html.ordi .x-tete{left:var(--tl);right:auto;width:var(--tw);top:77px}
-html.ordi .x-tete .ka{font-size:26px}html.ordi .x-tete h2{font-size:62px;line-height:.96}html.ordi .x-tete .x-pas{margin-top:8px}
-html.ordi .x-pas{gap:10px;margin-top:10px}html.ordi .x-pas li{padding:10px 18px 9px}html.ordi .x-pas b{font-size:18px}
+html.ordi .x-tete .ka{font-size:26px}html.ordi .x-tete h2{font-size:62px;line-height:.96}html.ordi .x-tete .x-pas{margin:12px 0 0;padding:15px 18px 11px;border-radius:18px;width:560px;max-width:100%;box-sizing:border-box}html.etroit .x-tete .x-pas{width:390px;gap:10px;margin-top:2px;padding:8px 14px 5px}html.etroit .x-pas b{font-size:22px!important}html.etroit .x-pas li>i{height:4px;margin-bottom:6px}
+html.ordi .x-pas{gap:14px}html.ordi .x-pas b{font-size:29px}html.ordi .x-pas li>i{height:5px;margin-bottom:9px}
 html.ordi .x-moi{font-size:21px;padding:13px 20px;border-radius:26px 26px 7px 26px}
 html.ordi .x-dit{font-size:25px;padding:17px 24px 11px;border-radius:26px}
-html.ordi #lx[data-g=b] .x-dit:not(.d2){font-size:18px;padding:11px 22px}html.ordi #lx[data-g=b] .x-dit:not(.d2) b{font-size:34px}
+html.ordi #lx:not([data-g=c]) .x-dit.cpt{font-size:18px;padding:11px 22px}html.ordi #lx:not([data-g=c]) .x-dit.cpt b{font-size:34px}
 html.ordi .x-cartes{gap:11px}html.ordi .x-l .om,html.ordi .x-l .fe,html.ordi .x-l .fe i{border-radius:22px}
 html.ordi .x-l .ph{width:118px;border-radius:17px}html.ordi:not(.etroit) .x-l .ph{width:146px}
 html.ordi .x-l strong{font-size:31px}html.ordi .x-l em,html.ordi .x-l small{font-size:15px}html.ordi .x-l .tx{padding-left:14px}
@@ -93,3 +94,5 @@ html.h700 .x-l .tx{gap:1px}html.h700 .x-l strong{font-size:23px}
 
 /* petit téléphone : la phrase peut prendre trois lignes, elle reste sous les trois pastilles ; le titre se détache de l'anneau */
 html.h700.tel .x-moi{padding-top:8px;padding-bottom:7px;line-height:1.28}html.h700.tel .x-tete h2{text-shadow:0 0 3px rgba(8,14,84,.9),0 0 9px rgba(8,14,84,.95),0 2px 18px rgba(8,14,84,.9)}
+/* grande fenêtre : le bandeau des étapes tient au-dessus de la bulle */
+html.ordi:not(.etroit) .x-tete .x-pas{margin-top:6px;padding:11px 16px 7px;width:520px}html.ordi:not(.etroit) .x-pas b{font-size:25px}html.ordi:not(.etroit) .x-pas li>i{height:4px;margin-bottom:7px}html.ordi:not(.etroit) .x-fil{margin-top:12px}

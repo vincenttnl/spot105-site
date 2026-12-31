@@ -273,7 +273,7 @@ html.tel #ap .i7 h2{top:70px;font-size:29px}
 .a-tt{left:20px;right:20px;top:106px;text-align:center}.a-tt b{display:block;height:42px;font:400 42px/42px Bebas;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;display:flex;justify-content:center;align-items:center}.a-tt p{margin:3px auto 0;max-width:338px;min-height:44px;font:500 16px/22px Inter;text-wrap:balance}
 html.tel .i7 .a-tel{top:208px;width:282px;height:593px}html.tel .i7 .a-app:not(.grand){transform:scale(.68193)}
 html.tel .i7 .a-cote{top:212px;left:310px;width:72px;height:590px}html.tel .i7 .a-bulle{display:none}
-html.tel .i7 .a-p{gap:clamp(0px,calc((var(--vh) - 642px)/6),14px);padding:0;justify-items:center}html.tel .i7 .a-p button{width:60px;height:60px;border-radius:50%;place-items:center;gap:0}html.tel .i7 .a-p i{width:48px;height:48px}html.tel .i7 .a-p i svg{width:23px;height:23px}html.tel .i7 .a-p [aria-pressed=true] i{scale:1}html.tel .i7 .a-an{width:60px!important;height:60px!important}
+html.tel .i7 .a-p{gap:clamp(0px,calc((var(--vh) - 642px)/6),14px);padding:0;justify-items:center}html.tel .i7 .a-p button{position:relative;width:60px;height:60px;border-radius:50%;place-items:center;gap:0}html.tel .i7 .a-p i{width:48px;height:48px}html.tel .i7 .a-p i svg{width:23px;height:23px}html.tel .i7 .a-p [aria-pressed=true] i{scale:1}html.tel .i7 .a-an{width:60px!important;height:60px!important}
 html.tel .i7 .a-p b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);font-size:1px;padding:0}
 /* la carte : l'indice sur ordinateur, le bouton au téléphone */
 .a-bg{position:absolute;z-index:3;left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;white-space:nowrap;background:#fff;color:#0F1A3A;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}.a-bg svg{flex:none;width:20px;height:20px}
@@ -318,3 +318,5 @@ html.ordi .a-bg{top:62px;height:36px;padding:0 15px 0 11px;border-radius:18px;fo
 @supports(padding:env(safe-area-inset-top)){.a-fgc{top:calc(10px + env(safe-area-inset-top,0px))}.cg .a-exe{top:calc(13px + env(safe-area-inset-top,0px))}}
 /* une fiche fermée emporte ce qu'on y avait déplié (la semaine, avant et après) : sinon il restait affiché par-dessus l'écran suivant */
 :is(.i7,.cg) .a-fi[aria-hidden=true] .ouv *{visibility:inherit!important}
+/* l'épingle qui prend vie : dessinée en grand, ramenée à sa taille par une échelle */
+.a-vi7{position:absolute;z-index:12;transform-origin:50% 88.27%;will-change:transform;pointer-events:none}.a-vi7 svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 8px rgba(2,5,40,.45))}
