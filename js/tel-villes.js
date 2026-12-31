@@ -211,9 +211,12 @@ function VillesTel(VILLES,FICHES,U,tr,calme){
  let dep=null;/* ouverte depuis la porte de la fin : elle en sort, et elle y retourne */const depuis=()=>{const a=(dep||B[c].firstElementChild).getBoundingClientRect(),z=S.getBoundingClientRect(),k=z.width/S.offsetWidth,H=C.offsetHeight,g=a.width/k/393;
   return{transform:`translate3d(${((a.left+a.width/2-z.left)/k-C.offsetLeft-196.5).toFixed(1)}px,${((a.top+a.height/2-z.top)/k-H/2).toFixed(1)}px,0) scale(${g.toFixed(4)})`}};
  const VOILE=a=>`rgba(5,7,15,${a})`,EASE='cubic-bezier(.2,.85,.25,1)';
- const ouvre=(i=0,v=c,m=false,de=null)=>{if(!S.hidden)return;dep=de;ville(v);L=i;manuel=m;muet=0;S.hidden=false;DEF.classList.add('fige');remplit(A,c,L);A.inert=false;Z.hidden=true;occupe=!calme;lance();vu();s('.s-x').focus({preventScroll:true});if(calme)return;S.classList.add('part');
+ const ouvre=(i=0,v=c,m=false,de=null)=>{if(!S.hidden)return;dep=de;ville(v);L=i;manuel=m;muet=0;S.hidden=false;DEF.classList.add('fige');remplit(A,c,L);A.inert=false;Z.hidden=true;occupe=!calme;prend();lance();vu();s('.s-x').focus({preventScroll:true});if(calme)return;S.classList.add('part');
   C.animate([{...depuis(),opacity:0},{opacity:1,offset:.22},{transform:'none',opacity:1}],{duration:420,easing:EASE}).onfinish=()=>{S.classList.remove('part');occupe=false;tourne()};S.animate([{background:VOILE(0)},{background:VOILE(1)}],{duration:260})};
- const ferme=()=>{if(S.hidden||occupe)return;if(cube)range();occupe=true;tourne();
+ /* le bouton retour ferme la story au lieu de quitter le site ; fermée autrement, elle rend le pas qu'elle avait pris dans l'historique */
+ let pris=false;const prend=()=>{try{history.pushState({s105:'story'},'');pris=true}catch{}},rend=()=>{if(pris){pris=false;history.back()}};
+ addEventListener('popstate',()=>{if(!pris)return;pris=false;const f=()=>{if(!S.hidden)occupe?setTimeout(f,60):ferme()};f()});
+ const ferme=()=>{if(S.hidden||occupe)return;rend();if(cube)range();occupe=true;tourne();
   const f=()=>{barre&&(barre.onfinish=null,barre.cancel());barre=null;S.hidden=true;if(TC)TC.content=TC0;S.classList.remove('part');DEF.classList.remove('fige');baisse(0);occupe=false;doigt=null;(dep||B[c]).focus({preventScroll:true});dispatchEvent(new CustomEvent('story105',{detail:c}));Gardes.arrive()};
   dep||cadre();if(calme)return f();const de={transform:C.style.transform||'none',opacity:1},fond=getComputedStyle(S).backgroundColor;S.classList.add('part');
   S.animate([{background:fond},{background:VOILE(0)}],{duration:280,fill:'forwards'});C.animate([de,{opacity:1,offset:.6},{...depuis(),opacity:0}],{duration:340,easing:'cubic-bezier(.3,.7,.2,1)',fill:'forwards'}).onfinish=()=>{f();S.getAnimations().concat(C.getAnimations()).forEach(a=>a.cancel())}};
