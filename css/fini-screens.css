@@ -1,4 +1,4 @@
-/* « Fini les screens. » : les captures deviennent des listes, la note devient de vraies adresses. Les places et les tailles viennent de js/fini-screens.js ; ici, la matière.
+/* « Fini les screens. » : les captures deviennent « Mes spots », la note devient de vraies adresses. Les places et les tailles viennent de js/fini-screens.js ; ici, la matière.
    Sans la section, rien de ce fichier ne sert : tout est sous #fs. */
 #fs{height:var(--h);isolation:isolate;overflow-x:visible;overflow-y:clip;background:#0A1050}
 html.tel #fs{height:min(var(--h),var(--vh))}
@@ -57,17 +57,46 @@ html.ordi .fs-b button{font-size:18px}
 .fs-c .lieu .pl{height:5.2em}.fs-c .lieu .fe{position:absolute;left:0;right:0;top:4.4em;bottom:0;border-radius:.9em .9em 0 0;background:#fff;padding:.65em .7em}.fs-c .lieu img{border-radius:.5em}
 .fs-c .plan .pi{top:4.6em}.fs-c .plan p{position:absolute;left:.7em;right:.7em;bottom:.7em;padding:.7em;border-radius:.6em;background:#fff;text-align:center;box-shadow:0 .2em .6em rgba(20,24,50,.18)}
 .fs-c .avis{padding:.8em 0}.fs-c .avis p{padding:0 .7em;font-size:1.15em}.fs-c .avis em{font-style:normal;color:#F0A21A;font-size:1.2em;line-height:1;margin:.6em .6em 0}.fs-c .avis em s{text-decoration:none;color:#DADDE6}
-/* ----- les deux listes : de grandes photos, un nom, un quartier */
-#fs h3{display:flex;align-items:baseline;gap:9px;font:400 28px/1 Bebas;text-transform:uppercase;letter-spacing:.01em}
-#fs h3 small{font:500 13px/1 Inter;text-transform:none;color:#D5DBFF;letter-spacing:0}
-#fs.court h3{font-size:22px}html.ordi #fs h3{font-size:32px}html.ordi #fs h3 small{font-size:15px}
-.fs-k img{display:block;width:100%;object-fit:cover;border-radius:16px;background:#2233B0;transform-origin:0 0;position:relative;z-index:1;will-change:transform}
-.fs-k b,.fs-k small{display:block;white-space:nowrap}
-.fs-k b{font:600 13.5px/1.2 Inter;letter-spacing:-.02em;margin-top:7px;overflow:hidden;text-overflow:ellipsis}
-.fs-k small{font:500 12.5px/1.3 Inter;color:#D5DBFF}
-.fs-k small i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;box-shadow:0 0 0 1px #fff}
-#fs.court .fs-k b{margin-top:4px}
-html.ordi .fs-k img{border-radius:20px}html.ordi .fs-k b{font-size:17px;margin-top:9px}html.ordi .fs-k small{font-size:15px}
+/* ----- les vrais lieux, en vrac : au repos ils sont dans le téléphone */
+.fs-k{display:block;object-fit:cover;border-radius:16px;background:#2233B0;opacity:0;z-index:5;box-shadow:0 16px 26px -10px rgba(4,6,40,.6);will-change:transform}
+html.ordi .fs-k{border-radius:22px}
+/* ----- « Mes spots » dans l'appli. --v : un point de l'appli (393 de large) */
+.fs-t2{z-index:3;border-radius:var(--ra);background:#090B14;box-shadow:0 0 0 calc(var(--u)*2.5) #8C9BFF,0 calc(var(--u)*46) calc(var(--u)*70) calc(var(--u)*-22) rgba(4,6,40,.8);will-change:transform}
+.fs-e2{position:absolute;inset:var(--bo);border-radius:calc(var(--ra) - var(--bo));overflow:hidden;background:linear-gradient(#1B2FA0,#13238A 38%,#0A1050 82%);color:#fff}
+.fs-t2 .fs-il{top:calc(var(--bo) + var(--v)*11);width:calc(var(--v)*112);height:calc(var(--v)*32);margin-left:calc(var(--v)*-56)}
+.fs-h3{position:absolute;left:0;right:0;top:0;height:calc(var(--v)*184);border-radius:0 0 calc(var(--v)*30) calc(var(--v)*30);background:linear-gradient(#0F1A7A,#0A1052);box-shadow:0 calc(var(--v)*1.5) 0 #2B48D8}
+.fs-h3 em{position:absolute;left:11%;top:calc(var(--v)*20);font:600 calc(var(--v)*17)/1 Inter}.fs-h3 svg{position:absolute;right:8.5%;top:calc(var(--v)*21);width:calc(var(--v)*54)}
+.fs-h3>b{position:absolute;left:calc(var(--v)*40);top:calc(var(--v)*70);font:400 calc(var(--v)*40)/1 Bebas;letter-spacing:.01em;text-transform:uppercase}.fs-h3>b:before{content:'';position:absolute;left:calc(var(--v)*-20);top:38%;width:calc(var(--v)*10);height:calc(var(--v)*10);border-radius:50%;background:#FF006E}
+.fs-h3 p{position:absolute;left:calc(var(--v)*16);right:calc(var(--v)*16);top:calc(var(--v)*119);height:calc(var(--v)*48);padding:calc(var(--v)*4);box-sizing:border-box;border-radius:calc(var(--v)*24);box-shadow:inset 0 0 0 calc(var(--v)*1.5) rgba(50,100,255,.9);display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--v)*4)}
+.fs-h3 u{display:flex;align-items:center;justify-content:center;gap:calc(var(--v)*6);text-decoration:none;border-radius:calc(var(--v)*20);box-shadow:inset 0 0 0 calc(var(--v)*1) rgba(255,255,255,.5);font:600 calc(var(--v)*14)/1 Inter;white-space:nowrap}.fs-h3 .on{background:#fff;color:#0F1A3A;box-shadow:none}.fs-h3 .on:before{content:'';width:calc(var(--v)*6);height:calc(var(--v)*6);border-radius:50%;background:#FF006E}
+.fs-n2{position:absolute;left:0;right:0;bottom:0;height:calc(var(--v)*83);background:#0B1470;box-shadow:0 -1px 0 #2B48D8;display:grid;grid-template-columns:repeat(5,1fr);padding-top:calc(var(--v)*9);box-sizing:border-box}
+.fs-n2 span{display:flex;flex-direction:column;align-items:center;gap:calc(var(--v)*4);font:600 calc(var(--v)*11.5)/1.1 Inter;white-space:nowrap}.fs-n2 svg{width:calc(var(--v)*25);height:calc(var(--v)*25)}.fs-n2 .on svg{color:#FF006E}
+.fs-le{position:absolute;left:0;right:0;top:calc(var(--v)*184);bottom:calc(var(--v)*83);overflow:hidden;overflow:clip}
+.fs-li{position:absolute;inset:0;will-change:transform}.fs-li>*{position:absolute;left:calc(var(--v)*16);box-sizing:border-box}
+.fs-ou{top:calc(var(--v)*8);width:calc(var(--v)*361);height:calc(var(--v)*44);display:flex;align-items:center;gap:calc(var(--v)*9);font:700 calc(var(--v)*15)/1 Inter;white-space:nowrap}
+.fs-ou span{flex:1;height:100%;border-radius:calc(var(--v)*22);background:rgba(255,255,255,.3);display:flex;align-items:center;gap:calc(var(--v)*9);padding-left:calc(var(--v)*15);font-weight:400}.fs-ou svg{width:calc(var(--v)*18);fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.fs-ou b{font:inherit;margin-left:calc(var(--v)*5)}.fs-ou i{width:calc(var(--v)*44);height:calc(var(--v)*26);border-radius:99px;background:radial-gradient(circle at calc(var(--v)*13) 50%,#fff calc(var(--v)*10.5),rgba(255,255,255,.3) calc(var(--v)*11.2))}.fs-ou s{text-decoration:none;width:calc(var(--v)*44);height:calc(var(--v)*44);border-radius:50%;background:#E6EAFB;color:#0F1A3A;display:grid;place-items:center;letter-spacing:.06em}
+#fs h4{top:calc(var(--v)*var(--y));height:calc(var(--v)*20);display:flex;align-items:center;gap:calc(var(--v)*9);padding-left:calc(var(--v)*4);font:700 calc(var(--v)*17)/1 Inter;white-space:nowrap}#fs h4:before{content:'';width:calc(var(--v)*11);height:calc(var(--v)*11);border-radius:50%;background:var(--c);box-shadow:0 0 0 calc(var(--v)*1.5) rgba(255,255,255,.85)}
+.fs-li>.fs-rg{all:unset;position:absolute;left:calc(var(--v)*16);top:calc(var(--v)*var(--y));width:calc(var(--v)*361);height:calc(var(--v)*120);display:flex;align-items:center;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
+.fs-rg>i{position:absolute;inset:0;border-radius:calc(var(--v)*19);background:linear-gradient(165deg,#0E1878,#070C45)}.fs-rg:after{content:'';position:absolute;inset:0;border-radius:calc(var(--v)*19);box-shadow:inset 0 0 0 calc(var(--v)*1.5) rgba(50,100,255,.8)}
+.fs-rg img{position:relative;flex:none;width:calc(var(--v)*125);height:calc(var(--v)*120);object-fit:cover;border-radius:calc(var(--v)*19) 0 0 calc(var(--v)*19)}.fs-rg.vide img{opacity:0}
+.fs-rg span{position:relative;flex:1;min-width:0;padding:0 calc(var(--v)*12)}.fs-rg b,.fs-rg small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fs-rg b{font:700 calc(var(--v)*17.5)/1.45 Inter;letter-spacing:-.01em}.fs-rg small{font:400 calc(var(--v)*13.5)/1.42 Inter;color:#C9D1FF}.fs-rg .m:before{content:'';display:inline-block;width:calc(var(--v)*9);height:calc(var(--v)*9);margin-right:calc(var(--v)*6);border-radius:50%;background:#48E952}
+.vif .fs-rg{pointer-events:auto}.vif{pointer-events:auto}
+.fs-rg:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:calc(var(--v)*19)}
+@media(hover:hover){.vif .fs-rg:hover>i{background:linear-gradient(165deg,#1B2FA0,#0E1878)}}
+/* ----- la fiche, en grand. --f : un point de l'appli, à cette taille */
+.fs-fc{z-index:8;pointer-events:none;color:#fff}.fs-fc>*{position:absolute;opacity:0}.fs-fc.ouv{pointer-events:auto}.fs-fc.ouv>*,.fs-fc.ouv>.fs-fr{opacity:1}
+.fs-fb{inset:0;border-radius:24px;background:linear-gradient(#0E1878,#070C45);transform-origin:0 0}
+.fs-fp{overflow:hidden;border-radius:24px 24px 4px 4px;transform-origin:0 0;will-change:transform}.fs-fp img{position:absolute;max-width:none;object-fit:cover}
+.fs-fx{box-sizing:border-box;overflow:hidden;padding:calc(var(--f)*16) calc(var(--f)*18) 0;border-radius:calc(var(--f)*24) calc(var(--f)*24) 24px 24px;background:linear-gradient(#0E1878,#0A1158)}
+.fs-fc>.fs-fr{all:unset;position:absolute;opacity:0;left:calc(var(--f)*12);top:calc(var(--f)*12);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:#0B1258;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}.fs-fr svg{width:22px;height:22px}.fs-fr:focus-visible{outline:3px solid #fff;outline-offset:2px}.fs-fr:active{scale:.94}
+.fs-fx header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:calc(var(--f)*12);align-items:start}#fs .fs-fx h3{grid-row:1;font:400 calc(var(--f)*38)/1 Bebas;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.fs-fx header p{grid-column:1;margin-top:calc(var(--f)*3);font:500 calc(var(--f)*14.5)/1.5 Inter}.fs-fx header u{display:inline-block;padding:0 calc(var(--f)*7);border-radius:99px;background:rgba(72,233,82,.17);color:#48E952;text-decoration:none;font:700 calc(var(--f)*13.5)/calc(var(--f)*22) Inter;white-space:nowrap}
+.fs-fx header div{grid-column:2;grid-row:1/3;text-align:right}.fs-fx header div b{display:block;font:700 calc(var(--f)*18)/1.15 Inter;white-space:nowrap}.fs-fx header div i{color:#FFD60A;font-style:normal}.fs-fx header small{display:block;margin-top:calc(var(--f)*4);font:500 calc(var(--f)*12.5)/1.2 Inter;color:#C9D1FF}
+.fs-fx .d{margin-top:calc(var(--f)*13);font:600 calc(var(--f)*16.5)/1.38 Inter}.fs-fx .d b{font:inherit}.fs-fx .d img{display:inline-block;height:calc(var(--f)*24);width:auto;margin:calc(var(--f)*-6) calc(var(--f)*8) calc(var(--f)*-4) 0;vertical-align:calc(var(--f)*-5)}
+.fs-fx .s{margin-top:calc(var(--f)*3);font:400 calc(var(--f)*15)/1.5 Inter}
+.fs-fx .l{margin-top:calc(var(--f)*10);padding-top:calc(var(--f)*9);border-top:1px solid rgba(255,255,255,.18)}.fs-fx .l b{display:block;font:600 calc(var(--f)*16)/1.3 Inter}.fs-fx .l small{display:block;margin-top:2px;font:400 calc(var(--f)*14)/1.3 Inter;color:#C9D1FF}
+.fs-fx .p{display:flex;gap:calc(var(--f)*7);padding-bottom:calc(var(--f)*4)}.fs-fx .p a{display:flex;align-items:center;gap:calc(var(--f)*5);height:calc(var(--f)*38);padding:0 calc(var(--f)*13);border-radius:99px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:#fff;text-decoration:none;font:600 calc(var(--f)*13.5)/1 Inter}.fs-fx .p svg{width:calc(var(--f)*16);height:calc(var(--f)*16);color:#FF006E}.fs-fx a:focus-visible{outline:2px solid #fff}
 /* ----- la note, puis la fiche du lieu à la même place */
 .fs-f{opacity:0;border-radius:24px;background:#fff;box-shadow:0 26px 44px -18px rgba(4,6,40,.7)}
 .fs-f b{position:absolute;inset:0;border-radius:24px;background:linear-gradient(#FFD24A 12px,rgba(255,210,74,0) 12px)}
@@ -103,7 +132,6 @@ html.ordi .fs-r.pu>div{gap:12px}html.ordi .fs-r.pu span{height:54px;font-size:1.
 .fs-ri{position:absolute;left:0;right:0;bottom:0;opacity:0;background:rgba(255,255,255,.9);display:grid;place-items:center;color:#15171F}.fs-ri b{font:700 calc(var(--u)*31)/1.1 Inter;letter-spacing:-.03em;margin-bottom:22%}
 /* ----- la magie : le chapeau est fait de deux couches, les captures plongent entre les deux */
 .fs-v{opacity:0;z-index:5;border-radius:12px;overflow:hidden;box-shadow:0 14px 24px -8px rgba(4,6,40,.65);will-change:transform}
-.fs-k img{z-index:5}
 #fs .fs-h1,#fs .fs-h2{left:0;top:0;opacity:0;overflow:visible;transform-origin:50% 10.7%;pointer-events:none;will-change:transform}#fs .fs-h1{z-index:4}#fs .fs-h2{z-index:6}
 .fs-ha{width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;opacity:0;z-index:3;pointer-events:none;background:radial-gradient(closest-side,rgba(255,0,110,.62),rgba(255,0,110,.22) 46%,rgba(255,0,110,0))}html.ordi .fs-ha{width:460px;height:460px;margin:-230px 0 0 -230px}
 .fs-et{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#FF006E;opacity:0;z-index:6;pointer-events:none}.fs-et:nth-of-type(3n){background:#fff;width:9px;height:9px}

@@ -132,6 +132,23 @@ const Gardes=(()=>{const L=[],LG={en:1,es:2}[window.S105L]||0,G=(...a)=>a[LG];le
     pi.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,delay:de?420:0,fill:'backwards',easing:'ease-out'})}return i<0},
   arrive(){if(!P||!L.length)return;la=-1;mesure();if(la===1&&!calme)P.animate([{transform:'translate3d(0,90px,0)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,1.2,.4,1)'})}}})();
 const COEUR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.500 12 2.500 8.600A4.900 4.900 0 0 1 12 6.300a4.900 4.900 0 0 1 9.500 2.300c0 3.400-2.500 6.900-9.500 11.900z"/></svg>';
+// ---------- ordinateur : on arrive dans les villes depuis la porte du bas. La photo quitte la porte et devient la grande carte, à sa vraie place ; la page remonte avec elle, les quatre autres spots se posent autour.
+// C'est la vraie carte qui voyage : rien à remplacer à l'arrivée, et si on reprend la main en route elle finit simplement de se poser.
+function ArriveeVilles(calme,DEF){const VI=document.getElementById('vi'),G=document.getElementById('vi-g'),W=window.__vi;let en=[];
+ const fini=()=>{const a=en;en=[];a.forEach(x=>x.cancel());VI.classList.remove('vol')};
+ // la ville est choisie avant de partir, et sa grande photo est prête (ms au plus : on n'attend jamais davantage)
+ W.prete=(i,ms)=>{W.ville(i);const m=G.querySelector('.un img');return Promise.race([m&&m.decode?m.decode().catch(()=>{}):0,new Promise(r=>setTimeout(r,ms))])};
+ // de : d'où part la photo, à l'écran · porte : vrai si c'est la photo de la porte, faux si c'est un nom de la liste
+ W.arrive=(i,de,porte)=>{fini();W.ville(i);const y=VI.offsetTop,B=document.querySelectorAll('#vi-r button')[i],pose=()=>B&&B.focus({preventScroll:true}),d=Math.abs(y-DEF.scrollTop);
+  if(calme){DEF.scrollTop=y;return pose()}
+  if(d<2)return pose();if(d>DEF.clientHeight*1.7){file(y);return pose()}
+  const D=[...G.children],un=D[0].firstElementChild,ph=un.firstElementChild;D.forEach(e=>e.firstElementChild.style.animation='none');
+  const b=ph.getBoundingClientRect(),e=window.Page.e,k=Math.max(.06,porte?de.width/b.width:.12),x=(de.left+de.width/2-b.left-b.width/2)/e,z=(de.top+de.height/2-b.top-b.height/2)/e;VI.classList.add('vol');
+  const A=(el,f,o)=>{const a=el.animate(f,{fill:'backwards',...o});en.push(a);return a},T=680;
+  A(ph,[{transform:`translate3d(${x.toFixed(1)}px,${z.toFixed(1)}px,0) scale(${k.toFixed(4)})`,opacity:0},{opacity:1,offset:.035},{transform:'none',opacity:1}],{duration:T,easing:'cubic-bezier(.45,.02,.16,1)'}).onfinish=()=>VI.classList.remove('vol');
+  [...un.children].slice(1).concat(D[0].lastElementChild).forEach(el=>A(el,[{opacity:0},{opacity:1}],{duration:240,delay:T-190,easing:'ease-out'}));
+  D.slice(1).forEach((el,j)=>A(el,[{opacity:0,transform:'translate3d(0,34px,0)'},{opacity:1,transform:'none'}],{duration:380,delay:350+j*60,easing:'cubic-bezier(.16,.84,.3,1)'}));
+  vers(y,600);pose()}}
 function VillesTel(VILLES,FICHES,U,tr,calme){
  const q=i=>document.getElementById(i),r=q('vi-r'),G=q('vi-g'),DEF=q('def'),X=s=>TelOutils.echappe(s).replace(/"/g,'&quot;'),borne=(v,a,b)=>Math.max(a,Math.min(b,v));
  const MOTS={en:{'Y aller':'Take me there','Précédent':'Previous','Fermer':'Close','Voir les lieux :':'See the spots:','Suivant':'Next','Ajouter à mes spots':'Add to my spots','Ajouté':'Added','Centre-ville':'City centre'},es:{'Y aller':'Cómo llegar','Précédent':'Anterior','Fermer':'Cerrar','Voir les lieux :':'Ver los sitios:','Suivant':'Siguiente','Ajouter à mes spots':'Añadir a mis spots','Ajouté':'Añadido','Centre-ville':'Centro'}}[window.S105L]||{},t=s=>MOTS[s]||tr(s);
@@ -139,7 +156,7 @@ function VillesTel(VILLES,FICHES,U,tr,calme){
  const K=(k,i)=>{const[x,h,b]=CADRE_TEL[k].split(',')[i].split(' ');return{x:x+'%',h:'#'+h,f:`linear-gradient(#${h},#${b})`}};// essai.py cherche encore le texte « `mini-${ » dans ce fichier : les vignettes d'attente ont disparu, rien à remplacer
  const V=VILLES.map(([k,n,l])=>({k,n:tr(n),l:l.map(([a,m],i)=>({n:a.replace(/ x The Social Hub| – Maison.*/,''),c:TEINTE[m.split(' · ')[0]],m:(([c,q])=>`${c} · ${tr(n)}${/^\d/.test(q)?' ':', '}${q}`)(tr(m).split(' · ')),a:tr(FICHES[k][i][0]),
   go:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${a}, ${ADRESSES_TEL[k][i]}, ${n}`),g:U(`../m/spot-${k}-${i+1}`),k:K(k,i)})).concat(PLUS_TEL[k].split('\n').map((x,i)=>{const[a,c,q,ad,...p]=x.split('|'),z=ARR(q);return{n:a,c:TEINTE[c],m:`${tr(c)} · ${tr(n)}${/^\d/.test(z)?' ':', '}${z}`,a:p[LG],go:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${a}, ${ad}, ${n}`),g:U(`../m/spot-${k}-${i+6}`),k:K(k,i+5)}}))}));
- Gardes.init(DEF,calme);if(!window.Page.TEL)return VillesOrdi({V,VILLES,t,tr,U,X,calme,DEF,LG});// ordinateur : les cinq cartes et la story en grand écran (ordi.js), avec les mêmes lieux
+ Gardes.init(DEF,calme);if(!window.Page.TEL){VillesOrdi({V,VILLES,t,tr,U,X,calme,DEF,LG});return ArriveeVilles(calme,DEF)}// ordinateur : les cinq cartes et la story en grand écran (ordi.js), avec les mêmes lieux
  const DUREE=5000;let c=0,L=0;
 
  // le rail : un rond par ville, son tour se dessine la première fois qu'on arrive ici

@@ -74,3 +74,11 @@ html.ordi #fi .fo.garde:not(.dit) .ok,html.ordi #fi .fo.garde.dit .mt{display:no
 html.ordi #fi .fo.garde:not(.dit){top:250px}html.ordi #fi .fo.garde:not(.dit) form{height:56px}html.ordi #fi .fo.garde:not(.dit) form :is(button,input){height:44px;line-height:45px}html.ordi #fi .mt{height:52px;margin-bottom:7px;border-radius:26px}html.ordi #fi .mt .g-v{top:0;right:8px}
 html.ordi #fi .mt img{border-radius:14px}
 html.etroit #fi .fo.garde:not(.dit){top:calc(94px + min(172px,var(--v)*.202))}html.etroit #fi .mt{height:58px;border-radius:20px}html.etroit #fi .mt p{font-size:14px}html.etroit #fi .mt .g-v{top:3px}
+/* --- ordinateur : la photo qui arrive de la porte du bas passe par-dessus la dernière page, le temps du trajet --- */
+html.ordi #vi.vol{overflow:visible;z-index:6}html.ordi #vi.vol .un>span{will-change:transform;box-shadow:0 18px 50px rgba(4,6,46,.5)}
+/* --- fenêtre étroite sur ordinateur : la section entière tient dans la fenêtre, les 14 villes et les cinq spots d'un seul regard --- */
+html.ordi.etroit #vi{min-height:800px;padding:80px var(--g) 12px}
+html.ordi.etroit #vi-k{display:inline-block;font-size:50px}html.ordi.etroit #vi-s{display:inline-block;margin-left:16px;vertical-align:6px;font-size:16px}
+html.ordi.etroit #vi-r{margin:2px 0 0}html.ordi.etroit #vi-r i{width:52px;height:52px;margin:7px auto 8px}
+html.ordi.etroit #vi-v{font-size:52px;margin:12px 0 8px}html.ordi.etroit #vi-10{margin-top:0;height:40px}
+html.ordi.etroit #vi-g{gap:10px 16px}html.ordi.etroit #vi-g .ca>span{height:109px}html.ordi.etroit #vi-g .un>span{height:auto}html.ordi.etroit #vi-g .ca b{font-size:21px;margin-top:8px}

@@ -59,18 +59,18 @@
 <script>/* les choix de Vincent, 30/12 : Livia à la porte, « Fini les screens » avec la scène */window.V7=window.V7||{livia:'a',appli:'b'}</script>
 <script>/* même règle que i18n.js : ?lang, puis le choix gardé, puis la langue du navigateur ; tout sauf le français a besoin des traductions */
 (function(){var q=(/[?&]lang=(fr|en|es)(?:[&#]|$)/.exec(location.search)||/^#(fr|en|es)$/.exec(location.hash)||[])[1],m=null;try{m=localStorage.getItem('s105_lang')}catch(e){}
- var n=String((navigator.languages&&navigator.languages[0])||navigator.language||'').slice(0,2).toLowerCase();if((q||m||n)!=='fr')document.write('<script src="i18n-accueil.js?v=12"><\/script>')})()</script>
+ var n=String((navigator.languages&&navigator.languages[0])||navigator.language||'').slice(0,2).toLowerCase();if((q||m||n)!=='fr')document.write('<script src="i18n-accueil.js?v=13"><\/script>')})()</script>
 <script src="i18n.js"></script>
 <link rel="stylesheet" href="css/accueil.css?v=9">
 <link rel="stylesheet" href="css/tel.css?v=11">
-<link rel="stylesheet" href="css/tel-appli.css?v=13">
-<link rel="stylesheet" href="css/tel-villes.css?v=8">
-<link rel="stylesheet" href="css/tel-fin.css?v=7">
+<link rel="stylesheet" href="css/tel-appli.css?v=14">
+<link rel="stylesheet" href="css/tel-villes.css?v=9">
+<link rel="stylesheet" href="css/tel-fin.css?v=8">
 <link rel="stylesheet" href="css/tel-soir.css?v=5">
 <link rel="stylesheet" href="css/ordi.css?v=6" media="(min-width:600px) and (orientation:landscape),(min-width:560px) and (hover:hover) and (pointer:fine)">
-<link rel="stylesheet" href="css/menu-fin.css?v=3">
+<link rel="stylesheet" href="css/menu-fin.css?v=4">
 <link rel="stylesheet" href="css/livia-demo.css?v=10">
-<link rel="stylesheet" href="css/fini-screens.css?v=8">
+<link rel="stylesheet" href="css/fini-screens.css?v=9">
 <link rel="stylesheet" href="css/titres.css?v=4">
 <noscript><link rel="stylesheet" href="css/sans-js.css?v=3"></noscript>
 </head>
@@ -98,6 +98,6 @@
 <div id="zo" role="dialog" aria-modal="true" aria-labelledby="zn" hidden><div class="vo"></div><div id="zp"><img alt=""><img alt=""></div><div id="zi"><p id="zt"></p><h2 id="zn" translate="no"></h2><p id="zd"></p><dl><dt>Adresse</dt><dd id="zr"></dd><dt>Prix</dt><dd id="ze"></dd><dt>Horaires</dt><dd id="zh"></dd></dl><small id="zc"></small></div><button id="zs" type="button">Suivant</button><button id="zg" type="button">Préviens-moi</button><button id="zx" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <script src="js/livia-demo.js?v=12"></script>
 <script src="js/tel-livia.js?v=11"></script>
-<script src="js/accueil.js?v=33"></script>
+<script src="js/accueil.js?v=34"></script>
 </body>
 </html>
