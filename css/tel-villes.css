@@ -57,3 +57,20 @@ html.tel .s-t :is(p,b){text-shadow:0 0 1.5px #000,0 0 3px rgba(0,0,0,.85),0 1px 
 html.tel .s-a{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 html.tel .s-t p{font-size:15.5px;margin:4px 0 4px}html.tel .s-t b{font-weight:700}
 html.tel .s-t :is(p,b),html.tel .s-h small{text-shadow:0 0 1px #000,0 0 2px rgba(0,0,0,.9),0 0 4px rgba(0,0,0,.8),0 1px 6px rgba(0,0,0,.75),0 0 16px rgba(0,0,0,.5)}
+/* --- tes spots gardés : la vignette qui suit en bas, puis la ligne au-dessus du champ e-mail --- */
+#gard{position:absolute;z-index:18;right:calc(26px - var(--x));top:calc(var(--vh) - 82px - env(safe-area-inset-bottom,0px));width:52px;height:52px;visibility:hidden}
+html.ordi #gard button{white-space:normal;width:146px;padding:0 80px 0 16px;font:600 14px/17px Inter;display:flex;align-items:center}
+html.tel #gard{right:26px;top:calc(var(--vh) - 74px - env(safe-area-inset-bottom,0px))}
+#gard.la{visibility:visible}#gard.va button{opacity:0;pointer-events:none}
+#gard button{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:-8px;top:2px;height:48px;padding:0 84px 0 18px;border-radius:24px;background:#0F1C80;color:#fff;font:600 15.5px/48px Inter;white-space:nowrap;box-shadow:inset 0 0 0 1.5px rgba(160,178,255,.6),0 6px 18px rgba(4,6,40,.4);transition:opacity .2s;-webkit-tap-highlight-color:transparent}
+#gard button:focus-visible{outline:3px solid #FF006E;outline-offset:3px}
+.g-v{position:absolute;right:0;top:0;width:52px;height:52px;pointer-events:none}
+.g-v img,.g-vol{position:absolute;left:0;top:0;width:52px;height:52px;box-sizing:border-box;border-radius:15px;object-fit:cover;border:2.5px solid #fff;box-shadow:0 4px 12px rgba(4,6,40,.4)}
+.g-v img:not(.g-vol):nth-last-child(2){transform:translate(-7px,-3px) scale(.94)}.g-v img:nth-last-child(3){transform:translate(-14px,-6px) scale(.88)}
+#fi .mt{position:relative;height:60px;margin-bottom:8px;border-radius:20px;background:#0F1C80;display:flex;align-items:center;padding:0 82px 0 18px}#fi .mt[hidden]{display:none}
+#fi .mt p{margin:0;font:600 15px/1.3 Inter;text-wrap:balance}#fi .mt b{font-weight:700}#fi .mt .g-v{right:6px;top:4px;visibility:hidden}#fi .mt.pose .g-v{visibility:visible}
+/* sur ordinateur, la ligne prend la place de la petite phrase sous le champ : rien d'autre ne bouge */
+html.ordi #fi .fo.garde:not(.dit) .ok,html.ordi #fi .fo.garde.dit .mt{display:none}
+html.ordi #fi .fo.garde:not(.dit){top:250px}html.ordi #fi .fo.garde:not(.dit) form{height:56px}html.ordi #fi .fo.garde:not(.dit) form :is(button,input){height:44px;line-height:45px}html.ordi #fi .mt{height:52px;margin-bottom:7px;border-radius:26px}html.ordi #fi .mt .g-v{top:0;right:8px}
+html.ordi #fi .mt img{border-radius:14px}
+html.etroit #fi .fo.garde:not(.dit){top:calc(94px + min(172px,var(--v)*.202))}html.etroit #fi .mt{height:58px;border-radius:20px}html.etroit #fi .mt p{font-size:14px}html.etroit #fi .mt .g-v{top:3px}

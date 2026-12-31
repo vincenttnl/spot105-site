@@ -95,3 +95,16 @@ html.ordi .fs-r{font-size:13px}html.ordi .fs-r>div{gap:18px}html.ordi .fs-r svg{
 html.ordi .fs-r.nom b{font-size:4.8em}
 html.ordi .fs-r.pu>div{gap:12px}html.ordi .fs-r.pu span{height:54px;font-size:1.5em}html.ordi .fs-r.pu svg{width:1.2em;height:1.2em}
 @media(prefers-reduced-motion:reduce){.fs-b button{transition:none}}
+/* ----- la recherche dans le téléphone : on tape, rien ne sort */
+.fs-hd p{bottom:43%}
+.fs-re{position:absolute;left:4%;right:4%;bottom:9%;height:29%;border-radius:calc(var(--u)*15);background:#ECEEF3;display:flex;align-items:center;gap:calc(var(--u)*9);padding:0 calc(var(--u)*13);font:600 calc(var(--u)*24)/1 Inter;letter-spacing:-.02em;white-space:nowrap}
+.fs-hd .fs-re svg{position:static;width:calc(var(--u)*25);height:calc(var(--u)*25);flex:none;fill:none;stroke:#6A7083;stroke-width:2.6;stroke-linecap:round}.fs-re s{text-decoration:none;color:#6A7083;font-weight:500}.fs-re span{position:absolute;left:calc(var(--u)*47);display:flex}
+.fs-hd .fs-re b{position:static;font:inherit;opacity:0}
+.fs-ri{position:absolute;left:0;right:0;bottom:0;opacity:0;background:rgba(255,255,255,.9);display:grid;place-items:center;color:#15171F}.fs-ri b{font:700 calc(var(--u)*31)/1.1 Inter;letter-spacing:-.03em;margin-bottom:22%}
+/* ----- la magie : le chapeau est fait de deux couches, les captures plongent entre les deux */
+.fs-v{opacity:0;z-index:5;border-radius:12px;overflow:hidden;box-shadow:0 14px 24px -8px rgba(4,6,40,.65);will-change:transform}
+.fs-k img{z-index:5}
+#fs .fs-h1,#fs .fs-h2{left:0;top:0;opacity:0;overflow:visible;transform-origin:50% 10.7%;pointer-events:none;will-change:transform}#fs .fs-h1{z-index:4}#fs .fs-h2{z-index:6}
+.fs-ha{width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;opacity:0;z-index:3;pointer-events:none;background:radial-gradient(closest-side,rgba(255,0,110,.62),rgba(255,0,110,.22) 46%,rgba(255,0,110,0))}html.ordi .fs-ha{width:460px;height:460px;margin:-230px 0 0 -230px}
+.fs-et{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#FF006E;opacity:0;z-index:6;pointer-events:none}.fs-et:nth-of-type(3n){background:#fff;width:9px;height:9px}
+.fs-dit{z-index:3;opacity:0;font:400 46px/.93 Bebas;text-transform:uppercase;white-space:nowrap;color:#C9D3FF;pointer-events:none}

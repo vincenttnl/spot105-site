@@ -106,19 +106,20 @@ html.ordi #vi-v{display:inline-block;vertical-align:middle}
 #vi-10{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;vertical-align:middle;height:42px;margin:4px 0 0 22px;padding:0 14px 0 20px;border-radius:21px;background:#fff;color:#0B1258;font:600 16px/1 Inter;transition:scale .16s}
 #vi-10 svg{width:17px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #vi-10:active{scale:.96}#vi-10:focus-visible{outline:3px solid #FF006E;outline-offset:3px}
-@media(hover:hover){#vi-10:hover{scale:1.04}html.ordi #vi-g button:hover img{scale:1.03}}html.ordi #vi-g img{transition:scale .35s}
-#story.o-st{height:800px;background:radial-gradient(860px 400px at 50% 50%,#2138C4,rgba(33,56,196,0)),#0A1050;--ph:624px;--pl:351px}
+@media(hover:hover){#vi-10:hover{scale:1.04}html.ordi #vi-g .ca:hover img{scale:1.03}}html.ordi #vi-g img{transition:scale .35s}
+#story.o-st{height:800px;background:radial-gradient(860px 400px at 50% 50%,#2138C4,rgba(33,56,196,0)),#0A1050;--ph:556px;--pl:313px;overflow:hidden;overflow:clip}
 .o-piste{position:absolute;inset:0}
-#story .o-v{position:absolute;left:50%;top:392px;width:351px;height:624px;transition:transform .46s cubic-bezier(.22,.9,.3,1),opacity .3s}
+#story .o-v{position:absolute;left:50%;top:354px;width:313px;height:556px;transition:transform .46s cubic-bezier(.22,.9,.3,1),opacity .3s}
 .o-v>span{display:block;width:100%;height:100%;border-radius:24px;overflow:hidden}
 .o-v img{display:block;width:100%;height:100%;object-fit:cover}
 .o-v>b{position:absolute;left:-40px;right:-40px;top:calc(100% + 18px);text-align:center;font:400 30px/1.05 Bebas;letter-spacing:.02em;text-transform:uppercase;color:#fff;transition:opacity .2s}
 .o-v.mil>b,.o-v.loin>b{opacity:0}
 @media(hover:hover){.o-v:not(.mil):hover>span{outline:4px solid #fff;outline-offset:-1px}}
-.o-st .o-tete{position:absolute;z-index:10;left:50%;width:351px;margin-left:-175.5px;top:12px;pointer-events:none}
+.o-st .o-tete{position:absolute;z-index:10;left:50%;width:313px;margin-left:-156.5px;top:12px;pointer-events:none}
 .o-st .s-b{padding:0}.o-st .s-h{padding:0;height:42px;margin-top:6px}
-.o-st .s-t{z-index:10;left:calc(50% - 175.5px + 18px);width:315px;top:688px}
-.o-st .s-a{z-index:10;left:50%;right:auto;width:351px;margin-left:-175.5px;top:718px}
+/* la photo reste nue : le nom, le quartier et la phrase sont dessous */
+.o-st .s-t{z-index:10;left:calc(50% - 230px);width:460px;top:642px;transform:none;text-align:center;text-shadow:none}.o-st .s-t :is(p,b){text-shadow:none}.o-st .s-t h2{margin:0 auto;line-height:36px}.o-st .s-t p{justify-content:center;margin:2px 0 1px}.o-st .s-t b{font-size:16px}
+.o-st .s-a{z-index:10;left:50%;right:auto;width:351px;margin-left:-175.5px;top:738px}
 #story.o-st .s-x{position:absolute;z-index:11;right:calc(var(--x) + 44px);top:24px;width:52px;height:52px;border-radius:50%;background:#fff;color:#0B1258}.o-st .s-x svg{width:24px}
 @media(prefers-reduced-motion:reduce){#story .o-v{transition:none}}
 /* rubriques de l'appli : plus serrées, les chiffres respirent */
@@ -163,3 +164,9 @@ html.etroit #vi{padding:84px var(--g) 30px}
 html.etroit #vi-r{flex-wrap:wrap;margin:10px 0 0}html.etroit #vi-r button{width:14.28%}html.etroit #vi-r b{font-size:min(17px,calc(var(--v)*.0225));letter-spacing:.02em}
 html.etroit #vi-g{grid-template-columns:1.3fr 1fr 1fr;gap:14px 16px}html.etroit #vi-g b{font-size:22px}
 html.etroit #story.o-st .s-x{right:24px}html.etroit .o-v>b{display:none}
+/* le cœur d'une carte : sous la photo, au bout du nom */
+#vi-g .ca :is(b,small){padding-right:46px}
+#vi-g .co{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:-6px;bottom:0;width:46px;height:46px;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+#vi-g .co svg{width:27px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;transition:scale .16s}#vi-g .co[aria-pressed=true] svg{fill:#F0142F;stroke:#F0142F}
+#vi-g .co:active svg{scale:.86}#vi-g .co:focus-visible{outline:3px solid #fff;outline-offset:-3px;border-radius:14px}
+@media(hover:hover){#vi-g .co:hover svg{scale:1.12}}

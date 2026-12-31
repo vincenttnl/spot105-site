@@ -59,18 +59,18 @@
 <script>/* les choix de Vincent, 30/12 : Livia à la porte, « Fini les screens » avec la scène */window.V7=window.V7||{livia:'a',appli:'b'}</script>
 <script>/* même règle que i18n.js : ?lang, puis le choix gardé, puis la langue du navigateur ; tout sauf le français a besoin des traductions */
 (function(){var q=(/[?&]lang=(fr|en|es)(?:[&#]|$)/.exec(location.search)||/^#(fr|en|es)$/.exec(location.hash)||[])[1],m=null;try{m=localStorage.getItem('s105_lang')}catch(e){}
- var n=String((navigator.languages&&navigator.languages[0])||navigator.language||'').slice(0,2).toLowerCase();if((q||m||n)!=='fr')document.write('<script src="i18n-accueil.js?v=10"><\/script>')})()</script>
+ var n=String((navigator.languages&&navigator.languages[0])||navigator.language||'').slice(0,2).toLowerCase();if((q||m||n)!=='fr')document.write('<script src="i18n-accueil.js?v=12"><\/script>')})()</script>
 <script src="i18n.js"></script>
-<link rel="stylesheet" href="css/accueil.css?v=7">
-<link rel="stylesheet" href="css/tel.css?v=9">
-<link rel="stylesheet" href="css/tel-appli.css?v=11">
-<link rel="stylesheet" href="css/tel-villes.css?v=7">
+<link rel="stylesheet" href="css/accueil.css?v=9">
+<link rel="stylesheet" href="css/tel.css?v=11">
+<link rel="stylesheet" href="css/tel-appli.css?v=13">
+<link rel="stylesheet" href="css/tel-villes.css?v=8">
 <link rel="stylesheet" href="css/tel-fin.css?v=7">
 <link rel="stylesheet" href="css/tel-soir.css?v=5">
-<link rel="stylesheet" href="css/ordi.css?v=5" media="(min-width:600px) and (orientation:landscape),(min-width:560px) and (hover:hover) and (pointer:fine)">
-<link rel="stylesheet" href="css/menu-fin.css?v=2">
+<link rel="stylesheet" href="css/ordi.css?v=6" media="(min-width:600px) and (orientation:landscape),(min-width:560px) and (hover:hover) and (pointer:fine)">
+<link rel="stylesheet" href="css/menu-fin.css?v=3">
 <link rel="stylesheet" href="css/livia-demo.css?v=10">
-<link rel="stylesheet" href="css/fini-screens.css?v=7">
+<link rel="stylesheet" href="css/fini-screens.css?v=8">
 <link rel="stylesheet" href="css/titres.css?v=4">
 <noscript><link rel="stylesheet" href="css/sans-js.css?v=3"></noscript>
 </head>
@@ -89,7 +89,7 @@
 <button class="tb" type="button" tabindex="-1" data-l="19" style="--k:#FF5C5C"><s></s><em>Bar</em><svg viewBox="62 135 516 722" aria-hidden="true"><path d="M320 842L195 675C140 600 77 480 77 385C77 240 185 150 320 150C455 150 563 240 563 385C563 480 500 600 445 675Z" fill="#fff" stroke="#0B0709" stroke-width="30"/><circle cx="320" cy="381" r="112" fill="#FF2E2E" stroke="#0B0709" stroke-width="16"/></svg><span><img data-i="lieu-19-p" alt=""></span><b translate="no">Le Hoxton</b></button>
 <button class="tb" type="button" tabindex="-1" data-l="81" style="--k:#FFD60A"><s></s><em>Culture</em><svg viewBox="62 135 516 722" aria-hidden="true"><path d="M320 842L195 675C140 600 77 480 77 385C77 240 185 150 320 150C455 150 563 240 563 385C563 480 500 600 445 675Z" fill="#fff" stroke="#0B0709" stroke-width="30"/><circle cx="320" cy="381" r="112" fill="#FFD60A" stroke="#0B0709" stroke-width="16"/></svg><span><img data-i="lieu-81-p" alt=""></span><b translate="no">Atelier des Lumières</b></button>
 <button id="suite" type="button"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l8 8 8-8"/></svg><span>La suite est en bas</span></button>
-<div id="chez" aria-hidden="true"><div><img data-m="chez-l3-eteint" alt=""><img id="chez-on" data-m="chez-l3" alt=""><svg viewBox="-50 -50 100 100"><circle r="48.6"/></svg></div></div><div id="ombre"></div><svg id="livia" viewBox="0 0 1280 800" aria-hidden="true"></svg>
+<div id="chez" aria-hidden="true"><div><img data-m="chez-l3-eteint" alt=""><img id="chez-on" data-m="chez-l3" alt=""><svg viewBox="-50 -50 100 100"><circle r="48.1" pathLength="100"/><circle r="48.1" pathLength="100"/><circle r="48.1" pathLength="100"/></svg></div></div><div id="ombre"></div><svg id="livia" viewBox="0 0 1280 800" aria-hidden="true"></svg>
 <div id="lvs"><div id="nom" class="ka" translate="no">Livia<i>.</i></div><div id="dit"><h2 id="envie" class="ka" aria-live="polite">T'as envie de quoi ?</h2><p id="prog" class="ka"><i>→</i> <span>Je programme ta soirée</span> 😉</p><div id="tri" class="ka"><span>Tu me dis</span><i>→</i><u>Je trie</u><i>→</i><span>Tu sors</span></div></div></div></section>
 <section class="se" id="ap" data-sc="ap"><div class="st"><h2><small>Pourquoi Spot<u></u>105 ?</small><span class="tl"><span class="tl-i">Ton envie</span></span><span class="tl"><span class="tl-i">a <i>une adresse<i class="pt"></i></i></span></span></h2><ul class="noms"><li class="on" data-b="Dis-moi."><button type="button"><b>Dis ton envie</b></button><small>À Livia, en une phrase, écrite ou dictée.</small></li><li data-b="C'est prêt."><button type="button"><b>Elle trace ta soirée</b></button><small>Trois adresses, les heures, le chemin à pied.</small></li><li data-b="C'est tout près."><button type="button"><b>La carte</b></button><small>Ce qui est ouvert, autour de toi.</small></li><li data-b="Regarde-moi ça."><button type="button"><b>La fiche</b></button><small>L'essentiel d'un lieu, puis tu y vas.</small></li><li data-b="Et ce soir ?"><button type="button"><b>Les soirées</b></button><small>Concerts, DJ, collectifs, au même endroit.</small></li></ul><p class="chf"><span><b data-v="6246">6 246</b> spots</span><span><b data-v="266">266</b> rooftops</span><span><b data-v="14">14</b> villes</span></p></div></section>
 <section class="se" id="vi" data-sc="vi"><h2 id="vi-k" class="t"><span class="tl"><span class="tl-i"><em>14</em> villes<i class="pt"></i></span></span></h2><div id="vi-s">Sélection Spot 105 : on trie, tu sors.</div><div id="vi-r" role="group" aria-label="Les 14 villes"></div><h3 id="vi-v" class="t" aria-live="polite"></h3><div id="vi-g" role="group" aria-label="Cinq lieux dans cette ville"></div></section>
@@ -98,6 +98,6 @@
 <div id="zo" role="dialog" aria-modal="true" aria-labelledby="zn" hidden><div class="vo"></div><div id="zp"><img alt=""><img alt=""></div><div id="zi"><p id="zt"></p><h2 id="zn" translate="no"></h2><p id="zd"></p><dl><dt>Adresse</dt><dd id="zr"></dd><dt>Prix</dt><dd id="ze"></dd><dt>Horaires</dt><dd id="zh"></dd></dl><small id="zc"></small></div><button id="zs" type="button">Suivant</button><button id="zg" type="button">Préviens-moi</button><button id="zx" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <script src="js/livia-demo.js?v=12"></script>
 <script src="js/tel-livia.js?v=11"></script>
-<script src="js/accueil.js?v=29"></script>
+<script src="js/accueil.js?v=33"></script>
 </body>
 </html>

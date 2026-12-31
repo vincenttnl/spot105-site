@@ -256,16 +256,16 @@ html.tel .a-bulle{position:absolute;left:-284px;right:0;top:588px;min-height:52p
 .i7 .a-an{position:absolute;left:0;top:0;width:52px!important;height:52px!important;transform:rotate(-90deg);pointer-events:none}.i7 .a-an circle{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0}
 .i7 .a-p button{position:relative;row-gap:0!important}
 /* ordinateur : la liste à gauche, l'intérêt du moment en grand avec sa phrase */
-html.ordi .i7 .a-p{top:334px;width:600px;gap:2px}
-html.ordi .i7 .a-p button{grid-template-columns:44px 1fr;column-gap:20px;min-height:44px;border-radius:22px;align-items:center}
-html.ordi .i7 .a-p i{width:40px;height:40px;margin:2px}html.ordi .i7 .a-p i svg{width:21px;height:21px}
-html.ordi .i7 .a-p .a-an{left:-4px;top:-4px}
+html.ordi .i7 .a-p{top:326px;width:600px;gap:0}
+html.ordi .i7 .a-p button{grid-template-columns:44px 1fr;column-gap:20px;min-height:41px;border-radius:22px;align-items:center}
+html.ordi .i7 .a-p i{width:36px;height:36px;margin:2px 4px}html.ordi .i7 .a-p i svg{width:21px;height:21px}
+html.ordi .i7 .a-p .a-an{left:-4px;top:-6px}
 html.ordi .i7 .a-p b{font-size:27px;transform-origin:0 50%;opacity:.86;transition:opacity .2s}
 html.ordi .i7 .a-p [aria-pressed=true]{align-items:start;padding-bottom:12px}html.ordi .i7 .a-p [aria-pressed=true] b{font-size:46px;line-height:.96;padding-top:3px;opacity:1}
 html.ordi .i7 .a-p small{font-size:18px;line-height:1.36;margin-top:0;transition:none;text-wrap:balance}html.ordi .i7 .a-p [aria-pressed=true] small{max-height:none;margin-top:5px}
 @media(hover:hover){html.ordi .i7 .a-p button:hover b{opacity:1}}
 html.ordi.etroit .i7 .a-p{top:calc(140px + var(--v)*.18);width:var(--al);gap:2px}
-html.ordi.etroit .i7 .a-p button{grid-template-columns:42px 1fr;column-gap:12px;min-height:40px}html.ordi.etroit .i7 .a-p i{width:38px;height:38px}html.ordi.etroit .i7 .a-p i svg{width:20px;height:20px}html.ordi.etroit .i7 .a-p .a-an{left:-5px;top:-5px}
+html.ordi.etroit .i7 .a-p button{grid-template-columns:42px 1fr;column-gap:12px;min-height:38px}html.ordi.etroit .i7 .a-p i{width:35px;height:35px}html.ordi.etroit .i7 .a-p i svg{width:20px;height:20px}html.ordi.etroit .i7 .a-p .a-an{left:-4.5px;top:-6.5px}
 html.ordi.etroit .i7 .a-p b{font-size:min(25px,calc(var(--v)*.0335))}html.ordi.etroit .i7 .a-p [aria-pressed=true] b{font-size:min(38px,calc(var(--v)*.05));text-wrap:balance}html.ordi.etroit .i7 .a-p small{font-size:16px}html.ordi.etroit .i7 .a-p [aria-pressed=true] small{max-height:none}
 /* téléphone : le titre de la page en petit, l'intérêt en grand dessous, sa phrase, puis l'écran ; les icônes à droite, sans texte */
 html.tel #ap .i7{height:826px}
@@ -273,7 +273,7 @@ html.tel #ap .i7 h2{top:70px;font-size:29px}
 .a-tt{left:20px;right:20px;top:106px;text-align:center}.a-tt b{display:block;height:42px;font:400 42px/42px Bebas;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;display:flex;justify-content:center;align-items:center}.a-tt p{margin:3px auto 0;max-width:338px;min-height:44px;font:500 16px/22px Inter;text-wrap:balance}
 html.tel .i7 .a-tel{top:208px;width:282px;height:593px}html.tel .i7 .a-app:not(.grand){transform:scale(.68193)}
 html.tel .i7 .a-cote{top:212px;left:310px;width:72px;height:590px}html.tel .i7 .a-bulle{display:none}
-html.tel .i7 .a-p{gap:clamp(0px,calc((var(--vh) - 642px)/6),14px);padding:0;justify-items:center}html.tel .i7 .a-p button{position:relative;width:60px;height:60px;border-radius:50%;place-items:center;gap:0}html.tel .i7 .a-p i{width:48px;height:48px}html.tel .i7 .a-p i svg{width:23px;height:23px}html.tel .i7 .a-p [aria-pressed=true] i{scale:1}html.tel .i7 .a-an{width:60px!important;height:60px!important}
+html.tel .i7 .a-p{--b:clamp(51px,calc((var(--vh) - 236px)/8),60px);gap:clamp(0px,calc((var(--vh) - 716px)/7),12px);padding:0;justify-items:center}html.tel .i7 .a-p button{position:relative;width:60px;height:var(--b);border-radius:50%;place-items:center;gap:0}html.tel .i7 .a-p i{width:48px;height:48px}html.tel .i7 .a-p i svg{width:23px;height:23px}html.tel .i7 .a-p [aria-pressed=true] i{scale:1}html.tel .i7 .a-an{width:60px!important;height:60px!important;top:calc((var(--b) - 60px)/2)}
 html.tel .i7 .a-p b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);font-size:1px;padding:0}
 /* la carte : l'indice sur ordinateur, le bouton au téléphone */
 .a-bg{position:absolute;z-index:3;left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;white-space:nowrap;background:#fff;color:#0F1A3A;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}.a-bg svg{flex:none;width:20px;height:20px}
@@ -309,8 +309,10 @@ html.ordi .a-bg{top:62px;height:36px;padding:0 15px 0 11px;border-radius:18px;fo
 .a-r7 em{position:relative;flex:none;width:27px;height:27px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);transition:background .2s,box-shadow .2s}.a-r7 em:after{content:'';position:absolute;left:10px;top:6px;width:6px;height:11px;border:solid #fff;border-width:0 2.4px 2.4px 0;rotate:42deg;scale:0;transition:scale .26s .05s cubic-bezier(.3,1.7,.5,1)}.a-r7.ok em{background:#FF006E;box-shadow:none}.a-r7.ok em:after{scale:1}
 .a-aj7{height:54px;margin-top:12px;border-radius:27px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:rgba(255,255,255,.5);text-align:center;font:700 16px/54px Inter;letter-spacing:.03em;text-transform:uppercase;transition:background .25s,color .25s}.a-aj7.ok{background:#fff;color:#0F1A3A}
 /* toutes les infos d'un coup : chaque morceau de la fiche se décolle sur sa plaque */
-.a-tel.ecl,.a-ec7{transform-style:preserve-3d}.a-ec7{position:absolute;left:7px;top:7px;width:393px;height:0;transform-origin:0 0;pointer-events:none;color:#fff}html.ordi .a-ec7{left:10px;top:10px}
+.a-ec7{position:absolute;z-index:3;left:7px;top:7px;width:393px;height:852px;transform-origin:0 0;pointer-events:none;color:#fff;perspective:1150px}.a-ec7>div{position:absolute;inset:0;transform-style:preserve-3d}html.ordi .a-ec7{left:10px;top:10px}
 .a-la7{position:absolute;backface-visibility:hidden}.a-la7>i{position:absolute;inset:-11px -15px;border-radius:19px;background:linear-gradient(165deg,#2747E6,#1730B4);box-shadow:inset 0 0 0 1.5px rgba(150,175,255,.6),0 22px 40px rgba(2,5,40,.5)}.a-la7>div{position:relative;display:block;margin:0;padding:0;border:0;min-height:0;width:100%}.a-la7 .a-no{max-width:none}.a-la7 :is(a,u){text-decoration:none}.a-la7 a{color:#fff}.a-la7:has(.a-pu)>i{inset:-3px;border-radius:21px}.a-la7 .a-pu a{width:100%}.a-la7:has(.a-m)>i{inset:-6px;border-radius:17px}
+.a-la7 .a-t7 h3{margin:0;max-width:none}.a-la7 .a-d7 p,.a-la7 .a-h7>*{margin:0}.a-la7 .a-h7>*{padding-top:0;border:0}.a-p7{overflow:hidden;box-shadow:0 26px 50px rgba(2,5,40,.55)}.a-p7 img{position:absolute;left:0;width:393px;object-fit:cover}
+.a-la7 button{color:inherit;border:0}.a-la7 .a-hb span{color:#0F1A3A}.a-eb7 .a-la7>i{display:none}.a-eb7 .a-la7{display:grid}.a-b7 h4{position:absolute;left:4px;bottom:calc(100% + 8px);margin:0;font:400 27px/1 Bebas;letter-spacing:.03em;text-transform:uppercase}.a-b7 .a-bc{background:linear-gradient(165deg,#2747E6,#1730B4);box-shadow:inset 0 0 0 1.5px rgba(150,175,255,.7),0 26px 50px rgba(2,5,40,.6)}
 .ecl .a-lieu :is(.a-ph,.a-pts,.a-act,.a-x),.ecl .a-lieu .a-co>*{opacity:.26;transition:opacity .3s}.ecl.rentre .a-lieu :is(.a-ph,.a-pts,.a-act,.a-x),.ecl.rentre .a-lieu .a-co>*{opacity:1;transition-duration:.45s}
 /* la carte en grand, au téléphone */
 #a-plein.carte .a-app>nav{display:none}.cg .a-scr{bottom:0}.a-fgc{position:absolute;z-index:5;right:12px;top:10px;width:46px;height:46px;border-radius:50%;display:grid!important;place-items:center;background:#fff!important;color:#0F1A3A;box-shadow:0 6px 18px rgba(2,5,30,.5)}.a-fgc:after{content:'';position:absolute;inset:-5px}.a-fgc svg{width:21px;height:21px}.cg .a-exe{left:12px;transform:none;max-width:calc(100% - 82px)}
@@ -320,3 +322,11 @@ html.ordi .a-bg{top:62px;height:36px;padding:0 15px 0 11px;border-radius:18px;fo
 :is(.i7,.cg) .a-fi[aria-hidden=true] .ouv *{visibility:inherit!important}
 /* l'épingle qui prend vie : dessinée en grand, ramenée à sa taille par une échelle */
 .a-vi7{position:absolute;z-index:12;transform-origin:50% 88.27%;will-change:transform;pointer-events:none}.a-vi7 svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 8px rgba(2,5,40,.45))}
+/* ===== 31/12 : le même téléphone qu'à « Fini les screens ». Il arrive vidé, il n'y reste qu'une capture ; il prend sa place et elle devient la fiche ===== */
+.a-cap7{position:absolute;z-index:16;inset:0;background:#fff;color:#15171F;pointer-events:none}.a-cap7>b{position:absolute;left:32px;top:17px;font:600 16px/1.2 Inter}.a-cap7>i{position:absolute;left:50%;top:12px;width:104px;height:29px;margin-left:-52px;border-radius:15px;background:#000}.a-cap7>svg{position:absolute;right:26px;top:20px;width:50px}
+.a-cap7 h5{margin:0;position:absolute;left:20px;top:70px;font:700 28px/1.1 Inter;letter-spacing:-.02em}.a-cap7>div{position:absolute;left:4px;right:4px;top:124px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.a-cap7 s{display:block;height:212px;background:#F1F2F7;overflow:hidden}.a-cap7 s img{display:block;width:100%;height:100%;object-fit:cover}
+.i7 .a-tel{transition:translate .62s cubic-bezier(.25,1.1,.4,1)}.av7 .i7 .a-tel{translate:0 34px}.i7 .a-cote,.i7 .a-tt{transition:opacity .4s .12s}.av7 .i7 .a-cote,.av7 .i7 .a-tt{opacity:.35;transition:none}
+/* la bande répond : une épingle par pote */
+.a-re7{align-items:end}.a-re7>div{padding:10px 18px 26px;border-radius:28px 28px 0 0;background:linear-gradient(#16226F,#0A1048);box-shadow:inset 0 1.5px 0 rgba(120,150,255,.5);text-align:center}.a-re7 h5{margin:0;font:400 38px/1 Bebas;letter-spacing:.01em;text-transform:uppercase}.a-re7 p{margin:4px 0 0;font:500 20.6px/1.3 Inter;color:#D5DAFF}.a-re7>div>div{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px}
+.a-re7 span{display:block}.a-re7 span img{display:block;width:78px;height:99px;margin:0 auto 8px;transform-origin:50% 100%}.a-re7 span b{display:block;font:700 22px/1.2 Inter}.a-re7 span small{display:block;font:500 20.6px/1.3 Inter;color:#C6CDF4}.a-re7 .oui small{color:#fff;font-weight:700}
+@media(prefers-reduced-motion:reduce){.i7 .a-tel,.i7 .a-cote,.i7 .a-tt{transition:none}}

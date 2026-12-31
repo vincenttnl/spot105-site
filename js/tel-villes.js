@@ -104,6 +104,34 @@ marseille:'50 88726a 5b4e4f,50 d5d2cd 9e7c60,50 262417 59524e,50 526c89 8f7456,5
 nice:'50 b3b1b9 a1887b,50 2b415c 6a5041,50 9c8182 9d8e8e,50 b58b4d 9e8878,50 512c16 0f0805,50 b8c6cd bea889,50 382e24 817972,50 683b21 89848c,50 2c1b0a b64837,50 75564d 2b1c19',
 toulouse:'50 acc3da 316155,50 c2cdd1 bda291,50 6f8381 6a635c,50 a1aebf 977059,50 bbbdb8 725945,50 3a3f34 535048,50 6b5744 5a4a3f,50 492818 a0693c,50 b8a791 b8a691,50 4f505e a07b4f',
 lille:'50 6e5d4b 6c3013,50 37442f 383833,50 a2aab7 6f7880,53 b6d2dc 3e3a35,50 493d34 8c7353,50 504f3d cf7660,50 ab835a 534e2e,50 63603f 4f464e,50 c8bdaa 91643f,50 7d735a 460937'};
+// ---------- tes spots gardés : la photo te suit en bas de l'écran, puis se pose au-dessus du champ e-mail. Rien n'est enregistré : c'est le temps de la visite
+// la vignette attend en bas de l'écran ; quand la ligne du formulaire arrive à sa hauteur, elle s'y pose et repart avec elle. Le défilement compare deux nombres, il ne relit pas la mise en page
+const Gardes=(()=>{const L=[],LG={en:1,es:2}[window.S105L]||0,G=(...a)=>a[LG];let P,pi,vo,mt,ligne,DEF,VI,sY=0,fY=0,haut=0,la=-1,raf=0,calme;
+ const page=()=>window.Page,vignettes=()=>L.slice(-3).map(l=>`<img src="${l.vu||l.g}" alt="">`).join('');
+ const textes=()=>{const n=L.length,V1=new Set(L.map(l=>l.g.replace(/-\d+\.\w+$/,''))).size>1;pi.firstElementChild.textContent=n>1?G(`${n} spots gardés`,`${n} spots saved`,`${n} sitios guardados`):G('1 spot gardé','1 spot saved','1 sitio guardado');const q=n===1&&L[0].n.length<25?L[0].n:'';
+  ligne.innerHTML='';if(q){const b=document.createElement('b');b.setAttribute('translate','no');b.textContent=q;ligne.append(b)}ligne.append((q?'':n>1?G(`Tes ${n} spots`,`Your ${n} spots`,`Tus ${n} sitios`):G('Ton spot','Your spot','Tu sitio'))+(V1?G(', et le reste des 14 villes, le jour de la sortie.',', and the rest of the 14 cities, on launch day.',', y el resto de las 14 ciudades, el día del estreno.'):G(', et le reste de la ville, le jour de la sortie.',', and the rest of the city, on launch day.',', y el resto de la ciudad, el día del estreno.')))};
+ // les repères se mesurent une fois, quand la liste ou la fenêtre change
+ const mesure=()=>{if(!L.length)return;const e=page().e,d=DEF.getBoundingClientRect(),m=mt.lastElementChild.getBoundingClientRect(),f=P.getBoundingClientRect();sY=(m.top-d.top)/e+DEF.scrollTop;fY=(f.top-d.top)/e;haut=page().vh;VI.d=VI.offsetTop-haut*.45;suit()};
+ const suit=()=>{raf=0;if(!P)return;const y=DEF.scrollTop,on=L.length>0&&document.getElementById('story')?.hidden!==false,s=sY-y,v=!on?0:s<=(page().TEL?fY:haut-58)?2:y>VI.d?1:0;/* la ligne pointe en bas : le petit texte s'efface, il dirait deux fois la même chose */P.classList.toggle('va',v===1&&s<haut-6);if(v===la)return;
+  const de=la===1?vo:la===2?mt.lastElementChild:null,a=de&&v&&!calme&&de.getBoundingClientRect();la=v;P.classList.toggle('la',v===1);mt.classList.toggle('pose',v===2);
+  if(a){const z=v===2?mt.lastElementChild:vo,b=z.getBoundingClientRect(),e=page().e;z.animate([{transform:`translate3d(${(a.left-b.left)/e}px,${(a.top-b.top)/e}px,0)`},{transform:'none'}],{duration:Math.abs(a.left-b.left)>60?460:220,easing:'cubic-bezier(.4,.05,.2,1)'})}
+  if(v===1&&!calme)pi.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'})};
+ const demande=()=>{L.length&&!raf&&(raf=requestAnimationFrame(suit))};
+ const init=(def,c)=>{if(P)return;DEF=def;calme=c;VI=document.getElementById('vi');const fo=document.querySelector('#fi .fo');P=document.createElement('div');P.id='gard';P.innerHTML='<button type="button"><span></span></button><div class="g-v" aria-hidden="true"></div>';document.body.append(P);[pi,vo]=P.children;
+  mt=document.createElement('div');mt.className='mt';mt.hidden=true;mt.innerHTML='<p></p><div class="g-v"></div>';ligne=mt.firstChild;fo.prepend(mt);
+  pi.addEventListener('click',()=>document.getElementById('pil').click());DEF.addEventListener('scroll',demande,{passive:true});addEventListener('page105',()=>setTimeout(mesure,60));
+  // après une inscription ou une adresse refusée, c'est la réponse du formulaire qu'on lit : la ligne lui laisse la place
+  const ok=fo.querySelector('.ok'),aide=ok.textContent;new MutationObserver(()=>{fo.classList.toggle('dit',ok.textContent!==aide);mesure()}).observe(ok,{childList:true,characterData:true,subtree:true})};
+ return{init,a:l=>L.some(x=>x.g===l.g),revoit:()=>{L.length&&mesure()},
+  // l : le lieu · de : la photo d'où part la vignette, quand elle est à l'écran
+  bascule(l,de){const i=L.findIndex(x=>x.g===l.g),fo=mt.parentNode,bas=fo.nextElementSibling;if(i<0){L.push(l);l.vu=de?de.currentSrc||de.src:''}else L.splice(i,1);
+   const y0=bas.getBoundingClientRect().top,dessous=fo.getBoundingClientRect().top<0;mt.hidden=!L.length;fo.classList.toggle('garde',!!L.length);const d=(bas.getBoundingClientRect().top-y0)/page().e;/* la ligne pousse le bas de page : si on est dessous, on reste où on était */if(d&&dessous&&page().TEL)DEF.scrollTop+=d;
+   if(L.length){textes();vo.innerHTML=mt.lastElementChild.innerHTML=vignettes()}la=-1;mesure();if(!L.length)suit();
+   if(i<0&&!calme&&la){const z=(la===1?vo:mt.lastElementChild).lastElementChild,e=page().e;if(de){const a=de.getBoundingClientRect(),b=z.getBoundingClientRect(),c=z.cloneNode();c.className='g-vol';z.parentNode.append(c);const k=Math.min(a.width,a.height)/b.width;z.style.opacity=0;
+     c.animate([{transform:`translate3d(${(a.left+a.width/2-b.left-b.width/2)/e}px,${(a.top+a.height/2-b.top-b.height/2)/e}px,0) scale(${k.toFixed(3)})`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],{duration:560,easing:'cubic-bezier(.45,.05,.2,1)'}).onfinish=()=>{c.remove();z.style.opacity=''}}
+    pi.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,delay:de?420:0,fill:'backwards',easing:'ease-out'})}return i<0},
+  arrive(){if(!P||!L.length)return;la=-1;mesure();if(la===1&&!calme)P.animate([{transform:'translate3d(0,90px,0)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,1.2,.4,1)'})}}})();
+const COEUR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.500 12 2.500 8.600A4.900 4.900 0 0 1 12 6.300a4.900 4.900 0 0 1 9.500 2.300c0 3.400-2.500 6.900-9.500 11.900z"/></svg>';
 function VillesTel(VILLES,FICHES,U,tr,calme){
  const q=i=>document.getElementById(i),r=q('vi-r'),G=q('vi-g'),DEF=q('def'),X=s=>TelOutils.echappe(s).replace(/"/g,'&quot;'),borne=(v,a,b)=>Math.max(a,Math.min(b,v));
  const MOTS={en:{'Y aller':'Take me there','Précédent':'Previous','Fermer':'Close','Voir les lieux :':'See the spots:','Suivant':'Next','Ajouter à mes spots':'Add to my spots','Ajouté':'Added','Centre-ville':'City centre'},es:{'Y aller':'Cómo llegar','Précédent':'Anterior','Fermer':'Cerrar','Voir les lieux :':'Ver los sitios:','Suivant':'Siguiente','Ajouter à mes spots':'Añadir a mis spots','Ajouté':'Añadido','Centre-ville':'Centro'}}[window.S105L]||{},t=s=>MOTS[s]||tr(s);
@@ -111,7 +139,7 @@ function VillesTel(VILLES,FICHES,U,tr,calme){
  const K=(k,i)=>{const[x,h,b]=CADRE_TEL[k].split(',')[i].split(' ');return{x:x+'%',h:'#'+h,f:`linear-gradient(#${h},#${b})`}};// essai.py cherche encore le texte « `mini-${ » dans ce fichier : les vignettes d'attente ont disparu, rien à remplacer
  const V=VILLES.map(([k,n,l])=>({k,n:tr(n),l:l.map(([a,m],i)=>({n:a.replace(/ x The Social Hub| – Maison.*/,''),c:TEINTE[m.split(' · ')[0]],m:(([c,q])=>`${c} · ${tr(n)}${/^\d/.test(q)?' ':', '}${q}`)(tr(m).split(' · ')),a:tr(FICHES[k][i][0]),
   go:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${a}, ${ADRESSES_TEL[k][i]}, ${n}`),g:U(`../m/spot-${k}-${i+1}`),k:K(k,i)})).concat(PLUS_TEL[k].split('\n').map((x,i)=>{const[a,c,q,ad,...p]=x.split('|'),z=ARR(q);return{n:a,c:TEINTE[c],m:`${tr(c)} · ${tr(n)}${/^\d/.test(z)?' ':', '}${z}`,a:p[LG],go:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${a}, ${ad}, ${n}`),g:U(`../m/spot-${k}-${i+6}`),k:K(k,i+5)}}))}));
- if(!window.Page.TEL)return VillesOrdi({V,VILLES,t,tr,U,X,calme,DEF,LG});// ordinateur : les cinq cartes et la story en grand écran (ordi.js), avec les mêmes lieux
+ Gardes.init(DEF,calme);if(!window.Page.TEL)return VillesOrdi({V,VILLES,t,tr,U,X,calme,DEF,LG});// ordinateur : les cinq cartes et la story en grand écran (ordi.js), avec les mêmes lieux
  const DUREE=5000;let c=0,L=0;
 
  // le rail : un rond par ville, son tour se dessine la première fois qu'on arrive ici
@@ -138,8 +166,8 @@ function VillesTel(VILLES,FICHES,U,tr,calme){
   const p=s('.s-i',f),im=charge(v,i);p.style.backgroundImage=l.k.f;if(f===A&&TC)TC.content=l.k.h;p.replaceChildren(im);if(!im.complete&&!calme){im.style.opacity=0;const o=()=>{im.style.opacity='';im.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'})};im.addEventListener('load',o,{once:true});im.addEventListener('error',()=>{im.style.opacity=''},{once:true})}
   s('.s-t i',f).style.background=l.c;s('.s-t span',f).textContent=l.m;titre(s('.s-t h2',f),l.n);s('.s-t b',f).textContent=l.a;s('a.s-n',f).href=l.go;plus(f,l);return im};
  // « Ajouter à mes spots » : un vrai aller-retour, comme dans l'appli ; toucher le bouton relance les cinq secondes du lieu
- const mes=new Set(),plus=(f,l)=>{const b=s('.s-p',f),o=mes.has(l.g);b.setAttribute('aria-pressed',o);b.innerHTML=o?`${t('Ajouté')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`:t('Ajouter à mes spots')};
- const ajoute=()=>{const l=V[c].l[L];mes.has(l.g)?mes.delete(l.g):mes.add(l.g);plus(A,l);if(!calme)s('.s-p').animate([{transform:'scale(.94)'},{transform:'scale(1.03)'},{transform:'none'}],{duration:260,easing:'ease-out'});lance()};
+ const plus=(f,l)=>{const b=s('.s-p',f),o=Gardes.a(l);b.setAttribute('aria-pressed',o);b.innerHTML=o?`${t('Ajouté')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`:t('Ajouter à mes spots')};
+ const ajoute=()=>{const l=V[c].l[L];Gardes.bascule(l);plus(A,l);if(!calme)s('.s-p').animate([{transform:'scale(.94)'},{transform:'scale(1.03)'},{transform:'none'}],{duration:260,easing:'ease-out'});lance()};
  // le nom tient sur une ligne, jusqu'à 46 px ; trop long pour rester grand, il passe sur deux
  const titre=(e,x)=>{e.textContent=x;e.classList.remove('deux');e.style.fontSize='46px';const l=e.scrollWidth,m=e.parentNode.clientWidth||353,z=l>m?46*m/l:46;e.classList.toggle('deux',z<33);e.style.fontSize=(z<33?38:z).toFixed(1)+'px'};
  // la face qu'on regarde démarre : sa barre se remplit en cinq secondes, une fois la photo arrivée
@@ -163,14 +191,14 @@ function VillesTel(VILLES,FICHES,U,tr,calme){
  const vu=()=>{vues.add(c);B[c].classList.add('vu')};
 
  // ouvrir et fermer : la story grandit depuis le rond (ou la carte), et y retourne
- const depuis=()=>{const a=B[c].firstElementChild.getBoundingClientRect(),z=S.getBoundingClientRect(),k=z.width/S.offsetWidth,H=C.offsetHeight,g=a.width/k/393;
+ let dep=null;/* ouverte depuis la porte de la fin : elle en sort, et elle y retourne */const depuis=()=>{const a=(dep||B[c].firstElementChild).getBoundingClientRect(),z=S.getBoundingClientRect(),k=z.width/S.offsetWidth,H=C.offsetHeight,g=a.width/k/393;
   return{transform:`translate3d(${((a.left+a.width/2-z.left)/k-C.offsetLeft-196.5).toFixed(1)}px,${((a.top+a.height/2-z.top)/k-H/2).toFixed(1)}px,0) scale(${g.toFixed(4)})`}};
  const VOILE=a=>`rgba(5,7,15,${a})`,EASE='cubic-bezier(.2,.85,.25,1)';
- const ouvre=(i=0,v=c,m=false)=>{if(!S.hidden)return;ville(v);L=i;manuel=m;muet=0;S.hidden=false;DEF.classList.add('fige');remplit(A,c,L);A.inert=false;Z.hidden=true;occupe=!calme;lance();vu();s('.s-x').focus({preventScroll:true});if(calme)return;S.classList.add('part');
+ const ouvre=(i=0,v=c,m=false,de=null)=>{if(!S.hidden)return;dep=de;ville(v);L=i;manuel=m;muet=0;S.hidden=false;DEF.classList.add('fige');remplit(A,c,L);A.inert=false;Z.hidden=true;occupe=!calme;lance();vu();s('.s-x').focus({preventScroll:true});if(calme)return;S.classList.add('part');
   C.animate([{...depuis(),opacity:0},{opacity:1,offset:.22},{transform:'none',opacity:1}],{duration:420,easing:EASE}).onfinish=()=>{S.classList.remove('part');occupe=false;tourne()};S.animate([{background:VOILE(0)},{background:VOILE(1)}],{duration:260})};
  const ferme=()=>{if(S.hidden||occupe)return;if(cube)range();occupe=true;tourne();
-  const f=()=>{barre&&(barre.onfinish=null,barre.cancel());barre=null;S.hidden=true;if(TC)TC.content=TC0;S.classList.remove('part');DEF.classList.remove('fige');baisse(0);occupe=false;doigt=null;B[c].focus({preventScroll:true})};
-  cadre();if(calme)return f();const de={transform:C.style.transform||'none',opacity:1},fond=getComputedStyle(S).backgroundColor;S.classList.add('part');
+  const f=()=>{barre&&(barre.onfinish=null,barre.cancel());barre=null;S.hidden=true;if(TC)TC.content=TC0;S.classList.remove('part');DEF.classList.remove('fige');baisse(0);occupe=false;doigt=null;(dep||B[c]).focus({preventScroll:true});dispatchEvent(new CustomEvent('story105',{detail:c}));Gardes.arrive()};
+  dep||cadre();if(calme)return f();const de={transform:C.style.transform||'none',opacity:1},fond=getComputedStyle(S).backgroundColor;S.classList.add('part');
   S.animate([{background:fond},{background:VOILE(0)}],{duration:280,fill:'forwards'});C.animate([de,{opacity:1,offset:.6},{...depuis(),opacity:0}],{duration:340,easing:'cubic-bezier(.3,.7,.2,1)',fill:'forwards'}).onfinish=()=>{f();S.getAnimations().concat(C.getAnimations()).forEach(a=>a.cancel())}};
  // tirée vers le bas, elle suit le doigt en rapetissant
  const baisse=y=>{tire=Math.max(0,y);if(!tire){C.style.cssText='';S.style.background='';return}const H=C.offsetHeight;C.style.transform=`translate3d(0,${tire.toFixed(1)}px,0) scale(${(1-.22*borne(tire/H,0,1)).toFixed(4)})`;C.style.borderRadius=Math.min(30,.3*tire).toFixed(1)+'px';C.style.overflow='hidden';S.style.background=VOILE((.96*(1-Math.min(1,tire/(.55*H)))).toFixed(3))};
@@ -202,4 +230,4 @@ function VillesTel(VILLES,FICHES,U,tr,calme){
  // au clavier (clic sans pointeur), rien n'avance tout seul : on lit à son rythme
  B.forEach((b,i)=>b.addEventListener('pointerdown',()=>{charge(i,0);charge(i,1)},{passive:true}));
  B.forEach((b,i)=>b.addEventListener('click',e=>ouvre(0,i,e.detail===0)));
- ville(0);window.__vi={ville,ouvre,pas,ferme,etat:()=>({ouverte:!S.hidden,ville:V[c].k,lieu:L,sur:V[c].l.length,nom:s('.s-t h2').textContent,t:barre?Math.round(barre.currentTime):null,marche:barre?barre.playState:null,cube:cube?+cube.p.toFixed(2):null,tire:Math.round(tire)})}}
+ ville(0);window.__vi={lieux:V,story:(v,de,m)=>ouvre(0,v,m,de),ville,ouvre,pas,ferme,etat:()=>({ouverte:!S.hidden,ville:V[c].k,lieu:L,sur:V[c].l.length,nom:s('.s-t h2').textContent,t:barre?Math.round(barre.currentTime):null,marche:barre?barre.playState:null,cube:cube?+cube.p.toFixed(2):null,tire:Math.round(tire)})}}

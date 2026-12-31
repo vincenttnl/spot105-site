@@ -3,7 +3,7 @@
 html.tel #vue{height:min(var(--h),var(--vh))}
 /* le toit et l'ascenseur se dessinent sur toute la hauteur du dessin (852), même quand l'écran visible est plus court : sans ça l'ascenseur est mal découpé et la guirlande s'écrase */
 html.tel #toit,html.tel #cabw,html.tel #cab,html.tel #lieu,html.tel #gui,html.tel #gl0{bottom:auto;height:var(--h)}
-html.tel #hero{height:calc(min(var(--h),var(--vh)) + 869px)}
+html.tel #hero{height:calc(min(var(--h),var(--vh)) + 1129px)}
 /* --- le toit --- */
 html.tel .tb{width:112px;--he:19px;--hp:31px}
 html.tel .tb span{height:76px}
@@ -30,7 +30,12 @@ html.tel #chez{display:block;position:absolute;inset:0;z-index:1;visibility:hidd
 #chez img{position:absolute;left:var(--kx);top:var(--ky);width:var(--kw)}
 #chez:after{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(10,16,80,0),#0A1050)}
 /* elle réfléchit : un éclat fait le tour du néon. Seules la rotation et l'opacité bougent, rien n'est redessiné */
-#chez svg{display:none}
+/* l'anneau qu'on allume en défilant : trois traits superposés plutôt qu'un flou, pour rester fluide */
+#chez>div>svg{position:absolute;left:calc(var(--rx) - var(--rr)*1.04);top:calc(var(--ry) - var(--rr)*1.04);width:calc(var(--rr)*2.08);height:calc(var(--rr)*2.08);overflow:visible;transform:rotate(60deg);opacity:0}
+#chez circle{fill:none;stroke:#FF006E;stroke-width:9;stroke-opacity:.2;stroke-linecap:round;stroke-dasharray:100 102;stroke-dashoffset:100.5}#chez circle+circle{stroke-width:4.600;stroke-opacity:.55}#chez circle+circle+circle{stroke:#FFD3E6;stroke-width:2;stroke-opacity:1}
+/* ce qu'on a à faire, écrit à côté d'elle */
+.c-mot{position:absolute;left:calc(var(--px) + var(--pw)*.72);top:calc(var(--py) - var(--pw)*.92);display:flex;align-items:center;gap:8px;white-space:nowrap;color:#fff;font:600 16px/1.2 Inter;opacity:0;transform:translate3d(0,8px,0);transition:opacity .28s,transform .28s;pointer-events:none}.c-mot.la{opacity:1;transform:none}
+.c-mot svg{width:20px;height:20px;fill:none;stroke:#FF006E;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;animation:c-mot 1.3s ease-in-out infinite;animation-play-state:paused}.c-mot.la svg{animation-play-state:running}@keyframes c-mot{50%{transform:translate3d(0,5px,0)}}html.ordi .c-mot{font-size:20px}html.ordi .c-mot svg{width:26px;height:26px}@media(prefers-reduced-motion:reduce){.c-mot{display:none}}
 #chez .c-tour{position:absolute;left:calc(var(--rx) - var(--rr)*1.22);top:calc(var(--ry) - var(--rr)*1.22);width:calc(var(--rr)*2.44);height:calc(var(--rr)*2.44);border-radius:50%;opacity:0;will-change:transform,opacity;background:conic-gradient(rgba(255,160,210,0) 25%,rgba(255,190,225,.7) 75%,#fff 97%,rgba(255,255,255,0) 99.5%);-webkit-mask:radial-gradient(closest-side,transparent 68%,rgba(0,0,0,.28) 77%,#000 79.5%,#000 84.5%,rgba(0,0,0,.28) 87%,transparent 97%);mask:radial-gradient(closest-side,transparent 68%,rgba(0,0,0,.28) 77%,#000 79.5%,#000 84.5%,rgba(0,0,0,.28) 87%,transparent 97%)}
 /* l'épingle qui file de Livia vers « une adresse. » */
 .l-fil{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}.l-fil g{will-change:transform}#ap .l-fil{z-index:6}
@@ -40,8 +45,8 @@ html.tel #chez{display:block;position:absolute;inset:0;z-index:1;visibility:hidd
 .c-creux{position:absolute;left:var(--px);top:var(--py);width:0;height:0;opacity:0}
 .c-creux b{position:absolute;border-radius:50%}
 .c-creux b:nth-child(1){left:0;top:calc(var(--pw)*.02);width:calc(var(--pw)*1.05);height:calc(var(--pw)*.21);background:radial-gradient(closest-side,rgba(255,0,110,.62),rgba(255,0,110,.26) 48%,rgba(255,0,110,0));mix-blend-mode:screen}
-.c-creux b:nth-child(2){left:0;top:calc(var(--pw)*.006);width:calc(var(--pw)*.46);height:calc(var(--pw)*.105);background:radial-gradient(closest-side,rgba(3,4,34,.95),rgba(3,4,34,.62) 34%,rgba(4,6,46,.24) 66%,rgba(4,6,46,0))}
-.c-creux b:nth-child(3){left:0;top:calc(var(--pw)*.012);width:calc(var(--pw)*.36);height:calc(var(--pw)*.05);border-bottom:1.5px solid rgba(255,120,185,.8);-webkit-mask:linear-gradient(90deg,transparent 6%,#000 50%,transparent 94%);mask:linear-gradient(90deg,transparent 6%,#000 50%,transparent 94%)}
+.c-creux b:nth-child(2){left:0;top:calc(var(--pw)*.012);width:calc(var(--pw)*.62);height:calc(var(--pw)*.15);background:radial-gradient(closest-side,rgba(3,4,34,1),rgba(3,4,34,.8) 26%,rgba(4,6,46,.42) 56%,rgba(4,6,46,0))}
+.c-creux b:nth-child(3){left:0;top:calc(var(--pw)*.02);width:calc(var(--pw)*.5);height:calc(var(--pw)*.05);border-bottom:2px solid rgba(255,140,200,.75);-webkit-mask:linear-gradient(90deg,transparent 4%,#000 50%,transparent 96%);mask:linear-gradient(90deg,transparent 4%,#000 50%,transparent 96%)}
 #chez.tourne .c-tour{animation:a-tour .95s cubic-bezier(.45,0,.35,1)}
 @keyframes a-tour{0%{opacity:0;transform:rotate(-40deg)}18%,72%{opacity:1}100%{opacity:0;transform:rotate(400deg)}}
 html.tel #lvs>#nom,html.tel #prog,html.tel #tri{display:none}
