@@ -96,3 +96,7 @@ html.h700 .x-l .tx{gap:1px}html.h700 .x-l strong{font-size:23px}
 html.h700.tel .x-moi{padding-top:8px;padding-bottom:7px;line-height:1.28}html.h700.tel .x-tete h2{text-shadow:0 0 3px rgba(8,14,84,.9),0 0 9px rgba(8,14,84,.95),0 2px 18px rgba(8,14,84,.9)}
 /* grande fenêtre : le bandeau des étapes tient au-dessus de la bulle */
 html.ordi:not(.etroit) .x-tete .x-pas{margin-top:6px;padding:11px 16px 7px;width:520px}html.ordi:not(.etroit) .x-pas b{font-size:25px}html.ordi:not(.etroit) .x-pas li>i{height:4px;margin-bottom:7px}html.ordi:not(.etroit) .x-fil{margin-top:12px}
+
+/* écran court (petit iPhone, clavier ou barres ouvertes) : le nom et le métro d'abord, la phrase s'efface pour que rien ne soit coupé */
+#lx.court .x-l em{display:none}#lx.court .x-cartes{gap:6px}#lx.court .x-l strong{font-size:21px}#lx.court .x-l small{line-height:1.15}#lx.court .x-l .ph{width:84px}
+#lx.court .suite .x-he{gap:1px}#lx.court .suite .x-he>i{width:14px;height:18.4px}#lx.court .suite .x-he .ep{transform:scale(.25)}#lx.court .suite .x-he b{font-size:17px}#lx.court .suite .x-he s{top:calc(50% + 19px);height:calc(100% + 6px - 38px)}
