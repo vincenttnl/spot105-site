@@ -8,7 +8,7 @@ html.tel #ap h2{left:0;right:0;top:72px;font-size:42px;line-height:1;text-align:
 .a-ecr{position:absolute;inset:7px;border-radius:39px;overflow:hidden;background:#0D155F}
 .a-app{--ah:852px;position:absolute;left:0;top:0;width:393px;height:var(--ah);transform:scale(.64631);transform-origin:0 0;overflow:hidden;background:#0D155F;color:#fff;font:400 15px/1.4 Inter;text-align:left}
 .a-app.grand{transform:none}
-.a-tel:not(.vif) .a-app *{pointer-events:none}
+.a-tel:not(.vif):where(:not(.vise7)) .a-app *{pointer-events:none}
 :where(.a-app,#a-plein) button,:where(.a-app) a{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .a-app button:focus-visible,.a-app a:focus-visible,#a-plein button:focus-visible{outline:3px solid #FF006E;outline-offset:2px}
 .a-bs{position:absolute;z-index:8;left:0;right:0;top:0;height:50px}
@@ -346,3 +346,10 @@ html.ordi .a-bg{top:62px;height:36px;padding:0 15px 0 11px;border-radius:18px;fo
 .a-au7{display:inline-flex;align-items:center;gap:7px;margin:0 0 2px;font:600 17px/30px Inter}.a-au7 b{font-weight:600;text-decoration:underline;text-decoration-thickness:1.500px;text-underline-offset:4px}.a-au7 i{font-style:normal;font-size:21px;line-height:24px}.a-qd{margin-bottom:2px;font-size:15.600px;letter-spacing:-.01em}.a-so .a-roule{padding-bottom:calc(104px + var(--b7,0px))}
 .a-bu7{margin-top:12px;border:1px solid rgba(255,255,255,.24);border-radius:20px;background:rgba(255,255,255,.08);overflow:hidden}.a-on7{display:flex;gap:4px;margin:10px 10px 4px;padding:4px;border-radius:99px;background:rgba(8,16,60,.38)}.a-on7 button{flex:1;height:38px;border-radius:99px;text-align:center;font:700 16px/38px Inter;white-space:nowrap}.a-on7 button[aria-selected=true]{background:#fff;color:#0F1A3A}
 .a-lr7{display:flex;align-items:center;gap:12px;min-height:54px;padding:9px 16px;box-sizing:border-box}.a-lr7+.a-lr7{box-shadow:0 -1px 0 rgba(255,255,255,.2)}.a-lr7 svg{flex:none;width:23px;height:23px}.a-lr7 span{flex:1;min-width:0}.a-lr7 b{display:block;font:700 16.500px/1.300 Inter}.a-lr7 small{display:block;font:500 14px/1.400 Inter;color:#D5DAFF}.a-lr7.l7{min-height:48px;padding:7px 16px}.a-lr7.l7 b{font-size:19px}.a-lr7 em{flex:none;font:500 15px/1 Inter;font-style:normal;color:#D5DAFF}.a-de7{padding:10px 16px 16px;font:400 16.500px/1.480 Inter}
+/* ----- la main (téléphone) : on a touché l'écran. Ce qui répond reste en pleine lumière, le reste s'éteint. Ce qu'il faut toucher remonte dans la partie visible (--b7) */
+.a-tt p.dit{font-weight:700}
+.main .a-act{bottom:calc(16px + var(--b7,0px))}.main .a-porte>div{bottom:calc(10px + var(--b7,0px))}.main [data-v=spots]>.a-rail{bottom:calc(12px + max(0px,var(--b7,0px) - 72px))}.main .a-lieu .a-roule{padding-bottom:calc(96px + var(--b7,0px))}
+.main .a-app>nav,.main .a-img>:not(.a-ra),.main :is(.a-vi,.a-po),.main .a-plan>:is(header,footer) :is(button),.main .a-map :is(.a-r1,.a-champ,.a-vues,.a-poi),.main .a-ev :is(.a-er,.a-ep),.main .a-ms :is(.a-on,.a-nl),.main .a-lp :is(.a-lb2,.a-ch7),.main .a-so .a-vl,.main[data-g=fiche] .a-lieu :is(.a-act a,.a-pls,.a-par,.a-cop,.a-ro,.a-pu,.a-bb),.main:is([data-g=ba],[data-g=bao]) .a-lieu :is(.a-ph,.a-pts,.a-x,.a-co>:not(.a-ba)),.main[data-g=bao] .a-bb,.main .a-f7 .nl{opacity:.3;transition:opacity .3s}
+.main:is([data-g=ba],[data-g=bao]) .a-act,.main :is(.a-se em,.a-exe,.a-loc,.a-vs,.a-dp){opacity:0;transition:opacity .3s}.main .a-au7 b{text-decoration:none}.main .a-au7 i{opacity:0}
+.main .a-se>*{transition:transform .35s,opacity .35s}
+.main:not([data-g=carte])>.a-bg{opacity:0!important;visibility:hidden!important}
