@@ -136,3 +136,6 @@ html.ordi .fs-r.pu>div{gap:12px}html.ordi .fs-r.pu span{height:54px;font-size:1.
 .fs-ha{width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;opacity:0;z-index:3;pointer-events:none;background:radial-gradient(closest-side,rgba(255,0,110,.62),rgba(255,0,110,.22) 46%,rgba(255,0,110,0))}html.ordi .fs-ha{width:460px;height:460px;margin:-230px 0 0 -230px}
 .fs-et{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#FF006E;opacity:0;z-index:6;pointer-events:none}.fs-et:nth-of-type(3n){background:#fff;width:9px;height:9px}
 .fs-dit{z-index:3;opacity:0;font:400 46px/.93 Bebas;text-transform:uppercase;white-space:nowrap;color:#C9D3FF;pointer-events:none}
+/* ----- à plus d'un demi-écran, rien à dessiner (voir la fin de fini-screens.js) */
+#fs.dort>:not(h2),#fs.dort>:not(h2) *{visibility:hidden!important}
+#fs.dort h2 *{will-change:auto}

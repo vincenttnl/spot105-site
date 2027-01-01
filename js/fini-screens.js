@@ -254,6 +254,8 @@ function FiniScreens(R,{calme,tr,BASE,DEF}){
  const voit=v=>{if(v===vis)return;vis=v;if(v&&pret&&phase==='attente')part0();else A.forEach(a=>v?a.playState==='paused'&&a.play():a.pause())};
  dresse();if(!calme){scene[0](true);A.forEach(a=>a.pause())}
  new IntersectionObserver(E=>{const e=E[E.length-1],r=e.intersectionRatio;voit(vis?r>.12:r>.5)},{root:DEF,threshold:[0,.12,.3,.5,.7]}).observe(R);
+ // loin de l'écran, la scène dort : sans ça, sa centaine de calques en pause pesait sur chaque image de toute la page. Les titres restent là pour les lecteurs d'écran
+ new IntersectionObserver(E=>R.classList.toggle('dort',!E[E.length-1].isIntersecting),{root:DEF,rootMargin:'60% 0px'}).observe(R);
  let der='';const cle=()=>[P.vh,P.v,P.e,P.ET].join();der=cle();const refait=()=>{const c=cle();if(c===der)return;der=c;const ou=ouv;const t=phase==='joue'&&A[0]?A[0].currentTime:0,ph=phase;range();dresse();if(ou>=0&&!k)return ouvre(ou,true);if(calme)return;if(ph==='attente'){scene[0](true);A.forEach(a=>a.pause())}else if(ph==='joue')joue(k,{t});else if(seul&&!k)attend(ATT)};
  addEventListener('page105',refait);D.fonts&&D.fonts.ready.then(()=>{der='';refait()});
  // on part quand les photos du premier temps sont prêtes, au plus tard au bout d'une seconde
