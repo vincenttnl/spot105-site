@@ -273,3 +273,6 @@ function FiniScreens(R,{calme,tr,BASE,DEF}){
  Promise.race([Promise.allSettled([...G.eK,G.fg].map(e=>e.decode())),new Promise(r=>setTimeout(r,1000))]).then(()=>{pret=true;if(vis&&phase==='attente')part0()});
  window.__fs={joue,etat:()=>({k,phase,seul,vis,t:A[0]&&A[0].currentTime,n:A.length,G}),duree:DUREE};
 }
+/* Une page gardée en mémoire par le téléphone peut avoir l'ancienne feuille de style alors que ce fichier arrive neuf (01/01, Livia géante sur la fiche).
+   On remet d'abord la bonne feuille, puis on joue la scène. La version = celle de index.html : changer les deux ensemble. */
+{const scene=FiniScreens,V='11';window.FiniScreens=(...a)=>{const l=document.querySelector('link[href*="fini-screens.css?v="]');if(!l||l.href.endsWith('?v='+V))return scene(...a);const n=l.cloneNode();n.href=l.href.replace(/v=\d+$/,'v='+V);return new Promise(ok=>{n.onload=()=>{l.remove();ok()};n.onerror=ok;l.after(n)}).then(()=>scene(...a))}}
