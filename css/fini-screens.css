@@ -60,6 +60,8 @@ html.ordi .fs-b button{font-size:18px}
 /* ----- les vrais lieux, en vrac : au repos ils sont dans le téléphone */
 .fs-k{display:block;object-fit:cover;border-radius:16px;background:#2233B0;opacity:0;z-index:5;box-shadow:0 16px 26px -10px rgba(4,6,40,.6);will-change:transform}
 html.ordi .fs-k{border-radius:22px}
+/* leurs noms, sous les photos : jamais dessus */
+.fs-lg{opacity:0;z-index:5;color:#fff;pointer-events:none;will-change:transform}.fs-lg b{display:block;font:400 2em/1.05 Bebas;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fs-lg small{display:flex;align-items:center;gap:.45em;margin-top:.15em;font:500 1.12em/1.2 Inter;color:#D5DAFF;white-space:nowrap}.fs-lg small{width:100%}.fs-lg i{flex:none;width:.7em;height:.7em;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.8)}
 /* ----- « Mes spots » dans l'appli. --v : un point de l'appli (393 de large) */
 .fs-t2{z-index:3;border-radius:var(--ra);background:#090B14;box-shadow:0 0 0 calc(var(--u)*2.5) #8C9BFF,0 calc(var(--u)*46) calc(var(--u)*70) calc(var(--u)*-22) rgba(4,6,40,.8);will-change:transform}
 .fs-e2{position:absolute;inset:var(--bo);border-radius:calc(var(--ra) - var(--bo));overflow:hidden;background:linear-gradient(#1B2FA0,#13238A 38%,#0A1050 82%);color:#fff}
@@ -116,12 +118,15 @@ html.ordi .fs-k{border-radius:22px}
 .fs-r svg{width:24px;height:24px;flex:none;color:#AEB9FF}
 .fs-r{font-size:10px}.fs-r>div{font-size:100%}
 .fs-r b{display:block;font:600 1.7em/1.2 Inter;letter-spacing:-.015em}.fs-r small{display:block;font:500 1.45em/1.3 Inter;color:#C9D1FF}
-.fs-r.nom>div{align-items:baseline;gap:10px}.fs-r.nom b{font:400 4.4em/1 Bebas;letter-spacing:.01em}.fs-r.nom span{font:700 1.7em/1 Inter}.fs-r.nom span i{color:#FFD24A;font-style:normal}.fs-r.nom em{font:500 1.5em/1 Inter;margin-left:auto}
-.fs-r.pu>div{gap:6px}.fs-r.pu span{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:.4em;padding:0 .5em;height:42px;border-radius:99px;box-shadow:inset 0 0 0 1.5px #8C9BFF;font:600 1.35em/1 Inter}
+/* la vraie fiche de l'appli : le nom à gauche, la note, les avis et le prix à droite */
+.fs-r{background:#0D1670}.fs-r.nom>div{justify-content:space-between;gap:10px}.fs-r.nom b{font:400 4.2em/1 Bebas;letter-spacing:.01em;padding-top:.08em}.fs-r.nom span{font:700 2em/1 Inter}.fs-r.nom span i{color:#FFD60A;font-style:normal}
+.fs-r.et>div{align-items:flex-start;justify-content:space-between;gap:10px;height:100%}.fs-r.et p{font:500 1.45em/1.5 Inter}.fs-r.et p i{font-style:normal}.fs-r.et u{display:inline-block;padding:0 .55em;border-radius:99px;background:rgba(72,233,82,.17);color:#48E952;text-decoration:none;font-weight:700;font-size:.95em}.fs-r.et span{text-align:right;font:500 1.3em/1.45 Inter;color:#C9D1FF;margin-top:-.25em}
+.fs-r.de>div{white-space:normal}.fs-r.de p{font:600 1.5em/1.36 Inter}.fs-r.de img{display:inline-block;height:1.5em;width:auto;margin:-.3em .4em -.2em 0;vertical-align:-.3em}
+.fs-r.li:before{content:'';position:absolute;left:16px;right:16px;top:0;height:1px;background:rgba(255,255,255,.18)}.fs-r.li>div{justify-content:space-between}.fs-r.li>div>i{flex:none;display:grid;place-items:center;width:3em;height:3em;border-radius:50%;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.fs-r.li>div>i svg{width:1.5em;height:1.5em;color:#fff}.fs-r.li p{min-width:0}
+.fs-r.pu>div{gap:6px}.fs-r.pu span{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:.4em;padding:0 .5em;height:42px;border-radius:99px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);font:600 1.35em/1 Inter}
 .fs-r.pu svg{width:1.25em;height:1.25em;color:#FF4D97}
-#fs.court .fs-r{font-size:8.8px}#fs.court .fs-r.pu span{height:34px}#fs.court .fs-r svg{width:20px;height:20px}#fs.court .fs-r.pu svg{width:15px;height:15px}
-html.ordi .fs-r{font-size:13px}html.ordi .fs-r>div{gap:18px}html.ordi .fs-r svg{width:29px;height:29px}
-html.ordi .fs-r.nom b{font-size:4.8em}
+#fs.court .fs-r{font-size:8.8px}#fs.court .fs-r.pu span{height:34px}#fs.court .fs-r.pu svg{width:15px;height:15px}
+html.ordi .fs-r{font-size:13px}html.ordi .fs-r>div{gap:18px}
 html.ordi .fs-r.pu>div{gap:12px}html.ordi .fs-r.pu span{height:54px;font-size:1.5em}html.ordi .fs-r.pu svg{width:1.2em;height:1.2em}
 @media(prefers-reduced-motion:reduce){.fs-b button{transition:none}}
 /* ----- la recherche dans le téléphone : on tape, rien ne sort */

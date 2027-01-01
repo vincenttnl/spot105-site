@@ -1,6 +1,6 @@
 'use strict';
 // Livia expliquée à quelqu'un qui découvre (30/12). Trois façons de la jouer, au choix avec window.V7.livia :
-//  a · la porte : les adresses se présentent une par une, elle recale ou elle fait entrer
+//  a · la porte : l'ascenseur s'ouvre une fois sur ce qu'elle recale, une fois sur les trois bonnes. Trois secondes en tout (01/01/2027 : « faut que ça aille beaucoup plus vite »)
 //  b · le tri : douze épingles bien rangées, chaque mot en retire, il en reste trois
 //  c · la demande : une phrase, elle réfléchit, elle répond
 // Partout, la fin est la même : l'épingle retenue DEVIENT la carte (elle se pose, sa photo s'ouvre, puis elle va marquer le métro). Le style de la page est l'image de fin : arrêter la scène n'importe quand laisse une image juste.
@@ -45,41 +45,42 @@ function LiviaDemo({genre,R,E,o,G:LG0,geo,tr,calme,BASE,X,fin,chez,descend}){
   // apparaître, disparaître : ap(élément, début, durée, d'où, courbe)
   const ap=(e,t,ms,de,ea=DO,t2,ms2=160,vers)=>{an(e,[[0,{opacity:0,transform:de}],[t,{opacity:0,transform:de},ea],[t+Math.min(110,ms*.4),{opacity:1}],[t+ms,{transform:'none'}],...(t2?[[t2,{opacity:1,transform:'none'},AC],[t2+ms2,{opacity:0,transform:vers||de}]]:[[t+ms+1,{opacity:1,transform:'none'}]])])};
   // ----- la phrase s'écrit, le trait suit
-  const T0=260,PL=OR?34:31,moi=q('.x-moi'),mots=qa('.x-moi span');let k=T0+170;ap(moi,T0,360,'translate3d(14px,16px,0) scale(.86)',RB);const cu=[],cur=q('.x-moi u'),bm=ou(moi);
-  qa('.x-moi b').forEach(b=>{const p=b.parentNode;an(b,[[0,{opacity:0}],[k,{opacity:0},'steps(1)'],[k+1,{opacity:1}]]);const r=ou(b);cu.push([k,`translate3d(${r.x-bm.x+r.w}px,${r.y-bm.y}px,0)`]);k+=PL+(b.nextSibling&&b.nextSibling.nodeType===3?22:0)});
+  const VI=genre==='a',T0=VI?60:260,PL=VI?12:OR?34:31,moi=q('.x-moi'),mots=qa('.x-moi span');let k=T0+170;ap(moi,T0,360,'translate3d(14px,16px,0) scale(.86)',RB);const cu=[],cur=q('.x-moi u'),bm=ou(moi);
+  qa('.x-moi b').forEach(b=>{const p=b.parentNode;an(b,[[0,{opacity:0}],[k,{opacity:0},'steps(1)'],[k+1,{opacity:1}]]);const r=ou(b);cu.push([k,`translate3d(${r.x-bm.x+r.w}px,${r.y-bm.y}px,0)`]);k+=PL+(b.nextSibling&&b.nextSibling.nodeType===3?VI?8:22:0)});
   const FT=k;an(cur,[[0,{opacity:0,transform:cu[0][1]}],[T0+160,{opacity:0,transform:cu[0][1]},'steps(1)'],...cu.map(([t,m],i)=>[t+2,{opacity:1,transform:m},'steps(1)']),[FT+260,{opacity:1,transform:cu[cu.length-1][1]},'steps(1)'],[FT+262,{opacity:0}]]);
-  quand(0,()=>{etape(0,FT+400);oeil(L.x+L.w*.9,L.y-L.w*1.2,.4)});for(let i=0;i<5;i++)quand(T0+i*240,()=>oeil(bm.x+bm.w*(.15+i*.18),bm.y+bm.h/2,.5));
-  const vu1=(i,t)=>{const e=mots[i];an(e.firstElementChild,[[0,{transform:'scaleX(0)'}],[t,{transform:'scaleX(0)'},DO],[t+260,{transform:'none'}]]);an(e,[[0,{opacity:1}],[FT+240,{opacity:1}],[FT+420,{opacity:.55}],[t+30,{opacity:.55}],[t+190,{opacity:1}]])};
+  quand(0,()=>{etape(0,FT+400);oeil(L.x+L.w*.9,L.y-L.w*1.2,.4)});for(let i=0;i<5;i++)quand(T0+i*(VI?(FT-T0)/5:240),()=>oeil(bm.x+bm.w*(.15+i*.18),bm.y+bm.h/2,.5));
+  const vu1=(i,t)=>{const e=mots[i];an(e.firstElementChild,[[0,{transform:'scaleX(0)'}],[t,{transform:'scaleX(0)'},DO],[t+260,{transform:'none'}]]);an(e,[[0,{opacity:1}],[FT+(VI?10:240),{opacity:1}],[FT+(VI?90:420),{opacity:.55}],[t+30,{opacity:.55}],[t+190,{opacity:1}]])};
   // ----- les trois épingles retenues sont celles des cartes : on les pose où on veut dans la pièce, elles finissent à leur place
   const lig=qa('.x-l'),EP=qa('.ep').map((e,i)=>{const b=ou(e.parentNode),z=b.w/56;return{e,b,K:[],T:(x,y,w,r=0,sx=1,sy=1)=>`translate3d(${(x-w*sx/2-b.x).toFixed(1)}px,${(y-w*1.311*sy-b.y).toFixed(1)}px,0) scale(${(w/56*sx).toFixed(4)},${(w/56*sy).toFixed(4)}) rotate(${r}deg)`,x:b.x+b.w/2,y:b.y+b.w*1.311,w:b.w,z}});
   const arc=(p,[x,y,w],[x2,y2,w2],t,ms,h,co=0,N=8)=>{for(let i=0;i<=N;i++){const u=i/N,e=u*u*(3-2*u);p.K.push([t+ms*u,{opacity:1,transform:p.T(x+(x2-x)*e+4*co*u*(1-u),y+(y2-y)*e-4*h*u*(1-u),w+(w2-w)*e,(x2>x?1:-1)*Math.sin(Math.PI*2*u)*7)}])}};
   // l'arrivée. D : d'où part chaque épingle [x, y, largeur], t : quand
-  const arrive=(DE2,t,h)=>{const PS=d.suite?430:200;quand(t,()=>{etape(2,1500);chez.classList.remove('tourne');void chez.offsetWidth;chez.classList.add('tourne');saute(.6)});ap(q('.d2'),t+120,360,'translate3d(-10px,8px,0) scale(.9)',RB);quand(t+160,()=>{lit.textContent=tr(d.fin||"J'en ai trois pour toi.")+' '+d.l.map(l=>l[1]).join(', ')});
+  const arrive=(DE2,t,h)=>{const v=VI?.62:1,PS=VI?d.suite?170:90:d.suite?430:200;quand(t,()=>{etape(2,1500*v);chez.classList.remove('tourne');void chez.offsetWidth;chez.classList.add('tourne');saute(.6)});ap(q('.d2'),t+120*v,360*v,'translate3d(-10px,8px,0) scale(.9)',RB);quand(t+160,()=>{lit.textContent=tr(d.fin||"J'en ai trois pour toi.")+' '+d.l.map(l=>l[1]).join(', ')});
    lig.forEach((g,i)=>{const s=t+i*PS,f=x=>g.querySelector(x),ph=ou(f('.ph')),p=EP[i],c=[ph.x+ph.w/2,ph.y+ph.h/2+Math.min(ph.h*.36,34),Math.min(ph.h*.6,52)];
-    if(p.K.length)p.K.push([s,p.K[p.K.length-1][1]]);arc(p,DE2[i],c,s,470,h,genre==='c'?i*(OR?70:62):0);
+    if(p.K.length)p.K.push([s,p.K[p.K.length-1][1]]);arc(p,DE2[i],c,s,470*v,h,genre==='c'?i*(OR?70:62):0);
     // elle se pose, sa photo s'ouvre derrière elle
-    p.K.push([s+530,{opacity:1,transform:p.T(c[0],c[1],c[2],0,1.16,.84)},DO],[s+620,{opacity:1,transform:p.T(c[0],c[1],c[2],0,.96,1.05)},'ease-in-out'],[s+720,{opacity:1,transform:p.T(...c)},IO],[s+1130,{opacity:1,transform:p.T(p.x,p.y,p.w)}]);
-    an(f('.ph'),[[0,{opacity:0,transform:'scale(.14)'}],[s+469,{opacity:0,transform:'scale(.14)'}],[s+470,{opacity:1,transform:'scale(.14)'},DO],[s+900,{opacity:1,transform:'none'}]]);an(f('img'),[[0,{transform:'scale(1.7)'}],[s+470,{transform:'scale(1.7)'},DO],[s+1150,{transform:'none'}]]);
+    p.K.push([s+530*v,{opacity:1,transform:p.T(c[0],c[1],c[2],0,1.16,.84)},DO],[s+620*v,{opacity:1,transform:p.T(c[0],c[1],c[2],0,.96,1.05)},'ease-in-out'],[s+720*v,{opacity:1,transform:p.T(...c)},IO],[s+1130*v,{opacity:1,transform:p.T(p.x,p.y,p.w)}]);
+    an(f('.ph'),[[0,{opacity:0,transform:'scale(.14)'}],[s+470*v-1,{opacity:0,transform:'scale(.14)'}],[s+470*v,{opacity:1,transform:'scale(.14)'},DO],[s+900*v,{opacity:1,transform:'none'}]]);an(f('img'),[[0,{transform:'scale(1.7)'}],[s+470*v,{transform:'scale(1.7)'},DO],[s+1150*v,{transform:'none'}]]);
     // le blanc glisse de sous la photo : une fenêtre qui avance, son contenu ne bouge pas
-    an(f('.fe'),[[0,{transform:'translateX(-101%)'}],[s+690,{transform:'translateX(-101%)'},IO],[s+1120,{transform:'none'}]]);an(f('.fe i'),[[0,{transform:'translateX(101%)'}],[s+690,{transform:'translateX(101%)'},IO],[s+1120,{transform:'none'}]]);an(f('.om'),[[0,{opacity:0}],[s+900,{opacity:0}],[s+1250,{opacity:1}]]);
-    [f('strong'),f('em'),f('small>span')].forEach((e,j)=>ap(e,s+930+j*70,340,'translate3d(-12px,0,0)'));ap(f('u'),s+1190,320,'scale(.5)',RB);
-    const he=f('.x-he b'),li=f('.x-he s');if(he)ap(he,s+1040,340,'translate3d(0,-8px,0) scale(.8)',RB);if(li)an(li,[[0,{transform:'scaleY(0)'}],[s+1000,{transform:'scaleY(0)'},IO],[s+1400,{transform:'none'}]]);
-    quand(s+330,()=>oeil(ph.x+ph.w/2,ph.y+ph.h/2,.6));if(i)quand(s+430,()=>saute(.25))});
-   const z=t+2*PS;quand(z+1150,()=>oeil(ou(q('.x-cartes')).x+V.xcw*.6,V.xb+60,1.4));D0=z+1700};
-  if(genre==='a'){// ----- la porte
-   const s=V.po[2],px=x=>V.po[0]+x*s,py=y=>V.po[1]+y*s,PW=88*s,po=q('.x-porte'),[bg,bd]=qa('.x-ouv>b'),NO=qa('.x-ouv>svg'),NT=qa('.x-porte>p'),lum=q('.x-lum'),SL=[[128,436],[484,436],[306,462]],cx=px(306),cy=py(190),cb=[],lk=[],RE=[],P1=FT+420;
-   quand(P1-60,()=>{oeil(cx,cy,1)});vu1(0,P1-60);let T=P1+330;
-   d.non.forEach(([,m],i)=>{const v=[.96,.9,.86][i],a=T,g=NO[i],R1=`translate3d(0,${-16*s}px,0) scale(.55)`;
-    // recalé : il se présente, elle fait non, la porte se referme
-    cb.push([a,i?0:1],[a+190*v,0],[a+500*v,0,AC],[a+640*v,1]);an(g,[[0,{opacity:0,transform:R1}],[a+40,{opacity:0,transform:R1},DO],[a+130,{opacity:1}],[a+330*v,{transform:'none'}],[a+430*v,{opacity:1,transform:'none'},AC],[a+640*v,{opacity:1,transform:`translate3d(0,${-10*s}px,0) scale(.7)`}],[a+650*v,{opacity:0,transform:R1}]]);
-    ap(NT[i],a+560*v,250,'scale(.6) rotate(-7deg)',RB,a+980*v,130,'scale(.9)');quand(a+60,()=>oeil(cx,cy,.4));[1,-1,1].forEach((c,j)=>quand(a+(400+j*105)*v,()=>oeil(cx+c*160,cy,.2)));RE.push(a+560*v);if(m!=null)vu1(m,a+560*v);
-    // accepté : il passe le seuil et vient se ranger devant
-    const b=a+1070*v,p=EP[i],S=SL[i],E0=[px(306),py(326),PW*.6],E1=[px(306),py(334),PW],E2=[px(S[0]),py(S[1]),PW*1.15];cb.push([b,1],[b+190*v,0]);p.K.push([0,{opacity:0,transform:p.T(...E0)}],[b+90,{opacity:0,transform:p.T(...E0)},DO],[b+180,{opacity:1}],[b+360*v,{opacity:1,transform:p.T(...E1)}],[b+450*v,{opacity:1,transform:p.T(E1[0],E1[1],E1[2],0,1.12,.86)},DO]);arc(p,E1,E2,b+490*v,400*v,58*s);const y=b+890*v;p.K.push([y+70,{opacity:1,transform:p.T(E2[0],E2[1],E2[2],0,1.14,.86)},DO],[y+190,{opacity:1,transform:p.T(...E2)}]);
-    quand(b+120,()=>oeil(cx,cy,.4));quand(b+390*v,()=>saute(.4));quand(b+560*v,()=>oeil(E2[0],E2[1]-20,.5));lk.push([b+330*v,0],[b+470*v,1],[b+880*v,0]);T=b+720*v});
-   const fp=T+330;quand(P1-60,()=>etape(1,fp-P1));{const cpt=q('.cpt'),cb=cpt.querySelector('b'),cs=cpt.querySelector('span'),dit=(v,s)=>{cb.textContent=nb(v);if(s!=null)cs.textContent=s},TV=[P1,...RE],VA=d.mot?[TV[1],TV[2],TV[3]]:[TV[0],TV[1],TV[3]];ap(cpt,P1-240,320,'translate3d(-10px,8px,0) scale(.9)',RB,fp-40,150);dit(TOTAL105,tr('adresses'));quand(0,()=>dit(TOTAL105,tr('adresses')));
-    VA.forEach((t,j)=>{const a=j?d.f[j-1]:TOTAL105,b=d.f[j];for(let u=1;u<=12;u++)quand(t+90+u*34,()=>dit(Math.round(b+(a-b)*Math.pow(1-u/12,2.4)),u===1?tr((d.lab||['à Paris','dans le quartier','pour ce soir'])[j]):null))})}an(po,[[0,{opacity:0,transform:'translate3d(0,22px,0)'}],[P1-120,{opacity:0,transform:'translate3d(0,22px,0)'},DO],[P1+400,{opacity:1,transform:'none'}],[fp,{opacity:1,transform:'none'},IO],[fp+380,{opacity:0,transform:'translate3d(0,-10px,0) scale(.97)'}]]);
-   const pl=(e,c)=>an(e,[[0,{transform:'none'}],...cb.map(([t,x,ea])=>[t,{transform:x?'none':`translateX(${c*101}%)`},ea||DO])]);pl(bg,-1);pl(bd,1);an(lum,[[0,{opacity:0}],...lk.map(([t,x])=>[t,{opacity:x}])]);
-   arrive(SL.map(S=>[px(S[0]),py(S[1]),PW*1.15]),T+260,56)}
+    an(f('.fe'),[[0,{transform:'translateX(-101%)'}],[s+690*v,{transform:'translateX(-101%)'},IO],[s+1120*v,{transform:'none'}]]);an(f('.fe i'),[[0,{transform:'translateX(101%)'}],[s+690*v,{transform:'translateX(101%)'},IO],[s+1120*v,{transform:'none'}]]);an(f('.om'),[[0,{opacity:0}],[s+900*v,{opacity:0}],[s+1250*v,{opacity:1}]]);
+    [f('strong'),f('em'),f('small>span')].forEach((e,j)=>ap(e,s+(930+j*70)*v,340*v,'translate3d(-12px,0,0)'));ap(f('u'),s+1190*v,320*v,'scale(.5)',RB);
+    const he=f('.x-he b'),li=f('.x-he s');if(he)ap(he,s+1040*v,340*v,'translate3d(0,-8px,0) scale(.8)',RB);if(li)an(li,[[0,{transform:'scaleY(0)'}],[s+1000*v,{transform:'scaleY(0)'},IO],[s+1400*v,{transform:'none'}]]);
+    quand(s+330*v,()=>oeil(ph.x+ph.w/2,ph.y+ph.h/2,.6));if(i)quand(s+430*v,()=>saute(.25))});
+   const z=t+2*PS;quand(z+1150*v,()=>oeil(ou(q('.x-cartes')).x+V.xcw*.6,V.xb+60,1.4));D0=z+1700*v};
+  if(genre==='a'){// ----- la porte : elle s'ouvre sur les trois mauvaises, Livia fait non, elle se referme ; elle se rouvre sur les trois bonnes, qui filent droit sur leurs cartes
+   const s=V.po[2],px=x=>V.po[0]+x*s,py=y=>V.po[1]+y*s,po=q('.x-porte'),[bg,bd]=qa('.x-ouv>b'),NO=qa('.x-ouv>svg'),NT=qa('.x-porte>p'),cx=px(306),cy=py(190),P1=FT-60,a=FT+120,ferme=a+360,o2=a+880,t=o2+200,EC=Math.max(OR?44:37,Math.min(OR?52:44,62*s)),PO=[-52,0,52],E1=PO.map(x=>[px(306+x),py(330),50*s]);
+   an(po,[[0,{opacity:0,transform:'translate3d(0,22px,0)'}],[P1,{opacity:0,transform:'translate3d(0,22px,0)'},DO],[a+40,{opacity:1,transform:'none'}],[t+110,{opacity:1,transform:'none'},IO],[t+330,{opacity:0,transform:'translate3d(0,-10px,0) scale(.97)'}]]);
+   const pl=(e,c)=>an(e,[[0,{transform:'none'}],...[[a,1],[a+170,0],[ferme,0,AC],[ferme+100,1],[o2,1],[o2+160,0]].map(([t,x,ea])=>[t,{transform:x?'none':`translateX(${c*101}%)`},ea||DO])]);pl(bg,-1);pl(bd,1);
+   an(q('.x-lum'),[[0,{opacity:0}],[o2+40,{opacity:0}],[o2+150,{opacity:1}],[t+120,{opacity:1}],[t+300,{opacity:0}]]);
+   // les trois recalées, côte à côte ; la porte se referme sur elles et dit pourquoi
+   d.non.forEach(([,m],i)=>{const T=(y,z)=>`translate3d(${(PO[i]*s).toFixed(1)}px,${(y*s).toFixed(1)}px,0) scale(${z})`,l=ferme+40+i*60,Y=`translate3d(0,${((i-1)*EC).toFixed(1)}px,0)`;
+    an(NO[i],[[0,{opacity:0,transform:T(-14,.36)}],[a+30+i*25,{opacity:0,transform:T(-14,.36)},DO],[a+90+i*25,{opacity:1}],[a+190+i*25,{opacity:1,transform:T(0,.58)}],[ferme,{opacity:1,transform:T(0,.58)},AC],[ferme+100,{opacity:0,transform:T(-8,.46)}]]);
+    an(NT[i],[[0,{opacity:0,transform:`${Y} scale(.6) rotate(-6deg)`}],[l,{opacity:0,transform:`${Y} scale(.6) rotate(-6deg)`},RB],[l+80,{opacity:1}],[l+190,{transform:`${Y} scale(1) rotate(0deg)`}],[o2-60,{opacity:1,transform:`${Y} scale(1) rotate(0deg)`},AC],[o2+40,{opacity:0,transform:`${Y} scale(.9) rotate(0deg)`}]]);if(m!=null)vu1(m,l)});vu1(0,a);
+   quand(P1,()=>{etape(1,t-P1);oeil(cx,cy,1)});[1,-1,1].forEach((c,j)=>quand(a+190+j*80,()=>oeil(cx+c*160,cy,.2)));quand(ferme+120,()=>oeil(cx,cy,.4));quand(o2+60,()=>saute(.4));
+   // le compte descend en trois marches, le temps d'une ouverture
+   {const cpt=q('.cpt'),cb=cpt.querySelector('b'),cs=cpt.querySelector('span'),dit=(v,s)=>{cb.textContent=nb(v);if(s!=null)cs.textContent=s};ap(cpt,P1-40,240,'translate3d(-10px,8px,0) scale(.9)',RB,t-60,110);dit(TOTAL105,tr('adresses'));quand(0,()=>dit(TOTAL105,tr('adresses')));
+    [a+60,a+330,a+600].forEach((t,j)=>{const a=j?d.f[j-1]:TOTAL105,b=d.f[j];for(let u=1;u<=10;u++)quand(t+u*18,()=>dit(Math.round(b+(a-b)*Math.pow(1-u/10,2.4)),u===1?tr((d.lab||['à Paris','dans le quartier','pour ce soir'])[j]):null))})}
+   EP.forEach((p,i)=>{const[x,y,w]=E1[i];p.K.push([0,{opacity:0,transform:p.T(x,y-8*s,w*.6)}],[o2+40,{opacity:0,transform:p.T(x,y-8*s,w*.6)},DO],[o2+110,{opacity:1}],[o2+190,{opacity:1,transform:p.T(x,y,w)}])});
+   arrive(E1,t,OR?40:30)}
   else if(genre==='b'){// ----- le tri
    const w=V.xcw,W4=OR?Math.min(w,460):330,H3=V.lb2-V.xb,x0=V.xc+(w-W4)/2,PW=Math.min(OR?56:42,H3/4.9),pt=([c,r])=>[x0+W4*(c+.5)/4,V.xb+H3*(r+.92)/3,PW],N=[...qa('.x-tri>svg')],B1=FT+420,VA=[B1,B1+640,B1+1240],cpt=q('.x-dit'),cb=cpt.querySelector('b'),cs=cpt.querySelector('span');let i=0,g=0;
    TRI.forEach((t,j)=>{const[x,y,l]=pt(t),s=T0+500+(t[0]+t[1])*70,Y=`translate3d(${(x-l/2).toFixed(1)}px,${(y-l*1.311).toFixed(1)}px,0)`,z=(l/56).toFixed(4);
